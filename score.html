@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="monetag" content="e3a7e175c50703f2bffcc768ba39f115">
+<title>Live Score Hari Ini</title>
+<meta name="description" content="Live score dan statistik pertandingan sepak bola real-time hari ini.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/score808pages/football808@main/image/livescore%20808.png">
+<!-- PRELOAD -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://jsc.mgid.com/site/829703.js" async></script>
+<style>
+:root{
+  --primary:#ff004c;
+  --gradient:linear-gradient(135deg,#ff004c,#ff5e00);
+  --bg:#f8fafc;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,sans-serif;
+  background:var(--bg);
+  color:#111;
+}
+
+/* CONTAINER */
+.tg-view{
+  max-width:880px;
+  margin:auto;
+  padding:14px;
+}
+
+/* HEADER */
+.tg-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  padding:12px 14px;
+  border-radius:14px;
+  box-shadow:0 5px 18px rgba(0,0,0,.05);
+  margin-bottom:14px;
+}
+
+.tg-title{
+  font-size:15px;
+  font-weight:600;
+}
+
+/* CONTENT */
+.tg-content h2{
+  font-size:18px;
+  margin-bottom:6px;
+}
+.tg-content p{
+  color:#6b7280;
+  line-height:1.6;
+}
+
+/* FRAME */
+.tg-frame-box{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:14px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* IFRAME */
+#tg-frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  opacity:0;
+  transition:.4s ease;
+}
+
+#tg-frame.show{
+  opacity:1;
+}
+
+/* SKELETON */
+.tg-skeleton{
+  position:absolute;
+  inset:0;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#fff;
+  z-index:2;
+}
+
+.tg-skeleton div{
+  height:12px;
+  border-radius:6px;
+  background:linear-gradient(90deg,#eee,#ddd,#eee);
+  background-size:300% 100%;
+  animation:shimmer 1.2s infinite;
+}
+
+@keyframes shimmer{
+  0%{background-position:-300px}
+  100%{background-position:300px}
+}
+
+/* BUTTON LIVE */
+.tv-live-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px;
+  margin-top:18px;
+  background:var(--gradient);
+  color:#fff;
+  text-decoration:none;
+  border-radius:18px;
+  font-weight:700;
+  box-shadow:0 10px 25px rgba(255,0,76,.3);
+  transition:.3s;
+}
+
+.tv-live-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ALERT */
+.tg-info{
+  margin-top:16px;
+  padding:14px;
+  border-radius:12px;
+  background:#eef6ff;
+  font-size:14px;
+  color:#1e40af;
+}
+
+/* DISCLAIMER */
+.tg-disclaimer{
+  margin-top:14px;
+  font-size:13px;
+  color:#9ca3af;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+  .tg-title{font-size:14px}
+}
+  /* ADS */
+.ads{
+min-height:250px; /* anti CLS */
+/* background:rgba(255,255,255,.05);*/
+  background:#fff;
+border:1px dashed rgba(255,255,255,.1);
+border-radius:10px;
+margin:12px 0;
+}
+  .more-server-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  margin:12px 0;
+  color:#fff;
+}
+
+.server-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.server-left svg{
+  width:22px;
+  height:22px;
+  color:#38bdf8;
+  flex-shrink:0;
+}
+
+.server-left .label{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  color:#94a3b8;
+}
+
+.server-left h3{
+  margin:2px 0 0;
+  font-size:15px;
+  font-weight:700;
+}
+
+.server-badge{
+  background:rgba(34,197,94,.15);
+  color:#22c55e;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+</style>
+<script>(function(s){s.dataset.zone='12371099',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+
+<body>
+
+<div class="tg-view">
+
+  <!-- HEADER -->
+  <div class="tg-header">
+    <div id="tg-title" class="tg-title">Live Match</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="tg-content">
+    <h2>Live Score & Statistik</h2>
+    <p>Pantau skor, statistik, dan performa tim secara real-time.</p>
+  </div>
+
+  <!-- FRAME -->
+  <div class="tg-frame-box">
+
+    <div class="tg-skeleton" id="tg-loader">
+      <div style="width:40%"></div>
+      <div></div>
+      <div style="width:60%"></div>
+    </div>
+
+    <iframe id="tg-frame"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin">
+    </iframe>
+
+  </div>
+<div class="ads">
+<div data-type="_mgwidget" data-widget-id="1882211"></div>
+<script>(function(w,q){w[q]=w[q]||[];w[q].push(["_mgc.load"]) })(window,"_mgq");</script>
+</div>
+  <!-- BUTTON -->
+  <a class="tv-live-btn" href="https://bitly.candil.eu.org/tv">
+    ▶ Live on TV
+  </a>
+
+  <!-- INFO -->
+  <div class="tg-info">
+    Data hanya berupa statistik pertandingan (tanpa video).
+  </div>
+<div class="more-server-card">
+  <div class="server-left">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="label">Streaming Options</span>
+      <h3>More Servers</h3>
+    </div>
+  </div>
+
+  <span class="server-badge">HD</span>
+</div>
+  <iframe id='score808frame' title="score808 app" loading="lazy" scrolling='no' src='https://official.tigoals.my.id/p/livescore-today.html' style='width: 100%; border: none;'></iframe>
+  <!-- DISCLAIMER -->
+  <div class="tg-disclaimer">
+    Sumber data berasal dari pihak ketiga.
+  </div>
+<div id='histats_counter'/>
+</div>
+	<script>//<![CDATA[ 
+window.addEventListener("message", function(e) {
+    if (e.origin !== "https://official.tigoals.my.id") return;
+    const iframe = document.getElementById("score808frame");
+    if (e.data && e.data.height) {
+      iframe.style.height = e.data.height + "px";
+    }
+  });
+  //]]> </script>
+<script>
+(function(){
+
+  const $ = id => document.getElementById(id);
+
+  const safeDecode = str=>{
+    try{
+      return decodeURIComponent(atob(str));
+    }catch{
+      return null;
+    }
+  };
+
+  const urlParam = new URLSearchParams(location.search);
+
+  const encoded = urlParam.get("url");
+  const title = urlParam.get("title");
+
+  if(title){
+    $("tg-title").textContent = title;
+    document.title = title + " - Live Score";
+  }
+
+  if(!encoded){
+    $("tg-loader").innerHTML = "Data tidak tersedia";
+    return;
+  }
+
+  const decodedURL = safeDecode(encoded);
+
+  if(!decodedURL || !decodedURL.startsWith("http")){
+    $("tg-loader").innerHTML = "URL tidak valid";
+    return;
+  }
+
+  const iframe = $("tg-frame");
+  const loader = $("tg-loader");
+
+  iframe.src = decodedURL;
+
+  iframe.onload = ()=>{
+    iframe.classList.add("show");
+    loader.style.opacity="0";
+
+    setTimeout(()=>{
+      loader.remove();
+    },300);
+  };
+
+})();
+</script>
+
+<!-- SEO SCHEMA -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebPage",
+ "name":"Live Score Sepak Bola Hari Ini",
+ "description":"Pantau skor dan statistik pertandingan sepak bola real-time.",
+ "inLanguage":"id"
+}
+</script>
+<script type="text/javascript">
+//<![CDATA[
+ var _Hasync=_Hasync||[];_Hasync.push(['Histats.start','1,4858913,4,601,110,30,00000100']);_Hasync.push(['Histats.fasi','1']);_Hasync.push(['Histats.track_hits','']);var LazyHistatsLoaded=!1;function loadHistatsScript(){if(LazyHistatsLoaded)return;LazyHistatsLoaded=!0;var hs=document.createElement('script');hs.type='text/javascript';hs.async=!0;hs.src='https://s10.histats.com/js15_as.js';var s=document.getElementsByTagName('script')[0];s.parentNode.insertBefore(hs,s)}
+window.addEventListener('scroll',function(){if((document.documentElement.scrollTop!==0||document.body.scrollTop!==0)&&!LazyHistatsLoaded){loadHistatsScript()}},{passive:!0})
+//]]>
+</script>
+
+<noscript>
+  <a href="/" target="_blank">
+    <img class="lazyload" src="https://sstatic1.histats.com/0.gif?4858913&101" alt="hitstat score808" title="trafick score808" border="0">
+  </a>
+</noscript>
+</body>
+</html>
