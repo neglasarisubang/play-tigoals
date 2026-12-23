@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Score808 Stream Viewer</title>
+  <link rel="icon" href="https://808.beritanasional.eu.org/favicon.ico" type="image/x-icon" />
+<meta name="monetag" content="e3a7e175c50703f2bffcc768ba39f115">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f172a;
+        margin: 0;
+  overflow: hidden;
+    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(56,189,248,0.15), transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+/* FULLSCREEN WRAPPER */
+#view {
+  position: fixed; /* lebih stabil dari absolute */
+  inset: 0; /* top:0 left:0 right:0 bottom:0 */
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  z-index: 2;
+
+  /* ANIMATION */
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* SHOW STATE */
+#view.show {
+  opacity: 1;
+  transform: scale(1);
+}
+#view {
+  transform: scale(1.05);
+}
+
+#view.show {
+  transform: scale(1);
+}
+/* BACKGROUND OVERLAY */
+.loader-wrap {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+/* HIDE STATE */
+.loader-wrap.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* SPINNER GLOW */
+.loader {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(#38bdf8, transparent, #38bdf8);
+  animation: spin 1.2s linear infinite;
+  position: relative;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: #020617;
+  border-radius: 50%;
+}
+
+/* GLOW EFFECT */
+.loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #38bdf8, 0 0 60px #38bdf8;
+  opacity: 0.6;
+}
+
+/* TEXT */
+.loader-text {
+  margin-top: 20px;
+  color: #38bdf8;
+  font-size: 15px;
+  letter-spacing: 1px;
+  animation: fadeText 1.5s infinite alternate;
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeText {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+    .hidden {
+      display: none !important;
+    }
+    /* Branding pojok */
+.branding {
+  position: fixed;
+  top: 12px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  color: #facc15;
+  font-size: 12px;
+  font-weight: 600;
+
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  z-index: 20;
+
+  animation: float 3s ease-in-out infinite;
+}
+
+/* LOGO */
+.branding img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 6px rgba(255,255,255,0.5);
+}
+
+/* TEXT */
+.branding span {
+  letter-spacing: 0.5px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 480px) {
+  .branding {
+    top: 8px;
+    right: 8px;
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .branding img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* floating effect */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+    img[src^="https://um.simpli.fi/"],
+    img[src^="https://i.liadm.com/"] {
+      display: none;
+    }
+    .branding,
+.branding:link,
+.branding:visited,
+.branding:hover,
+.branding:active {
+  text-decoration: none;
+  color: #facc15;
+}
+  </style>
+  <link rel="preconnect" href="https://s10.histats.com">
+<link rel="dns-prefetch" href="//s10.histats.com">
+</head>
+<body>
+
+  <!-- Loader -->
+<div id="loaderWrap" class="loader-wrap">
+  <div class="loader"></div>
+  <div class="loader-text">Memuat Streaming...</div>
+</div>
+
+  <!-- Branding -->
+<a href="https://www.score808.my.id" class="branding" target="_blank">
+  <img src="https://cdn.jsdelivr.net/gh/score808pages/football808@main/image/livescore%20808.png">
+  <span>score808.my.id</span>
+</a>
+
+  <!-- Iframe -->
+  <iframe id="view" loading="lazy" allowfullscreen></iframe>
+
+  <!-- JS -->
+  <script>
+    function getQueryVariable(variable) {
+      var query = window.location.search.substring(1);
+      var vars = query.split("@");
+      for (var i = 0; i < vars.length; i++) {
+        var pair = vars[i].split("+");
+        if (pair[0] == variable) {
+          return pair[1];
+        }
+      }
+      return false;
+    }
+
+    function base64Decode(str) {
+      try {
+        return decodeURIComponent(escape(atob(str)));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hideLoader() {
+  const loader = document.getElementById('loaderWrap');
+  const iframe = document.getElementById('view');
+
+  iframe.classList.add('show');
+
+  setTimeout(() => {
+    loader.classList.add('hidden');
+  }, 300);
+}
+    window.onload = function () {
+      const encodedUrl = getQueryVariable("url");
+      if (encodedUrl) {
+        const url = base64Decode(encodedUrl);
+        if (url) {
+          const iframe = document.getElementById('view');
+          iframe.src = url;
+  iframe.onload = hideLoader;
+        } else {
+          alert("Gagal decode URL streaming.");
+          hideLoader();
+        }
+      } else {
+        alert("Parameter URL streaming tidak ditemukan.");
+        hideLoader();
+      }
+    };
+  </script>
+<!-- Histats -->
+  <script type="text/javascript">
+    var _Hasync=_Hasync||[];
+    _Hasync.push(['Histats.start','1,4858913,4,601,110,30,00000100']);
+    _Hasync.push(['Histats.fasi','1']);
+    _Hasync.push(['Histats.track_hits','']);
+    var LazyHistatsLoaded=!1;
+    function loadHistatsScript(){
+      if(LazyHistatsLoaded) return;
+      LazyHistatsLoaded=!0;
+      var hs=document.createElement('script');
+      hs.type='text/javascript';hs.async=!0;
+      hs.src='https://s10.histats.com/js15_as.js';
+      var s=document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(hs,s)
+    }
+    window.addEventListener('scroll',function(){
+      if((document.documentElement.scrollTop!==0||document.body.scrollTop!==0)&&!LazyHistatsLoaded){
+        loadHistatsScript()
+      }
+    },{passive:!0})
+  </script>
+
+  <noscript>
+    <a href="/" target="_blank">
+      <img src="https://sstatic1.histats.com/0.gif?4858913&101" alt="hitstat score808" title="trafick score808" border="0">
+    </a>
+  </noscript>
+
+ </body>
+</html>
