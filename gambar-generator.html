@@ -174,7 +174,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
     </div>
     <span class="brand-pill">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
-      CANDIL SPORTS
+      SCORE808 SPORTS
     </span>
   </section>
 
@@ -328,7 +328,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
     </div>
   </div>
 
-  <footer>CANDIL SPORTS · Candil Pro Studio — pantau skor langsungnya!</footer>
+  <footer>SCORE808 SPORTS · Candil Pro Studio — pantau skor langsungnya!</footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -617,7 +617,7 @@ function draw(){
   c.fillStyle = "rgba(2,8,18,.82)";
   c.fillRect(0, H - footH, W, footH);
   c.fillStyle = th.accent; c.fillRect(0, H - footH, W, 5*u);
-  var brand = "CANDIL SPORTS";
+  var brand = "SCORE808 SPORTS";
   var bPx = (landscape ? 52 : 60) * u;
   c.font = "700 " + bPx + "px " + COND;
   var bw = c.measureText(brand).width;
@@ -757,7 +757,7 @@ function hashtags(d, mode){
     "#" + slugTag(d.A), "#" + slugTag(d.B)];
   var lg = slugTag(d.league.replace(/^[^:]+:\s*/, ""));
   if(lg) tags.push("#" + lg);
-  tags.push("#sepakbola", "#candilsports");
+  tags.push("#sepakbola", "#score808sports");
   return tags.filter(function(t, i){ return t.length > 1 && tags.indexOf(t) === i; }).join(" ");
 }
 function captions(){
@@ -773,29 +773,29 @@ function captions(){
     fb = "🔥 JANGAN SAMPAI KETINGGALAN! " + match + " — " + d.league + "!\n\n" +
       "📅 " + dp.full + "\n⏰ Kick-off " + timeWib + "\n🏆 " + d.league + "\n\n" +
       "Siapa jagoanmu? Tulis prediksi skormu di kolom komentar! 👇\n" +
-      "Pantau skor langsungnya di Candil Sports, dan jangan lupa follow + share biar temanmu nggak ketinggalan jadwalnya! ⚽\n\n" + tags;
+      "Pantau skor langsungnya di Score808 Sports, dan jangan lupa follow + share biar temanmu nggak ketinggalan jadwalnya! ⚽\n\n" + tags;
     ig = "🔥 " + match.toUpperCase() + " 🔥\n" + d.league + "\n\n" +
       "📅 " + dp.short + "\n⏰ " + timeWib + "\n\n" +
       "Catat jadwalnya, jangan sampai ketinggalan! Prediksi skormu berapa? Komentar di bawah 👇\n" +
-      "Follow @CandilSports untuk jadwal & hasil pertandingan setiap hari ⚽\n\n" + tags;
+      "Follow @Score808pro untuk jadwal & hasil pertandingan setiap hari ⚽\n\n" + tags;
     x = "🔥 " + match + " | " + d.league + " | " + dp.short + " · " + timeWib +
-      " — catat jadwalnya! Prediksi skormu? Pantau live score di Candil Sports. " + tags;
-    yt = "🔥 JADWAL " + match.toUpperCase() + " | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Candil Sports\n\n" +
+      " — catat jadwalnya! Prediksi skormu? Pantau live score di Score808 Sports. " + tags;
+    yt = "🔥 JADWAL " + match.toUpperCase() + " | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Score808 Sports\n\n" +
       match + " akan bertanding di " + d.league + " pada " + dp.full + ", kick-off " + timeWib + ".\n\n" +
-      "Tulis prediksi skormu di kolom komentar dan pantau skor langsungnya di Candil Sports!\n" +
+      "Tulis prediksi skormu di kolom komentar dan pantau skor langsungnya di Score808 Sports!\n" +
       "Jangan lupa LIKE, SHARE & SUBSCRIBE Candil Pro Studio untuk jadwal dan hasil pertandingan terbaru. 🔔\n\n" + tags;
   } else if(lang === "id" && mode === "hasil"){
     fb = "🏆 HASIL AKHIR! " + scoreLine + " (" + d.league + ")\n\n" +
       winnerText(d, lang) + " Pertandingan " + match + " berakhir dengan skor " + d.scoreA + " - " + d.scoreB + ".\n\n" +
       "Gimana menurutmu permainan kedua tim? Tulis pendapatmu di kolom komentar! 👇\n" +
-      "Pantau hasil pertandingan lainnya di Candil Sports, follow + share biar makin ramai! ⚽\n\n" + tags;
+      "Pantau hasil pertandingan lainnya di Score808 Sports, follow + share biar makin ramai! ⚽\n\n" + tags;
     ig = "🏆 FULL TIME 🏆\n" + scoreLine.toUpperCase() + "\n" + d.league + "\n\n" +
       winnerText(d, lang) + " 🔥\n" +
       "Komentar pendapatmu tentang laga ini 👇\n" +
-      "Follow @CandilSports untuk hasil & jadwal pertandingan setiap hari ⚽\n\n" + tags;
+      "Follow @Score808pro untuk hasil & jadwal pertandingan setiap hari ⚽\n\n" + tags;
     x = "🏆 FULL TIME: " + scoreLine + " | " + d.league + " — " + winnerText(d, lang) +
-      " Komentar pendapatmu! Pantau hasil lainnya di Candil Sports. " + tags;
-    yt = "🏆 HASIL " + match.toUpperCase() + " " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Candil Sports\n\n" +
+      " Komentar pendapatmu! Pantau hasil lainnya di Score808 Sports. " + tags;
+    yt = "🏆 HASIL " + match.toUpperCase() + " " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Score808 Sports\n\n" +
       "Hasil akhir " + d.league + ": " + scoreLine + ". " + winnerText(d, lang) + "\n\n" +
       "Tulis pendapatmu tentang pertandingan ini di kolom komentar!\n" +
       "Jangan lupa LIKE, SHARE & SUBSCRIBE Candil Pro Studio untuk hasil dan jadwal pertandingan terbaru. 🔔\n\n" + tags;
@@ -803,29 +803,29 @@ function captions(){
     fb = "🔥 DON'T MISS IT! " + match + " — " + d.league + "!\n\n" +
       "📅 " + dp.full + "\n⏰ Kick-off " + timeWib + " (Western Indonesia Time)\n🏆 " + d.league + "\n\n" +
       "Who are you backing? Drop your score prediction in the comments! 👇\n" +
-      "Follow the live score on Candil Sports, and hit follow + share so your friends don't miss it! ⚽\n\n" + tags;
+      "Follow the live score on Score808 Sports, and hit follow + share so your friends don't miss it! ⚽\n\n" + tags;
     ig = "🔥 " + match.toUpperCase() + " 🔥\n" + d.league + "\n\n" +
       "📅 " + dp.short + "\n⏰ " + timeWib + "\n\n" +
       "Save the date! What's your score prediction? Comment below 👇\n" +
-      "Follow @CandilSports for daily fixtures & results ⚽\n\n" + tags;
+      "Follow @Score808pro for daily fixtures & results ⚽\n\n" + tags;
     x = "🔥 " + match + " | " + d.league + " | " + dp.short + " · " + timeWib +
-      " — save the date! Your score prediction? Follow the live score on Candil Sports. " + tags;
-    yt = "🔥 " + match.toUpperCase() + " SCHEDULE | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Candil Sports\n\n" +
+      " — save the date! Your score prediction? Follow the live score on Score808 Sports. " + tags;
+    yt = "🔥 " + match.toUpperCase() + " SCHEDULE | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Score808 Sports\n\n" +
       match + " face off in the " + d.league + " on " + dp.full + ", kick-off " + timeWib + ".\n\n" +
-      "Drop your score prediction in the comments and follow the live score on Candil Sports!\n" +
+      "Drop your score prediction in the comments and follow the live score on Score808 Sports!\n" +
       "LIKE, SHARE & SUBSCRIBE to Candil Pro Studio for the latest fixtures and results. 🔔\n\n" + tags;
   } else {
     fb = "🏆 FULL TIME! " + scoreLine + " (" + d.league + ")\n\n" +
       winnerText(d, lang) + " " + match + " finishes " + d.scoreA + " - " + d.scoreB + ".\n\n" +
       "What did you make of the match? Tell us in the comments! 👇\n" +
-      "Follow more results on Candil Sports — follow + share to spread the word! ⚽\n\n" + tags;
+      "Follow more results on Score808 Sports — follow + share to spread the word! ⚽\n\n" + tags;
     ig = "🏆 FULL TIME 🏆\n" + scoreLine.toUpperCase() + "\n" + d.league + "\n\n" +
       winnerText(d, lang) + " 🔥\n" +
       "Drop your thoughts on the match below 👇\n" +
-      "Follow @CandilSports for daily results & fixtures ⚽\n\n" + tags;
+      "Follow @Score808pro for daily results & fixtures ⚽\n\n" + tags;
     x = "🏆 FULL TIME: " + scoreLine + " | " + d.league + " — " + winnerText(d, lang) +
-      " Your thoughts? More results on Candil Sports. " + tags;
-    yt = "🏆 " + match.toUpperCase() + " RESULT " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Candil Sports\n\n" +
+      " Your thoughts? More results on Score808 Sports. " + tags;
+    yt = "🏆 " + match.toUpperCase() + " RESULT " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Score808 Sports\n\n" +
       d.league + " full-time result: " + scoreLine + ". " + winnerText(d, lang) + "\n\n" +
       "Share your thoughts on the match in the comments!\n" +
       "LIKE, SHARE & SUBSCRIBE to Candil Pro Studio for the latest results and fixtures. 🔔\n\n" + tags;
