@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071224">
+<link rel="icon" href="data:,">
+<title>Candil Image Generator — Jadwal & Hasil Pertandingan</title>
+<meta name="description" content="Generator gambar jadwal dan hasil pertandingan Candil Sports, lengkap dengan caption siap copy untuk media sosial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071224; --bg2:#0a1a33; --surface:#0d203d; --surface2:#102747;
+  --line:rgba(148,190,255,.16); --text:#f2f7ff; --muted:#9db4d4;
+  --cyan:#22d3ee; --yellow:#facc15; --blue:#2563eb; --green:#22c55e; --red:#f87171;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--text);
+  font:15px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -120px, rgba(34,211,238,.16), transparent 60%),
+    radial-gradient(760px 420px at -10% 0, rgba(37,99,235,.22), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:40px}
+button:disabled{opacity:.55;cursor:wait}
+.wrap{width:min(1240px,100% - 32px);margin:0 auto;padding:22px 0 48px}
+
+/* ---------- intro ---------- */
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.intro h1{font-family:"Barlow Condensed",Archivo,sans-serif;font-size:clamp(34px,5.4vw,52px);line-height:.98;margin:0;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.intro h1 .hl{color:var(--yellow)}
+.intro p{color:var(--muted);margin:8px 0 0;max-width:620px}
+.brand-pill{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);color:var(--yellow);font-weight:800;font-size:12px;letter-spacing:1.6px;padding:9px 14px;border-radius:999px}
+.brand-pill svg{flex:0 0 auto}
+
+/* ---------- mode tabs ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(6,16,34,.72);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:18px}
+.tab{border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:"Barlow Condensed",Archivo,sans-serif;font-size:23px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:12px 8px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px}
+.tab small{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;text-transform:none;opacity:.85}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;box-shadow:0 10px 26px rgba(14,165,233,.28)}
+.tab.hasil[aria-selected="true"]{background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 10px 26px rgba(245,158,11,.28)}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:430px minmax(0,1fr);gap:18px;align-items:start}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card + .card{margin-top:18px}
+.card h2{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 14px;color:#cfe3ff;display:flex;align-items:center;gap:9px}
+.card h2 .num{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(34,211,238,.14);color:var(--cyan);font-size:12px;letter-spacing:0}
+.field{margin-bottom:12px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:rgba(4,12,26,.65);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+input::placeholder{color:#64799b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row-btn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.btn{border:0;border-radius:11px;padding:0 18px;height:46px;font-weight:800;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);color:#a5f3fc;width:100%;white-space:normal;height:auto;min-height:46px;padding:10px 14px;line-height:1.4}
+.btn-ghost:hover{background:rgba(34,211,238,.18)}
+.status{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.55}
+.status.show{display:block}
+.status.loading{background:rgba(34,211,238,.1);color:#a5f3fc}
+.status.ok{background:rgba(34,197,94,.12);color:#86efac}
+.status.error{background:rgba(248,113,113,.12);color:#fca5a5}
+.hint{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+
+/* match list */
+.search-wrap{margin-top:12px;display:none}
+.search-wrap.show{display:block}
+.match-list{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none}
+.match-list.show{display:block}
+.match-list-head{padding:9px 12px;background:rgba(4,12,26,.7);border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted)}
+.match-scroll{max-height:330px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.match-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid rgba(148,190,255,.09);background:transparent;color:var(--text);padding:10px 12px;min-height:48px}
+.match-item:last-child{border-bottom:0}
+.match-item:hover{background:rgba(34,211,238,.08)}
+.match-item.active{background:rgba(34,197,94,.13)}
+.match-item .teams{font-size:13.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;display:flex;justify-content:space-between;gap:10px}
+.match-item .score{color:var(--yellow);white-space:nowrap}
+.match-item .meta{font-size:11.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:.7px;padding:2px 7px;border-radius:99px;vertical-align:1px;margin-left:6px}
+.badge.ft{background:rgba(245,158,11,.18);color:#fbbf24}
+.badge.live{background:rgba(248,113,113,.18);color:#fca5a5}
+.badge.next{background:rgba(34,211,238,.15);color:#67e8f9}
+
+/* score inputs */
+.score-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.score-row input{height:58px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:700}
+.score-sep{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;color:var(--muted);padding-bottom:12px}
+#scoreField{display:none}
+body.mode-hasil #scoreField{display:block}
+body.mode-hasil #timeField{opacity:.85}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(4,12,26,.6);color:var(--muted);border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:700;min-height:42px;display:flex;align-items:center;gap:8px}
+.chip small{font-weight:500;opacity:.8}
+.chip[aria-pressed="true"]{border-color:var(--cyan);color:#fff;background:rgba(34,211,238,.14);box-shadow:0 0 0 1px var(--cyan) inset}
+.swatch{width:20px;height:20px;border-radius:6px;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}
+.upload-row{display:flex;gap:9px;flex-wrap:wrap}
+.upload-label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:11px;border:1px dashed rgba(148,190,255,.45);color:#cfe3ff;font-size:13px;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0;margin:0}
+.upload-label:hover{border-color:var(--cyan);color:#fff}
+#bgFile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#bgRemove{display:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:11px;padding:0 14px;min-height:44px;font-weight:700}
+#bgRemove.show{display:block}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--muted);font-size:12.5px;font-weight:700;padding:8px 0;min-height:36px}
+details .field{margin-top:8px}
+
+/* ---------- preview ---------- */
+.preview-col{position:sticky;top:16px;min-width:0}
+.canvas-shell{background:rgba(4,12,26,.55);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.canvas-frame{display:flex;justify-content:center;min-width:0}
+canvas#preview{display:block;width:100%;max-width:680px;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0a1a33}
+.layout>*{min-width:0}
+.download-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:14px}
+.file-name{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.file-name strong{color:#cfe3ff}
+.btn-download{height:54px;padding:0 26px;border-radius:13px;border:0;background:linear-gradient(135deg,#facc15,#f59e0b);color:#231a02;font-size:16px;font-weight:900;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(245,158,11,.3)}
+.btn-download:hover{filter:brightness(1.06)}
+
+/* ---------- captions ---------- */
+.captions{margin-top:18px}
+.caption-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.caption{background:rgba(4,12,26,.5);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.caption-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.caption-head h3{margin:0;font-size:14px;display:flex;align-items:center;gap:9px}
+.plat{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto}
+.plat.fb{background:#1877f2}.plat.ig{background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)}
+.plat.x{background:#111;border:1px solid #333}.plat.yt{background:#ff0033}
+.copy-btn{border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.1);color:#a5f3fc;font-weight:800;font-size:12.5px;padding:0 16px;border-radius:9px;min-height:40px}
+.copy-btn:hover{background:rgba(34,211,238,.2);color:#fff}
+.caption-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.7;color:#dbeafe;max-height:300px;overflow-y:auto}
+.char-count{font-size:11px;color:var(--muted);margin-top:9px}
+footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spacing:.4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:#facc15;color:#231a02;font-size:14px;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .preview-col{position:static;order:-1}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 22px);padding-top:16px}
+  .caption-grid{grid-template-columns:1fr}
+  .tab{font-size:19px;flex-direction:column;gap:1px;padding:10px 4px}
+  .download-row{grid-template-columns:1fr}
+  .btn-download{width:100%;justify-content:center}
+  .grid3{grid-template-columns:1fr 1fr}
+  .card{padding:15px}
+}
+</style>
+</head>
+<body class="mode-jadwal">
+<main class="wrap">
+
+  <section class="intro">
+    <div>
+      <h1>Generator <span class="hl">Jadwal</span> &amp; <span class="hl">Hasil</span><br>Pertandingan</h1>
+      <p>Pilih pertandingan dari API atau isi manual, atur ukuran dan tema, download gambarnya, lalu copy caption-nya untuk Facebook, Instagram, TikTok, X, dan YouTube.</p>
+    </div>
+    <span class="brand-pill">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
+      CANDIL SPORTS
+    </span>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Mode generator">
+    <button class="tab" id="tabJadwal" role="tab" aria-selected="true" type="button">📅 Jadwal <span id="tabJadwalCount"></span> <small>sebelum pertandingan</small></button>
+    <button class="tab hasil" id="tabHasil" role="tab" aria-selected="false" type="button">🏆 Hasil <span id="tabHasilCount"></span> <small>skor akhir / full time</small></button>
+  </div>
+
+  <div class="layout">
+    <!-- ================= CONTROLS ================= -->
+    <div>
+      <section class="card" aria-label="Pilih pertandingan">
+        <h2><span class="num">1</span> Pilih Pertandingan</h2>
+        <div class="field">
+          <label for="matchId">Match ID — ambil otomatis</label>
+          <div class="row-btn">
+            <input id="matchId" inputmode="numeric" autocomplete="off" placeholder="cth. 3062966">
+            <button class="btn btn-primary" id="fetchBtn" type="button">Fetch</button>
+          </div>
+          <div class="status" id="fetchStatus" role="status" aria-live="polite"></div>
+        </div>
+        <button class="btn btn-ghost" id="listBtn" type="button">📋 Muat Daftar Pertandingan (hasil 3 hari terakhir + jadwal 10 hari ke depan)</button>
+        <div class="search-wrap" id="searchWrap">
+          <label for="searchInput">Cari tim / kompetisi</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Ketik nama tim atau kompetisi…">
+        </div>
+        <div class="match-list" id="matchList" aria-live="polite"></div>
+        <p class="hint">Daftar mengikuti tab aktif: tab <strong>Jadwal</strong> hanya laga belum mulai (10 hari ke depan), tab <strong>Hasil</strong> hanya laga selesai (3 hari terakhir). Klik pertandingan untuk mengisi form, logo, dan skor otomatis. Semua kolom di bawah tetap bisa diedit manual.</p>
+      </section>
+
+      <section class="card" aria-label="Data pertandingan">
+        <h2><span class="num">2</span> Data Pertandingan</h2>
+        <div class="grid2">
+          <div class="field"><label for="teamA">Tim Tuan Rumah</label><input id="teamA" value="Bali United"></div>
+          <div class="field"><label for="teamB">Tim Tamu</label><input id="teamB" value="Persebaya"></div>
+        </div>
+        <div class="field"><label for="league">Kompetisi</label><input id="league" value="Indonesia: Liga 1"></div>
+        <div id="scoreField">
+          <label>Skor Akhir (Full Time)</label>
+          <div class="score-row">
+            <div class="field" style="margin:0"><input id="scoreA" type="number" min="0" max="99" value="0" aria-label="Skor tim tuan rumah"></div>
+            <div class="score-sep">–</div>
+            <div class="field" style="margin:0"><input id="scoreB" type="number" min="0" max="99" value="0" aria-label="Skor tim tamu"></div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="dateInput">Tanggal</label><input id="dateInput" type="date" value="2026-12-26"></div>
+          <div class="field" id="timeField"><label for="timeInput">Jam Kick-off (WIB)</label><input id="timeInput" type="time" value="15:30"></div>
+        </div>
+        <details>
+          <summary>Logo tim (URL) — terisi otomatis dari API</summary>
+          <div class="field"><label for="logoA">URL Logo Tuan Rumah</label><input id="logoA" value="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/team/images/24486/1m8gdvr03ty.png" placeholder="https://… (kosong = badge inisial)"></div>
+          <div class="field"><label for="logoB">URL Logo Tamu</label><input id="logoB" value="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/team/images/16874/1m8k0s3bwy2s.png" placeholder="https://… (kosong = badge inisial)"></div>
+        </details>
+        <p class="hint" id="logoStatus" role="status" aria-live="polite">Logo tim: memuat…</p>
+      </section>
+
+      <section class="card" aria-label="Desain gambar">
+        <h2><span class="num">3</span> Desain Gambar</h2>
+        <div class="field">
+          <label>Ukuran</label>
+          <div class="chips" id="sizeChips">
+            <button class="chip" type="button" data-w="1080" data-h="1080" aria-pressed="true">1080×1080 <small>Feed</small></button>
+            <button class="chip" type="button" data-w="1080" data-h="1350" aria-pressed="false">1080×1350 <small>Portrait</small></button>
+            <button class="chip" type="button" data-w="1920" data-h="1080" aria-pressed="false">1920×1080 <small>YouTube</small></button>
+            <button class="chip" type="button" data-w="1080" data-h="1920" aria-pressed="false">1080×1920 <small>Story/Reels</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tema Warna</label>
+          <div class="chips" id="themeChips">
+            <button class="chip" type="button" data-theme="biru" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#0b2a5b,#0ea5e9)"></span>Biru Candil</button>
+            <button class="chip" type="button" data-theme="emas" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#111,#b45309)"></span>Hitam Emas</button>
+            <button class="chip" type="button" data-theme="merah" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#450a0a,#dc2626)"></span>Merah</button>
+            <button class="chip" type="button" data-theme="hijau" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#052e22,#16a34a)"></span>Hijau Lapangan</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Background Sendiri (opsional)</label>
+          <div class="upload-row">
+            <label class="upload-label" for="bgFile">🖼️ Upload gambar background</label>
+            <input id="bgFile" type="file" accept="image/*">
+            <button id="bgRemove" type="button">Hapus background</button>
+          </div>
+          <p class="hint" id="bgHint">Foto stadion atau wallpaper tim Anda — otomatis diberi overlay gelap agar teks tetap terbaca.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Bahasa caption">
+        <h2><span class="num">4</span> Bahasa Caption</h2>
+        <div class="field" style="margin-bottom:0">
+          <label for="langSelect">Bahasa caption &amp; teks gambar</label>
+          <select id="langSelect">
+            <option value="id" selected>Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PREVIEW + CAPTIONS ================= -->
+    <div class="preview-col">
+      <section class="canvas-shell" aria-label="Preview gambar">
+        <div class="canvas-frame"><canvas id="preview" width="1080" height="1080" role="img" aria-label="Preview gambar jadwal atau hasil pertandingan"></canvas></div>
+        <div class="download-row">
+          <div class="file-name">File: <strong id="fileName">jadwal-bali-united-vs-persebaya.png</strong><br><span id="sizeLabel">1080 × 1080 px · PNG</span></div>
+          <button class="btn-download" id="downloadBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+            Download PNG
+          </button>
+        </div>
+      </section>
+
+      <section class="captions" aria-label="Caption siap copy">
+        <div class="card" style="margin-top:0">
+          <h2><span class="num">5</span> Caption Siap Copy — <span id="captionModeLabel">Mode Jadwal</span></h2>
+          <div class="caption-grid">
+            <div class="caption">
+              <div class="caption-head">
+                <h3><span class="plat fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>Facebook</h3>
+                <button class="copy-btn" type="button" data-copy="capFb">Copy</button>
+              </div>
+              <div class="caption-text" id="capFb"></div>
+            </div>
+            <div class="caption">
+              <div class="caption-head">
+                <h3><span class="plat ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span>Instagram / TikTok</h3>
+                <button class="copy-btn" type="button" data-copy="capIg">Copy</button>
+              </div>
+              <div class="caption-text" id="capIg"></div>
+            </div>
+            <div class="caption">
+              <div class="caption-head">
+                <h3><span class="plat x"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3Z"/></svg></span>Twitter / X</h3>
+                <button class="copy-btn" type="button" data-copy="capX">Copy</button>
+              </div>
+              <div class="caption-text" id="capX"></div>
+              <div class="char-count" id="capXCount"></div>
+            </div>
+            <div class="caption">
+              <div class="caption-head">
+                <h3><span class="plat yt"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg></span>YouTube (Judul + Deskripsi)</h3>
+                <button class="copy-btn" type="button" data-copy="capYt">Copy</button>
+              </div>
+              <div class="caption-text" id="capYt"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>CANDIL SPORTS · Candil Pro Studio — pantau skor langsungnya!</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function clean(v){ return String(v == null ? "" : v).trim().replace(/\s+/g, " "); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function slugTag(v){ return String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"").slice(0,30); }
+function fileSlug(v){ return String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40) || "tim"; }
+function initials(name){
+  var w = clean(name).split(" ").filter(Boolean);
+  if(!w.length) return "?";
+  if(w.length === 1) return w[0].slice(0,3).toUpperCase();
+  return (w[0][0] + w[w.length-1][0]).toUpperCase();
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* ================= STATE ================= */
+var state = {
+  mode: "jadwal",            // jadwal | hasil
+  w: 1080, h: 1080,
+  theme: "biru",
+  lang: "id",
+  bgImage: null,
+  logoImgA: null, logoImgB: null,
+  logoUrlA: "", logoUrlB: "",
+  logoTaintedA: false, logoTaintedB: false,
+  logoStateA: "idle", logoStateB: "idle",
+  suppressLogos: false
+};
+var THEMES = {
+  biru:  { top:"#0a2a5e", mid:"#071a3d", bottom:"#040d21", accent:"#facc15", accent2:"#22d3ee", pill:"rgba(34,211,238,.16)", pillText:"#a5f3fc" },
+  emas:  { top:"#26221a", mid:"#14120e", bottom:"#070605", accent:"#f5c542", accent2:"#f59e0b", pill:"rgba(245,197,66,.15)", pillText:"#fde68a" },
+  merah: { top:"#5b0f16", mid:"#38080f", bottom:"#1c0407", accent:"#facc15", accent2:"#fb7185", pill:"rgba(251,113,133,.16)", pillText:"#fecdd3" },
+  hijau: { top:"#0a3d2a", mid:"#062a1d", bottom:"#03170f", accent:"#facc15", accent2:"#4ade80", pill:"rgba(74,222,128,.15)", pillText:"#bbf7d0" }
+};
+
+function formData(){
+  return {
+    A: clean($("teamA").value) || "Tim Tuan Rumah",
+    B: clean($("teamB").value) || "Tim Tamu",
+    league: clean($("league").value) || "Football",
+    date: $("dateInput").value,
+    time: $("timeInput").value || "19:00",
+    scoreA: Math.max(0, parseInt($("scoreA").value, 10) || 0),
+    scoreB: Math.max(0, parseInt($("scoreB").value, 10) || 0)
+  };
+}
+function dateParts(iso, lang){
+  if(!iso) return { full:"", short:"", weekday:"" };
+  var d = new Date(iso + "T12:00:00");
+  if(isNaN(d)) return { full:"", short:"", weekday:"" };
+  var loc = lang === "id" ? "id-ID" : "en-US";
+  return {
+    full: d.toLocaleDateString(loc, { weekday:"long", day:"numeric", month:"long", year:"numeric" }),
+    short: d.toLocaleDateString(loc, { weekday:"long", day:"numeric", month:"long" }),
+    weekday: d.toLocaleDateString(loc, { weekday:"long" })
+  };
+}
+
+/* ================= CANVAS DRAW ================= */
+var canvas = $("preview"), ctx = canvas.getContext("2d");
+
+function roundRect(c, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  c.beginPath();
+  c.moveTo(x+r, y);
+  c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r);
+  c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r);
+  c.closePath();
+}
+function fitFont(c, text, maxW, startPx, weight, family){
+  var px = startPx;
+  c.font = weight + " " + px + "px " + family;
+  while(c.measureText(text).width > maxW && px > 18){
+    px -= 4; c.font = weight + " " + px + "px " + family;
+  }
+  return px;
+}
+function wrapName(c, name, maxW, px, family){
+  c.font = "700 " + px + "px " + family;
+  if(c.measureText(name).width <= maxW) return [name];
+  var words = name.split(" "), lines = [], cur = "";
+  words.forEach(function(w){
+    var test = cur ? cur + " " + w : w;
+    if(c.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if(cur) lines.push(cur);
+  if(lines.length > 2){
+    lines = [lines[0], lines.slice(1).join(" ")];
+    while(c.measureText(lines[1]).width > maxW && lines[1].length > 4)
+      lines[1] = lines[1].slice(0, -2).trim() + "…";
+  }
+  return lines;
+}
+var COND = '"Barlow Condensed", Archivo, sans-serif';
+var SANS = 'Archivo, system-ui, sans-serif';
+
+function drawLogo(c, img, name, cx, cy, r, theme){
+  // glow ring
+  c.save();
+  c.beginPath(); c.arc(cx, cy, r + r*0.10, 0, Math.PI*2);
+  c.fillStyle = "rgba(255,255,255,.10)"; c.fill();
+  c.beginPath(); c.arc(cx, cy, r, 0, Math.PI*2);
+  c.fillStyle = "#ffffff"; c.fill();
+  c.lineWidth = Math.max(3, r*0.045); c.strokeStyle = theme.accent; c.stroke();
+  c.clip();
+  if(img && img.naturalWidth){
+    var pad = r * 0.16, box = (r - pad) * 2;
+    var scale = Math.min(box / img.naturalWidth, box / img.naturalHeight);
+    var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+    c.drawImage(img, cx - dw/2, cy - dh/2, dw, dh);
+  } else {
+    c.fillStyle = theme.mid;
+    var ini = initials(name);
+    c.font = "700 " + (ini.length > 2 ? r*0.68 : r*0.92) + "px " + COND;
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(ini, cx, cy + r*0.04);
+  }
+  c.restore();
+}
+
+function draw(){
+  var d = formData(), th = THEMES[state.theme];
+  var W = state.w, H = state.h;
+  if(canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
+  canvas.style.maxWidth = Math.round(680 * Math.min(1, W / H)) + "px";
+  var landscape = W > H, tall = H > W * 1.45;
+  var u = W / 1080;                       // unit scale
+  var c = ctx;
+  c.clearRect(0, 0, W, H);
+
+  /* background */
+  var g = c.createLinearGradient(0, 0, W*0.3, H);
+  g.addColorStop(0, th.top); g.addColorStop(0.55, th.mid); g.addColorStop(1, th.bottom);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  if(state.bgImage && state.bgImage.naturalWidth){
+    var img = state.bgImage;
+    var sc = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+    c.drawImage(img, (W-dw)/2, (H-dh)/2, dw, dh);
+    var og = c.createLinearGradient(0, 0, 0, H);
+    og.addColorStop(0, "rgba(2,8,20,.78)");
+    og.addColorStop(0.5, "rgba(2,8,20,.62)");
+    og.addColorStop(1, "rgba(2,8,20,.88)");
+    c.fillStyle = og; c.fillRect(0, 0, W, H);
+  } else {
+    // diagonal light streaks
+    c.save();
+    c.globalAlpha = 0.07; c.fillStyle = "#ffffff";
+    for(var i = -2; i < 6; i++){
+      c.beginPath();
+      var x = i * W * 0.28;
+      c.moveTo(x, H); c.lineTo(x + W*0.42, 0); c.lineTo(x + W*0.52, 0); c.lineTo(x + W*0.10, H);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+    // pitch markings
+    c.save();
+    c.strokeStyle = "rgba(255,255,255,.10)"; c.lineWidth = 3*u;
+    c.beginPath(); c.arc(W/2, H*0.56, Math.min(W,H)*0.30, 0, Math.PI*2); c.stroke();
+    c.beginPath(); c.moveTo(W/2, H*0.20); c.lineTo(W/2, H*0.92); c.stroke();
+    c.beginPath(); c.arc(W/2, H*0.56, 7*u, 0, Math.PI*2);
+    c.fillStyle = "rgba(255,255,255,.14)"; c.fill();
+    c.restore();
+    // accent glow top
+    var rg = c.createRadialGradient(W/2, -H*0.08, 10, W/2, -H*0.08, W*0.75);
+    rg.addColorStop(0, hexA(th.accent2, 0.30)); rg.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = rg; c.fillRect(0, 0, W, H*0.6);
+  }
+
+  /* top accent bar */
+  c.fillStyle = th.accent; c.fillRect(0, 0, W, 10*u);
+
+  c.textAlign = "center"; c.textBaseline = "middle";
+
+  /* header */
+  var headerY = landscape ? H*0.115 : (tall ? H*0.085 : H*0.105);
+  var title = state.mode === "jadwal"
+    ? (state.lang === "id" ? "JADWAL PERTANDINGAN" : "MATCH SCHEDULE")
+    : (state.lang === "id" ? "HASIL PERTANDINGAN" : "MATCH RESULT");
+  var titlePx = fitFont(c, title, W*0.92, (landscape ? 92 : 104)*u, "700", COND);
+  c.font = "700 " + titlePx + "px " + COND;
+  c.fillStyle = "#ffffff";
+  c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 18*u; c.shadowOffsetY = 4*u;
+  c.fillText(title, W/2, headerY);
+  c.shadowBlur = 0; c.shadowOffsetY = 0;
+
+  // underline accent
+  var tw = c.measureText(title).width;
+  c.fillStyle = th.accent;
+  roundRect(c, W/2 - tw/2, headerY + titlePx*0.62, tw, 7*u, 4*u); c.fill();
+
+  /* league pill */
+  var league = d.league.toUpperCase();
+  var leaguePx = fitFont(c, league, W*0.8, 40*u, "800", SANS);
+  c.font = "800 " + leaguePx + "px " + SANS;
+  var lw = c.measureText(league).width + 64*u, lh = 62*u;
+  var leagueY = headerY + titlePx*0.62 + (landscape ? 58*u : 74*u);
+  c.fillStyle = th.pill;
+  roundRect(c, W/2 - lw/2, leagueY - lh/2, lw, lh, lh/2); c.fill();
+  c.strokeStyle = hexA(th.accent2, 0.55); c.lineWidth = 2*u;
+  roundRect(c, W/2 - lw/2, leagueY - lh/2, lw, lh, lh/2); c.stroke();
+  c.fillStyle = th.pillText;
+  c.fillText(league, W/2, leagueY + 2*u);
+
+  /* teams */
+  var centerY = landscape ? H*0.54 : (tall ? H*0.47 : H*0.52);
+  var hasil = state.mode === "hasil";
+  var logoR = (hasil ? (landscape ? 104 : tall ? 132 : 122) : (landscape ? 128 : tall ? 168 : 158)) * u;
+  var colA = W*(hasil ? 0.225 : 0.255), colB = W*(hasil ? 0.775 : 0.745);
+  drawLogo(c, (state.suppressLogos && state.logoTaintedA) ? null : state.logoImgA, d.A, colA, centerY - logoR*0.28, logoR, th);
+  drawLogo(c, (state.suppressLogos && state.logoTaintedB) ? null : state.logoImgB, d.B, colB, centerY - logoR*0.28, logoR, th);
+
+  var namePx = (landscape ? 62 : 72) * u;
+  [ [d.A, colA], [d.B, colB] ].forEach(function(pair){
+    var lines = wrapName(c, pair[0].toUpperCase(), W*0.42, namePx, COND);
+    var px = namePx;
+    if(lines.length === 1) px = fitFont(c, lines[0], W*0.42, namePx, "700", COND);
+    c.font = "700 " + px + "px " + COND;
+    c.fillStyle = "#ffffff";
+    c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 12*u; c.shadowOffsetY = 3*u;
+    lines.forEach(function(line, i){
+      c.fillText(line, pair[1], centerY + logoR*(hasil ? 1.22 : 0.95) + i * px * 1.02);
+    });
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+  });
+
+  /* center VS / score */
+  if(state.mode === "jadwal"){
+    var vsR = (landscape ? 62 : 72) * u;
+    c.beginPath(); c.arc(W/2, centerY - logoR*0.28, vsR, 0, Math.PI*2);
+    c.fillStyle = th.accent; c.fill();
+    c.lineWidth = 5*u; c.strokeStyle = "rgba(255,255,255,.9)"; c.stroke();
+    c.fillStyle = "#1a1402";
+    c.font = "700 " + vsR*1.05 + "px " + COND;
+    c.fillText("VS", W/2, centerY - logoR*0.28 + vsR*0.05);
+  } else {
+    var score = d.scoreA + " – " + d.scoreB;
+    var sPx = fitFont(c, score, W*0.26, (landscape ? 126 : 136)*u, "700", COND);
+    c.font = "700 " + sPx + "px " + COND;
+    c.fillStyle = th.accent;
+    c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 20*u; c.shadowOffsetY = 5*u;
+    c.fillText(score, W/2, centerY - logoR*0.30);
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+    var ft = "FULL TIME";
+    c.font = "800 " + 38*u + "px " + SANS;
+    var fw = c.measureText(ft).width + 52*u, fh = 58*u;
+    var ftY = centerY - logoR*0.30 + sPx*0.72;
+    c.fillStyle = "rgba(255,255,255,.14)";
+    roundRect(c, W/2 - fw/2, ftY - fh/2, fw, fh, fh/2); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 2*u;
+    roundRect(c, W/2 - fw/2, ftY - fh/2, fw, fh, fh/2); c.stroke();
+    c.fillStyle = "#ffffff";
+    c.fillText(ft, W/2, ftY + 2*u);
+  }
+
+  /* date/time info pill */
+  var dp = dateParts(d.date, state.lang);
+  var info = state.mode === "jadwal"
+    ? (dp.full ? dp.full + "  •  " + d.time.replace(":", ".") + " WIB" : d.time.replace(":", ".") + " WIB")
+    : (dp.full || "");
+  if(info){
+    var infoY = landscape ? H*0.845 : (tall ? H*0.745 : H*0.815);
+    var iPx = fitFont(c, info, W*0.86, 46*u, "700", SANS);
+    c.font = "700 " + iPx + "px " + SANS;
+    var iw = c.measureText(info).width + 76*u, ih = 78*u;
+    c.fillStyle = "rgba(2,10,24,.66)";
+    roundRect(c, W/2 - iw/2, infoY - ih/2, iw, ih, ih/2); c.fill();
+    c.strokeStyle = hexA(th.accent, 0.7); c.lineWidth = 2.5*u;
+    roundRect(c, W/2 - iw/2, infoY - ih/2, iw, ih, ih/2); c.stroke();
+    c.fillStyle = "#ffffff";
+    c.fillText(info, W/2, infoY + 2*u);
+  }
+
+  /* footer */
+  var footH = (landscape ? 86 : 104) * u;
+  c.fillStyle = "rgba(2,8,18,.82)";
+  c.fillRect(0, H - footH, W, footH);
+  c.fillStyle = th.accent; c.fillRect(0, H - footH, W, 5*u);
+  var brand = "CANDIL SPORTS";
+  var bPx = (landscape ? 52 : 60) * u;
+  c.font = "700 " + bPx + "px " + COND;
+  var bw = c.measureText(brand).width;
+  var sub = "  •  Candil Pro Studio";
+  c.font = "600 " + bPx*0.52 + "px " + SANS;
+  var sw = c.measureText(sub).width;
+  var startX = W/2 - (bw + sw)/2;
+  c.textAlign = "left";
+  c.font = "700 " + bPx + "px " + COND;
+  c.fillStyle = th.accent;
+  c.fillText(brand, startX, H - footH/2 + 3*u);
+  c.font = "600 " + bPx*0.52 + "px " + SANS;
+  c.fillStyle = "rgba(255,255,255,.85)";
+  c.fillText(sub, startX + bw, H - footH/2 + 3*u);
+  c.textAlign = "center";
+
+  updateFileName(d);
+}
+function hexA(hex, a){
+  var n = parseInt(hex.slice(1), 16);
+  return "rgba(" + (n>>16 & 255) + "," + (n>>8 & 255) + "," + (n & 255) + "," + a + ")";
+}
+function updateFileName(d){
+  var name = state.mode === "jadwal"
+    ? "jadwal-" + fileSlug(d.A) + "-vs-" + fileSlug(d.B) + ".png"
+    : "hasil-" + fileSlug(d.A) + "-" + d.scoreA + "-" + d.scoreB + "-" + fileSlug(d.B) + ".png";
+  $("fileName").textContent = name;
+  $("sizeLabel").textContent = state.w + " × " + state.h + " px · PNG";
+  return name;
+}
+
+/* ================= LOGO LOADING =================
+   CDN cfcdn menolak request tanpa Referer domain yang diizinkan
+   (halaman Space mengirim Referer origin-nya sendiri), jadi satu URL
+   saja tidak cukup. Urutan coba per logo:
+     1. URL cfcdn hasil fixLogoUrl
+     2. URL asli diganti https://zq.win007.com…
+     3. URL asli apa adanya
+   Putaran pertama semua kandidat dimuat dengan crossOrigin="anonymous"
+   supaya canvas tetap bisa di-download sebagai PNG. Bila semuanya gagal
+   (mis. host logo tidak mengirim header CORS), putaran kedua tanpa
+   crossOrigin agar logo tetap tampil di preview; logo seperti itu
+   ditandai "tainted" dan ditangani khusus saat download.
+   Setiap logo yang selesai dimuat langsung menggambar ulang canvas. */
+function logoCandidates(rawUrl){
+  var u = clean(rawUrl);
+  if(!u) return [];
+  var out = [];
+  function push(x){ if(x && out.indexOf(x) === -1) out.push(x); }
+  var path = null;
+  var m = u.match(/cfcdn\.aifvfjuf56juh\.cfd\/zqwin007\/(.+)$/i) ||
+          u.match(/zq\.(?:win007|titan007)\.com\/(.+)$/i) ||
+          u.match(/^zqwin007\/(.+)$/i);
+  if(m) path = m[1];
+  if(path){
+    push("https://cfcdn.aifvfjuf56juh.cfd/zqwin007/" + path);
+    push("https://zq.win007.com/" + path);
+    push("http://zq.win007.com/" + path);
+    if(/^https?:\/\//i.test(u)) push(u);
+  } else {
+    var embedded = u.match(/cfcdn\.aifvfjuf56juh\.cfd\/(https?:\/\/.+)$/i);
+    if(embedded){
+      push(u);
+      push(embedded[1].replace(/^http:\/\//i, "https://"));
+      push(embedded[1]);
+    } else {
+      if(/^http:\/\//i.test(u)) push(u.replace(/^http:\/\//i, "https://"));
+      push(u);
+    }
+  }
+  return out;
+}
+function updateLogoStatus(){
+  var el = $("logoStatus");
+  if(!el) return;
+  function label(s){
+    return s === "ok" ? "tampil ✓"
+      : s === "loading" ? "memuat…"
+      : s === "error" ? "gagal dimuat, badge inisial dipakai"
+      : "kosong, badge inisial dipakai";
+  }
+  el.textContent = "Logo tuan rumah: " + label(state.logoStateA) +
+    " · Logo tamu: " + label(state.logoStateB) + ".";
+}
+function loadLogo(url, which){
+  var key = which === "A" ? "logoImgA" : "logoImgB";
+  var urlKey = which === "A" ? "logoUrlA" : "logoUrlB";
+  var taintKey = which === "A" ? "logoTaintedA" : "logoTaintedB";
+  var stateKey = which === "A" ? "logoStateA" : "logoStateB";
+  if(state[urlKey] === url && (state[key] || !url)) return;
+  state[urlKey] = url; state[key] = null; state[taintKey] = false;
+  if(!url){ state[stateKey] = "idle"; updateLogoStatus(); draw(); return; }
+  state[stateKey] = "loading"; updateLogoStatus(); draw();
+  var candidates = logoCandidates(url);
+  var attempts = [];
+  candidates.forEach(function(c){ attempts.push({ src: c, cors: true }); });
+  candidates.forEach(function(c){
+    if(/^https:\/\//i.test(c)) attempts.push({ src: c, cors: false });
+  });
+  var i = 0;
+  (function next(){
+    if(state[urlKey] !== url) return;            // sudah diganti laga lain
+    if(i >= attempts.length){
+      state[key] = null; state[taintKey] = false; state[stateKey] = "error";
+      updateLogoStatus(); draw();
+      return;
+    }
+    var attempt = attempts[i++];
+    var img = new Image();
+    if(attempt.cors) img.crossOrigin = "anonymous";
+    img.onload = function(){
+      if(state[urlKey] !== url) return;
+      if(!img.naturalWidth){ next(); return; }
+      state[key] = img;
+      state[taintKey] = !attempt.cors;
+      state[stateKey] = "ok";
+      updateLogoStatus();
+      draw();                                     // render ulang setelah load
+    };
+    img.onerror = function(){ if(state[urlKey] === url) next(); };
+    img.src = attempt.src;
+  })();
+}
+function syncLogos(){
+  loadLogo(clean($("logoA").value), "A");
+  loadLogo(clean($("logoB").value), "B");
+}
+
+/* ================= CAPTIONS ================= */
+function winnerText(d, lang){
+  if(d.scoreA > d.scoreB) return lang === "id" ? d.A + " menang!" : d.A + " take the win!";
+  if(d.scoreB > d.scoreA) return lang === "id" ? d.B + " menang!" : d.B + " take the win!";
+  return lang === "id" ? "Berakhir imbang!" : "It ends all square!";
+}
+function hashtags(d, mode){
+  var tags = ["#fyp", mode === "jadwal" ? "#jadwalbola" : "#hasilbola", "#livescore",
+    "#" + slugTag(d.A), "#" + slugTag(d.B)];
+  var lg = slugTag(d.league.replace(/^[^:]+:\s*/, ""));
+  if(lg) tags.push("#" + lg);
+  tags.push("#sepakbola", "#candilsports");
+  return tags.filter(function(t, i){ return t.length > 1 && tags.indexOf(t) === i; }).join(" ");
+}
+function captions(){
+  var d = formData(), lang = state.lang, mode = state.mode;
+  var dp = dateParts(d.date, lang);
+  var timeWib = d.time.replace(":", ".") + " WIB";
+  var match = d.A + " vs " + d.B;
+  var scoreLine = d.A + " " + d.scoreA + " - " + d.scoreB + " " + d.B;
+  var tags = hashtags(d, mode);
+  var fb, ig, x, yt;
+
+  if(lang === "id" && mode === "jadwal"){
+    fb = "🔥 JANGAN SAMPAI KETINGGALAN! " + match + " — " + d.league + "!\n\n" +
+      "📅 " + dp.full + "\n⏰ Kick-off " + timeWib + "\n🏆 " + d.league + "\n\n" +
+      "Siapa jagoanmu? Tulis prediksi skormu di kolom komentar! 👇\n" +
+      "Pantau skor langsungnya di Candil Sports, dan jangan lupa follow + share biar temanmu nggak ketinggalan jadwalnya! ⚽\n\n" + tags;
+    ig = "🔥 " + match.toUpperCase() + " 🔥\n" + d.league + "\n\n" +
+      "📅 " + dp.short + "\n⏰ " + timeWib + "\n\n" +
+      "Catat jadwalnya, jangan sampai ketinggalan! Prediksi skormu berapa? Komentar di bawah 👇\n" +
+      "Follow @CandilSports untuk jadwal & hasil pertandingan setiap hari ⚽\n\n" + tags;
+    x = "🔥 " + match + " | " + d.league + " | " + dp.short + " · " + timeWib +
+      " — catat jadwalnya! Prediksi skormu? Pantau live score di Candil Sports. " + tags;
+    yt = "🔥 JADWAL " + match.toUpperCase() + " | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Candil Sports\n\n" +
+      match + " akan bertanding di " + d.league + " pada " + dp.full + ", kick-off " + timeWib + ".\n\n" +
+      "Tulis prediksi skormu di kolom komentar dan pantau skor langsungnya di Candil Sports!\n" +
+      "Jangan lupa LIKE, SHARE & SUBSCRIBE Candil Pro Studio untuk jadwal dan hasil pertandingan terbaru. 🔔\n\n" + tags;
+  } else if(lang === "id" && mode === "hasil"){
+    fb = "🏆 HASIL AKHIR! " + scoreLine + " (" + d.league + ")\n\n" +
+      winnerText(d, lang) + " Pertandingan " + match + " berakhir dengan skor " + d.scoreA + " - " + d.scoreB + ".\n\n" +
+      "Gimana menurutmu permainan kedua tim? Tulis pendapatmu di kolom komentar! 👇\n" +
+      "Pantau hasil pertandingan lainnya di Candil Sports, follow + share biar makin ramai! ⚽\n\n" + tags;
+    ig = "🏆 FULL TIME 🏆\n" + scoreLine.toUpperCase() + "\n" + d.league + "\n\n" +
+      winnerText(d, lang) + " 🔥\n" +
+      "Komentar pendapatmu tentang laga ini 👇\n" +
+      "Follow @CandilSports untuk hasil & jadwal pertandingan setiap hari ⚽\n\n" + tags;
+    x = "🏆 FULL TIME: " + scoreLine + " | " + d.league + " — " + winnerText(d, lang) +
+      " Komentar pendapatmu! Pantau hasil lainnya di Candil Sports. " + tags;
+    yt = "🏆 HASIL " + match.toUpperCase() + " " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Candil Sports\n\n" +
+      "Hasil akhir " + d.league + ": " + scoreLine + ". " + winnerText(d, lang) + "\n\n" +
+      "Tulis pendapatmu tentang pertandingan ini di kolom komentar!\n" +
+      "Jangan lupa LIKE, SHARE & SUBSCRIBE Candil Pro Studio untuk hasil dan jadwal pertandingan terbaru. 🔔\n\n" + tags;
+  } else if(lang === "en" && mode === "jadwal"){
+    fb = "🔥 DON'T MISS IT! " + match + " — " + d.league + "!\n\n" +
+      "📅 " + dp.full + "\n⏰ Kick-off " + timeWib + " (Western Indonesia Time)\n🏆 " + d.league + "\n\n" +
+      "Who are you backing? Drop your score prediction in the comments! 👇\n" +
+      "Follow the live score on Candil Sports, and hit follow + share so your friends don't miss it! ⚽\n\n" + tags;
+    ig = "🔥 " + match.toUpperCase() + " 🔥\n" + d.league + "\n\n" +
+      "📅 " + dp.short + "\n⏰ " + timeWib + "\n\n" +
+      "Save the date! What's your score prediction? Comment below 👇\n" +
+      "Follow @CandilSports for daily fixtures & results ⚽\n\n" + tags;
+    x = "🔥 " + match + " | " + d.league + " | " + dp.short + " · " + timeWib +
+      " — save the date! Your score prediction? Follow the live score on Candil Sports. " + tags;
+    yt = "🔥 " + match.toUpperCase() + " SCHEDULE | " + d.league + " — " + dp.short + " · " + timeWib + " | Live Score Candil Sports\n\n" +
+      match + " face off in the " + d.league + " on " + dp.full + ", kick-off " + timeWib + ".\n\n" +
+      "Drop your score prediction in the comments and follow the live score on Candil Sports!\n" +
+      "LIKE, SHARE & SUBSCRIBE to Candil Pro Studio for the latest fixtures and results. 🔔\n\n" + tags;
+  } else {
+    fb = "🏆 FULL TIME! " + scoreLine + " (" + d.league + ")\n\n" +
+      winnerText(d, lang) + " " + match + " finishes " + d.scoreA + " - " + d.scoreB + ".\n\n" +
+      "What did you make of the match? Tell us in the comments! 👇\n" +
+      "Follow more results on Candil Sports — follow + share to spread the word! ⚽\n\n" + tags;
+    ig = "🏆 FULL TIME 🏆\n" + scoreLine.toUpperCase() + "\n" + d.league + "\n\n" +
+      winnerText(d, lang) + " 🔥\n" +
+      "Drop your thoughts on the match below 👇\n" +
+      "Follow @CandilSports for daily results & fixtures ⚽\n\n" + tags;
+    x = "🏆 FULL TIME: " + scoreLine + " | " + d.league + " — " + winnerText(d, lang) +
+      " Your thoughts? More results on Candil Sports. " + tags;
+    yt = "🏆 " + match.toUpperCase() + " RESULT " + d.scoreA + "-" + d.scoreB + " | " + d.league + " Full Time | Candil Sports\n\n" +
+      d.league + " full-time result: " + scoreLine + ". " + winnerText(d, lang) + "\n\n" +
+      "Share your thoughts on the match in the comments!\n" +
+      "LIKE, SHARE & SUBSCRIBE to Candil Pro Studio for the latest results and fixtures. 🔔\n\n" + tags;
+  }
+  $("capFb").textContent = fb;
+  $("capIg").textContent = ig;
+  $("capX").textContent = x;
+  $("capYt").textContent = yt;
+  $("capXCount").textContent = x.length + " / 280 karakter" + (x.length > 280 ? " — kepanjangan untuk X, persingkat dulu ya" : "");
+  $("captionModeLabel").textContent = mode === "jadwal" ? "Mode Jadwal" : "Mode Hasil";
+}
+function refresh(){ draw(); captions(); }
+
+/* ================= COPY & DOWNLOAD ================= */
+function copyText(value, label){
+  function done(){ toast(label + " berhasil di-copy ✅"); }
+  function fallback(){
+    var area = document.createElement("textarea");
+    area.value = value; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    area.remove();
+    if(ok) done(); else toast("Copy gagal — blok teksnya lalu copy manual ya");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(value).then(done).catch(fallback);
+  else fallback();
+}
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var labels = { capFb:"Caption Facebook", capIg:"Caption Instagram/TikTok", capX:"Caption X", capYt:"Judul + deskripsi YouTube" };
+    copyText($(btn.getAttribute("data-copy")).textContent, labels[btn.getAttribute("data-copy")] || "Caption");
+  });
+});
+$("downloadBtn").addEventListener("click", function(){
+  var name = updateFileName(formData());
+  function save(blob, note){
+    if(!blob){ toast("Gagal membuat PNG — coba lagi ya"); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast(note || ("Gambar terdownload: " + name + " 🎉"));
+  }
+  /* Logo yang hanya bisa dimuat tanpa CORS membuat canvas tidak bisa
+     diekspor browser. Gambar ulang tanpa logo itu (badge inisial),
+     ekspor, lalu kembalikan preview berlogo. */
+  function exportWithoutTaintedLogos(){
+    state.suppressLogos = true;
+    canvas.width = state.w; canvas.height = state.h;   // reset taint
+    draw();
+    try {
+      canvas.toBlob(function(blob){
+        state.suppressLogos = false;
+        canvas.width = state.w; canvas.height = state.h;
+        draw();
+        save(blob, "PNG terdownload, tapi logo diganti badge inisial: host logo memblokir ekspor gambar dari browser ini.");
+      }, "image/png");
+    } catch(e2) {
+      state.suppressLogos = false; draw();
+      toast("Download terhalang logo/background dari luar — hapus background atau kosongkan URL logo, lalu coba lagi");
+    }
+  }
+  draw();
+  try {
+    canvas.toBlob(function(blob){
+      if(!blob && (state.logoTaintedA || state.logoTaintedB)) exportWithoutTaintedLogos();
+      else save(blob);
+    }, "image/png");
+  } catch(e) {
+    if(state.logoTaintedA || state.logoTaintedB) exportWithoutTaintedLogos();
+    else toast("Download terhalang logo/background dari luar — hapus background atau kosongkan URL logo, lalu coba lagi");
+  }
+});
+
+/* ================= MODE / SIZE / THEME / BG ================= */
+function setMode(mode){
+  state.mode = mode;
+  document.body.classList.toggle("mode-hasil", mode === "hasil");
+  document.body.classList.toggle("mode-jadwal", mode === "jadwal");
+  $("tabJadwal").setAttribute("aria-selected", mode === "jadwal" ? "true" : "false");
+  $("tabHasil").setAttribute("aria-selected", mode === "hasil" ? "true" : "false");
+  refresh();
+  if(typeof allMatches !== "undefined" && allMatches.length) renderList();
+}
+$("tabJadwal").addEventListener("click", function(){ setMode("jadwal"); });
+$("tabHasil").addEventListener("click", function(){ setMode("hasil"); });
+
+$("sizeChips").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-w]"); if(!btn) return;
+  state.w = parseInt(btn.getAttribute("data-w"), 10);
+  state.h = parseInt(btn.getAttribute("data-h"), 10);
+  this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
+  draw();
+});
+$("themeChips").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-theme]"); if(!btn) return;
+  state.theme = btn.getAttribute("data-theme");
+  this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
+  draw();
+});
+$("langSelect").addEventListener("change", function(){ state.lang = this.value; refresh(); });
+
+$("bgFile").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  if(!file) return;
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    state.bgImage = img;
+    $("bgRemove").classList.add("show");
+    $("bgHint").textContent = "Background aktif: " + file.name + " (overlay gelap otomatis).";
+    draw(); toast("Background terpasang 🖼️");
+  };
+  img.onerror = function(){ toast("File itu tidak bisa dibaca sebagai gambar"); };
+  img.src = url;
+});
+$("bgRemove").addEventListener("click", function(){
+  state.bgImage = null; $("bgFile").value = "";
+  this.classList.remove("show");
+  $("bgHint").textContent = "Foto stadion atau wallpaper tim Anda — otomatis diberi overlay gelap agar teks tetap terbaca.";
+  draw();
+});
+
+["teamA","teamB","league","dateInput","timeInput","scoreA","scoreB"].forEach(function(id){
+  $(id).addEventListener("input", refresh);
+});
+["logoA","logoB"].forEach(function(id){
+  $(id).addEventListener("change", syncLogos);
+});
+
+/* ================= API ================= */
+var API_BASE = "https://dapiab.aifvfjuf56juh.cfd/api";
+function fixLogoUrl(url){
+  if(!url) return "";
+  var u = String(url).trim();
+  if(/^https:\/\/cfcdn\.aifvfjuf56juh\.cfd\//i.test(u)) return u;
+  /* Persis fungsi fixLogoUrl Jalur, ditambah host zq.titan007.com yang
+     muncul di endpoint merge — path gambarnya sama di zqwin007, sedangkan
+     URL titan007 http mentah terblokir mixed-content di halaman https. */
+  return u
+    .replace("http//zq.win007.com", "zqwin007")
+    .replace("http://zq.win007.com", "zqwin007")
+    .replace("https://zq.win007.com", "zqwin007")
+    .replace("http//zq.titan007.com", "zqwin007")
+    .replace("http://zq.titan007.com", "zqwin007")
+    .replace("https://zq.titan007.com", "zqwin007")
+    .replace(/^\/?/, "https://cfcdn.aifvfjuf56juh.cfd/");
+}
+function setStatus(kind, msg){
+  var el = $("fetchStatus");
+  el.className = "status show " + kind;
+  el.textContent = msg;
+}
+function apiFetch(url, binary){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+  var opts = { method:"GET", mode:"cors", credentials:"omit", cache:"no-store" };
+  if(ctrl) opts.signal = ctrl.signal;
+  return fetch(url, opts).then(function(res){
+    if(timer) clearTimeout(timer);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return binary ? res.arrayBuffer() : res.json();
+  }, function(err){
+    if(timer) clearTimeout(timer);
+    throw new Error(err && err.name === "AbortError" ? "timeout 20 detik" : ((err && err.message) || "Failed to fetch"));
+  });
+}
+
+/* --- MessagePack decoder --- */
+function decodeMsgpack(buf){
+  var bytes = new Uint8Array(buf), pos = 0;
+  var td = (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8") : null;
+  function readStr(len){
+    var slice = bytes.subarray(pos, pos + len); pos += len;
+    if(td) return td.decode(slice);
+    var s = ""; for(var i = 0; i < slice.length; i++) s += String.fromCharCode(slice[i]);
+    return decodeURIComponent(escape(s));
+  }
+  function u8(){ return bytes[pos++]; }
+  function u16(){ var v = (bytes[pos] << 8) | bytes[pos+1]; pos += 2; return v; }
+  function u32(){ var v = (bytes[pos]*16777216) + (bytes[pos+1]<<16) + (bytes[pos+2]<<8) + bytes[pos+3]; pos += 4; return v; }
+  function i8(){ var v = bytes[pos++]; return v > 127 ? v - 256 : v; }
+  function i16(){ var v = u16(); return v > 32767 ? v - 65536 : v; }
+  function i32(){ var v = u32(); return v > 2147483647 ? v - 4294967296 : v; }
+  function i64(){
+    var hi = i32(), lo = u32();
+    return hi * 4294967296 + lo;
+  }
+  function f32(){
+    var b = new DataView(bytes.buffer, bytes.byteOffset + pos, 4); pos += 4;
+    return b.getFloat32(0, false);
+  }
+  function f64(){
+    var b = new DataView(bytes.buffer, bytes.byteOffset + pos, 8); pos += 8;
+    return b.getFloat64(0, false);
+  }
+  function readArray(len){ var a = []; for(var i = 0; i < len; i++) a.push(read()); return a; }
+  function readMap(len){
+    var o = {};
+    for(var i = 0; i < len; i++){ var k = read(); o[k] = read(); }
+    return o;
+  }
+  function read(){
+    var b = bytes[pos++];
+    if(b <= 0x7f) return b;
+    if(b >= 0xe0) return b - 256;
+    if(b >= 0x80 && b <= 0x8f) return readMap(b & 0x0f);
+    if(b >= 0x90 && b <= 0x9f) return readArray(b & 0x0f);
+    if(b >= 0xa0 && b <= 0xbf) return readStr(b & 0x1f);
+    switch(b){
+      case 0xc0: return null;
+      case 0xc2: return false;
+      case 0xc3: return true;
+      case 0xc4: { var l4 = u8(); var s4 = bytes.subarray(pos, pos+l4); pos += l4; return s4; }
+      case 0xc5: { var l5 = u16(); var s5 = bytes.subarray(pos, pos+l5); pos += l5; return s5; }
+      case 0xc6: { var l6 = u32(); var s6 = bytes.subarray(pos, pos+l6); pos += l6; return s6; }
+      case 0xc7: { var l7 = u8(); pos += 1 + l7; return null; }
+      case 0xc8: { var l8 = u16(); pos += 1 + l8; return null; }
+      case 0xc9: { var l9 = u32(); pos += 1 + l9; return null; }
+      case 0xca: return f32();
+      case 0xcb: return f64();
+      case 0xcc: return u8();
+      case 0xcd: return u16();
+      case 0xce: return u32();
+      case 0xcf: return i64();
+      case 0xd0: return i8();
+      case 0xd1: return i16();
+      case 0xd2: return i32();
+      case 0xd3: return i64();
+      case 0xd4: pos += 1 + 1; return null;
+      case 0xd5: pos += 1 + 2; return null;
+      case 0xd6: pos += 1 + 4; return null;
+      case 0xd7: pos += 1 + 8; return null;
+      case 0xd8: pos += 1 + 16; return null;
+      case 0xd9: return readStr(u8());
+      case 0xda: return readStr(u16());
+      case 0xdb: return readStr(u32());
+      case 0xdc: return readArray(u16());
+      case 0xdd: return readArray(u32());
+      case 0xde: return readMap(u16());
+      case 0xdf: return readMap(u32());
+      default: throw new Error("MessagePack byte tidak dikenal: 0x" + b.toString(16));
+    }
+  }
+  return read();
+}
+
+/* --- match normalisation --- */
+function matchTimeMs(m){
+  var t = m.matchTime_t != null ? m.matchTime_t : (m.matchTime != null ? m.matchTime : m.match_time);
+  if(t == null) return 0;
+  if(typeof t === "number"){
+    if(t > 1e12) return t;
+    if(t > 1e9) return t * 1000;
+    return 0;
+  }
+  var s = String(t).trim();
+  if(/^\d+$/.test(s)){
+    var n = Number(s);
+    return n > 1e12 ? n : (n > 1e9 ? n * 1000 : 0);
+  }
+  var parsed = Date.parse(s.replace(" ", "T"));
+  return isNaN(parsed) ? 0 : parsed;
+}
+function normalizeMatch(m){
+  if(!m || typeof m !== "object") return null;
+  var home = clean(m.homeName || m.home_name), away = clean(m.awayName || m.away_name);
+  if(!home || !away) return null;
+  return {
+    id: String(m.matchId != null ? m.matchId : (m.match_id != null ? m.match_id : "")),
+    league: clean(m.leagueEn || m.leagueName || m.competition_name) || "Football",
+    home: home, away: away,
+    homeLogo: fixLogoUrl(m.homeLogoUrl || m.home_logo || m.homeLogo || m.homeTeamLogo || (m.home_team && m.home_team.logo) || ""),
+    awayLogo: fixLogoUrl(m.awayLogoUrl || m.away_logo || m.awayLogo || m.awayTeamLogo || (m.away_team && m.away_team.logo) || ""),
+    homeScore: m.homeScore != null ? Number(m.homeScore) : null,
+    awayScore: m.awayScore != null ? Number(m.awayScore) : null,
+    state: m.state != null ? Number(m.state) : 0,
+    timeMs: matchTimeMs(m)
+  };
+}
+function collectMatches(node, out, depth){
+  if(!node || depth > 6) return;
+  if(Array.isArray(node)){
+    node.forEach(function(item){
+      var nm = normalizeMatch(item);
+      if(nm) out.push(nm);
+      else collectMatches(item, out, depth + 1);
+    });
+    return;
+  }
+  if(typeof node === "object"){
+    var nm2 = normalizeMatch(node);
+    if(nm2 && (node.matchList == null)) { /* single match object handled by caller */ }
+    Object.keys(node).forEach(function(k){ collectMatches(node[k], out, depth + 1); });
+  }
+}
+function jakartaDateStr(offsetDays){
+  var now = new Date(Date.now() + (offsetDays || 0) * 86400000);
+  var parts = new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Jakarta", year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(now);
+  var map = {}; parts.forEach(function(p){ map[p.type] = p.value; });
+  return map.year + "-" + map.month + "-" + map.day;
+}
+function applyMatch(m, sourceLabel){
+  $("teamA").value = m.home;
+  $("teamB").value = m.away;
+  $("league").value = m.league;
+  if(m.id) $("matchId").value = m.id;
+  $("logoA").value = m.homeLogo || "";
+  $("logoB").value = m.awayLogo || "";
+  if(m.timeMs){
+    var d = new Date(m.timeMs);
+    var parts = new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Jakarta", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(d);
+    var map = {}; parts.forEach(function(p){ map[p.type] = p.value; });
+    $("dateInput").value = map.year + "-" + map.month + "-" + map.day;
+    $("timeInput").value = (map.hour === "24" ? "00" : map.hour) + ":" + map.minute;
+  }
+  var finished = m.state === -1;
+  if(m.homeScore != null && isFinite(m.homeScore)) $("scoreA").value = m.homeScore;
+  if(m.awayScore != null && isFinite(m.awayScore)) $("scoreB").value = m.awayScore;
+  syncLogos();
+  setMode(finished ? "hasil" : "jadwal");
+  markActive(m.id);
+  setStatus("ok", "✅ " + m.home + " vs " + m.away + " (" + m.league + ")" +
+    (sourceLabel ? " — " + sourceLabel : "") +
+    (finished ? ". Mode Hasil aktif, skor " + $("scoreA").value + " - " + $("scoreB").value + "." : ". Mode Jadwal aktif.") +
+    " Gambar & caption sudah diperbarui.");
+  toast(m.home + " vs " + m.away + " dimuat ⚽");
+}
+
+/* --- fetch by Match ID --- */
+function extractMatchId(raw){
+  raw = clean(raw);
+  if(/^\d+$/.test(raw)) return raw;
+  var m = raw.match(/\d{4,}/g);
+  return m ? m[m.length - 1] : "";
+}
+/* Jadwal satu hari dari score/schedules (MessagePack).
+   Parameter date WAJIB pertama, kalau tidak API menjawab 403. */
+function fetchDayMatches(offset){
+  var date = jakartaDateStr(offset);
+  var url = API_BASE + "/score/schedules?date=" + date + "&lang=4&timezone=7&_t=" + Date.now();
+  return apiFetch(url, true)
+    .then(function(buf){
+      var data = decodeMsgpack(buf);
+      var out = [];
+      if(data && Array.isArray(data.matchList))
+        data.matchList.forEach(function(m){ var nm = normalizeMatch(m); if(nm) out.push(nm); });
+      else collectMatches(data, out, 0);
+      return out;
+    })
+    .catch(function(){ return []; });
+}
+function findMatchInSchedules(id){
+  var jobs = [];
+  for(var off = -3; off <= 10; off++) jobs.push(fetchDayMatches(off));
+  return Promise.all(jobs).then(function(results){
+    var found = null;
+    results.forEach(function(list){
+      list.forEach(function(m){ if(m.id === id && m.homeLogo && m.awayLogo) found = m; });
+    });
+    if(found) return found;
+    results.forEach(function(list){
+      list.forEach(function(m){ if(m.id === id) found = m; });
+    });
+    return found;
+  });
+}
+function fetchMatch(){
+  var id = extractMatchId($("matchId").value);
+  if(!id){
+    setStatus("error", "Isi Match ID dulu ya (angka saja, cth. 3062966) — atau klik Muat Daftar Pertandingan lalu pilih laganya.");
+    $("matchId").focus(); return;
+  }
+  $("matchId").value = id;
+  var btn = $("fetchBtn");
+  btn.disabled = true; btn.textContent = "Mengambil…";
+  setStatus("loading", "Mengambil pertandingan " + id + " dari API…");
+  apiFetch(API_BASE + "/ftb/detail?d=idn.tigoals246.com&lang=4&id=" + encodeURIComponent(id), false)
+    .then(function(json){
+      var found = [];
+      var single = normalizeMatch(json && (json.data || json.match || json));
+      if(single) found.push(single);
+      else collectMatches(json, found, 0);
+      var m = null;
+      found.forEach(function(x){ if(x.id === id) m = x; });
+      if(!m) m = found[0];
+      if(!m) throw new Error("data pertandingan tidak ditemukan di respons API");
+      if(m.homeLogo && m.awayLogo){ applyMatch(m, "via Match ID"); return null; }
+      /* Detail tanpa logo: lengkapi dari jadwal harian. */
+      return findMatchInSchedules(id).then(function(s){
+        if(s){
+          if(!m.homeLogo) m.homeLogo = s.homeLogo;
+          if(!m.awayLogo) m.awayLogo = s.awayLogo;
+          if(!m.timeMs) m.timeMs = s.timeMs;
+        }
+        applyMatch(m, "via Match ID");
+      });
+    })
+    .catch(function(err){
+      setStatus("loading", "Jalur detail gagal (" + err.message + ") — mencari di jadwal 3 hari lalu sampai 10 hari ke depan…");
+      return findMatchInSchedules(id).then(function(m){
+        if(m){ applyMatch(m, "via jadwal"); return; }
+        setStatus("error", "Fetch gagal: " + err.message + ", dan Match ID " + id + " tidak ada di jadwal 3 hari lalu – 10 hari ke depan. Cek koneksi / matikan VPN & ad-blocker untuk halaman ini, lalu coba lagi — atau muat daftar pertandingan, atau isi form manual di bawah.");
+      });
+    })
+    .then(function(){ btn.disabled = false; btn.textContent = "Fetch"; });
+}
+$("fetchBtn").addEventListener("click", fetchMatch);
+$("matchId").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); fetchMatch(); }
+});
+
+/* --- match list --- */
+var allMatches = [];
+function fmtListTime(ms){
+  if(!ms) return "";
+  var d = new Date(ms);
+  var date = new Intl.DateTimeFormat("id-ID", { timeZone:"Asia/Jakarta", weekday:"short", day:"numeric", month:"short" }).format(d);
+  var time = new Intl.DateTimeFormat("en-GB", { timeZone:"Asia/Jakarta", hour:"2-digit", minute:"2-digit" }).format(d);
+  return date + " · " + time + " WIB";
+}
+/* Daftar mengikuti tab aktif supaya laga jadwal tidak tenggelam oleh
+   laga selesai: Jadwal = belum mulai & kick-off masih di depan, urut
+   terdekat dulu; Hasil = sudah selesai, urut terbaru dulu. Batas tampil
+   300 diterapkan setelah filter tab + search. */
+function matchesForMode(mode){
+  var now = Date.now();
+  var list = allMatches.filter(function(m){
+    return mode === "hasil"
+      ? m.state === -1
+      : (m.state === 0 && m.timeMs > now);
+  });
+  list.sort(function(a, b){
+    return mode === "hasil"
+      ? (b.timeMs || 0) - (a.timeMs || 0)
+      : (a.timeMs || 0) - (b.timeMs || 0);
+  });
+  return list;
+}
+function renderList(){
+  var jadwal = matchesForMode("jadwal"), hasil = matchesForMode("hasil");
+  $("tabJadwalCount").textContent = allMatches.length ? "(" + jadwal.length + ")" : "";
+  $("tabHasilCount").textContent = allMatches.length ? "(" + hasil.length + ")" : "";
+  var modeList = state.mode === "hasil" ? hasil : jadwal;
+  var q = clean($("searchInput").value).toLowerCase();
+  var filtered = modeList.filter(function(m){
+    if(!q) return true;
+    return (m.home + " " + m.away + " " + m.league).toLowerCase().indexOf(q) !== -1;
+  });
+  var box = $("matchList");
+  var shown = filtered.slice(0, 300);
+  var modeLabel = state.mode === "hasil" ? "HASIL" : "JADWAL";
+  var html = '<div class="match-list-head">' +
+    modeLabel + " (" + modeList.length + ") · Jadwal (" + jadwal.length + ") · Hasil (" + hasil.length + ")" +
+    (q ? " — " + filtered.length + " cocok untuk “" + escapeHtml(q) + "”" : "") +
+    " — KLIK UNTUK PAKAI" + (filtered.length > shown.length ? " (menampilkan " + shown.length + " pertama, pakai search untuk mempersempit)" : "") + "</div>";
+  if(!shown.length)
+    html += '<div class="match-list-head" style="border:0">' +
+      (q ? "Tidak ada pertandingan " + modeLabel.toLowerCase() + " yang cocok. Coba kata kunci lain, atau ganti tab Jadwal/Hasil."
+         : "Belum ada pertandingan " + modeLabel.toLowerCase() + " di daftar ini. Coba ganti tab Jadwal/Hasil atau muat ulang daftar.") +
+      "</div>";
+  html += '<div class="match-scroll">';
+  shown.forEach(function(m){
+    var idx = allMatches.indexOf(m);
+    var badge = m.state === -1 ? '<span class="badge ft">SELESAI</span>'
+      : (m.state > 0 ? '<span class="badge live">LIVE</span>' : '<span class="badge next">JADWAL</span>');
+    var score = (m.state !== 0 && m.homeScore != null && m.awayScore != null)
+      ? '<span class="score">' + m.homeScore + " - " + m.awayScore + "</span>" : "";
+    html += '<button type="button" class="match-item" data-idx="' + idx + '" data-id="' + escapeHtml(m.id) + '">' +
+      '<span class="teams"><span>' + escapeHtml(m.home) + " vs " + escapeHtml(m.away) + badge + "</span>" + score + "</span>" +
+      '<span class="meta">' + escapeHtml(m.league) + (m.timeMs ? " · " + fmtListTime(m.timeMs) : "") +
+      (m.id ? " · ID " + escapeHtml(m.id) : "") + "</span></button>";
+  });
+  html += "</div>";
+  box.innerHTML = html;
+  box.classList.add("show");
+  box.querySelectorAll(".match-item").forEach(function(el){
+    el.addEventListener("click", function(){
+      var m = allMatches[Number(el.getAttribute("data-idx"))];
+      if(m) applyMatch(m, "dari daftar");
+    });
+  });
+  markActive(clean($("matchId").value));
+}
+function markActive(id){
+  document.querySelectorAll(".match-item").forEach(function(el){
+    el.classList.toggle("active", !!id && el.getAttribute("data-id") === String(id));
+  });
+}
+$("searchInput").addEventListener("input", renderList);
+
+function loadList(){
+  var btn = $("listBtn");
+  btn.disabled = true; btn.textContent = "Memuat daftar pertandingan…";
+  setStatus("loading", "Mengambil daftar pertandingan dari API (hasil 3 hari terakhir + jadwal 10 hari ke depan)…");
+  var jobs = [];
+  // merge/schedules (JSON)
+  jobs.push(apiFetch(API_BASE + "/merge/schedules?d=idn.tigoals246.com&lang=4", false)
+    .then(function(json){ var out = []; collectMatches(json, out, 0); return out; })
+    .catch(function(){ return []; }));
+  // score/schedules per day (MessagePack) — date MUST be the first param
+  for(var off = -3; off <= 10; off++) jobs.push(fetchDayMatches(off));
+  Promise.all(jobs).then(function(results){
+    var seen = {}, merged = [];
+    results.forEach(function(list){
+      list.forEach(function(m){
+        var key = m.id || (m.home + "|" + m.away + "|" + m.timeMs);
+        if(seen[key]){
+          /* Duplikat dari sumber lain: lengkapi logo/skor yang kosong,
+             jangan sampai entri pertama tanpa logo menelan yang berlogo. */
+          var prev = seen[key];
+          if(!prev.homeLogo && m.homeLogo) prev.homeLogo = m.homeLogo;
+          if(!prev.awayLogo && m.awayLogo) prev.awayLogo = m.awayLogo;
+          if(prev.homeScore == null && m.homeScore != null) prev.homeScore = m.homeScore;
+          if(prev.awayScore == null && m.awayScore != null) prev.awayScore = m.awayScore;
+          if(!prev.timeMs && m.timeMs) prev.timeMs = m.timeMs;
+          return;
+        }
+        seen[key] = m; merged.push(m);
+      });
+    });
+    merged.sort(function(a, b){ return (a.timeMs || 0) - (b.timeMs || 0); });
+    allMatches = merged;
+    btn.disabled = false;
+    btn.textContent = "📋 Muat Ulang Daftar Pertandingan";
+    if(!merged.length){
+      setStatus("error", "Daftar pertandingan kosong / API tidak terjangkau dari browser ini. Cek koneksi, matikan VPN & ad-blocker untuk halaman ini, lalu coba lagi — form manual di bawah tetap bisa dipakai.");
+      return;
+    }
+    $("searchWrap").classList.add("show");
+    renderList();
+    setStatus("ok", "✅ Daftar dimuat: Jadwal (" + matchesForMode("jadwal").length +
+      ") laga belum mulai 10 hari ke depan · Hasil (" + matchesForMode("hasil").length +
+      ") laga selesai. Daftar mengikuti tab aktif — cari tim/kompetisi di kolom search, lalu klik laganya.");
+  });
+}
+$("listBtn").addEventListener("click", loadList);
+
+/* ================= INIT ================= */
+refresh();
+syncLogos();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
+</script>
+</body>
+</html>
