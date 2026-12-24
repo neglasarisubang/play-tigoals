@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candil Artikel Generator — Artikel Blogspot Siap Copas</title>
+<meta name="description" content="Generator artikel jadwal dan hasil pertandingan siap copas ke Blogspot, lengkap dengan gambar, judul dan deskripsi SEO.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#060f24;color:#e5edf9}
+header{background:linear-gradient(120deg,#0b2a52,#12263f 60%,#1d4e79);padding:22px 18px;border-bottom:4px solid #facc15}
+header h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:#bcd2ec}.wrap{max-width:1180px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#0c1d3d;border:1px solid #1e3a63;border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px;color:#facc15;letter-spacing:.4px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2b4a78;background:#081831;color:#fff;margin:4px 0 10px;font-size:14px}
+textarea{min-height:90px}button{background:#facc15;color:#12263f;border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer;margin:2px}
+button.alt{background:#38bdf8;color:#06263f}button.ghost{background:#16305a;color:#dbeafe}
+.tabs button.active{background:#facc15;color:#12263f}.tabs button{background:#16305a;color:#dbeafe}
+#list{max-height:420px;overflow:auto}.match{padding:9px;border-bottom:1px solid #1e3a63;cursor:pointer;border-radius:6px}
+.match:hover,.match.sel{background:#16305a}.match b{font-size:14px}.match small{color:#9db8d8;display:block;margin-top:2px}
+#status{color:#fde68a;min-height:20px;font-size:13px}.err{color:#fca5a5}
+.opt{border:1px solid #2b4a78;border-radius:8px;padding:10px;margin:6px 0;cursor:pointer;background:#081831}
+.opt.sel{border-color:#facc15;background:#13294d}.badge{background:#facc15;color:#12263f;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:20px}
+.len{font-size:12px;color:#9db8d8}.len.ok{color:#4ade80;font-weight:bold}
+#preview{background:#fff;color:#1f2937;border-radius:10px;padding:20px;max-height:700px;overflow:auto}
+#featured{max-width:100%;border-radius:10px;display:block}
+label{font-size:13px;color:#bcd2ec}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+small.note{color:#9db8d8;line-height:1.5;display:block}
+.candil-artikel{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.75;color:#1f2937;max-width:100%;}
+.candil-artikel .candil-p{margin:0 0 16px;}
+.candil-artikel .candil-h2{font-size:21px;line-height:1.35;color:#12263f;margin:28px 0 12px;padding-bottom:6px;border-bottom:3px solid #facc15;}
+.candil-artikel .candil-figure{margin:0 0 20px;text-align:center;}
+.candil-artikel .candil-img{max-width:100%;height:auto;border-radius:10px;}
+.candil-artikel .candil-caption{font-size:13px;color:#6b7280;margin-top:8px;line-height:1.5;}
+.candil-artikel .candil-table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14.5px;}
+.candil-artikel .candil-th{background:#12263f;color:#ffffff;text-align:left;padding:9px 10px;font-size:13px;}
+.candil-artikel .candil-th-center{background:#12263f;color:#ffffff;text-align:center;padding:9px 10px;font-size:13px;}
+.candil-artikel .candil-td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;}
+.candil-artikel .candil-td-center{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;text-align:center;}
+.candil-artikel .candil-td-score{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:bold;white-space:nowrap;}
+.candil-artikel .candil-league-note{color:#6b7280;font-size:12.5px;}
+.candil-artikel .candil-info{background:#f3f7fd;border:1px solid #d7e5f7;border-radius:10px;padding:16px 18px;margin:0 0 20px;}
+.candil-artikel .candil-info-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px dashed #d7e5f7;}
+.candil-artikel .candil-info-key{color:#52657d;}
+.candil-artikel .candil-info-val{text-align:right;}
+.candil-artikel .candil-goals{margin:0 0 18px;padding-left:20px;}
+.candil-artikel .candil-goal{margin-bottom:6px;}
+.candil-artikel .candil-faq-q{font-weight:bold;color:#12263f;margin:18px 0 4px;}
+.candil-artikel .candil-cta{background:#12263f;color:#ffffff;border-radius:10px;padding:18px;margin:26px 0 6px;text-align:center;}
+.candil-artikel .candil-cta-title{font-size:17px;font-weight:bold;}
+.candil-artikel .candil-cta-text{margin-top:6px;}
+.candil-artikel .candil-cta-link{display:inline-block;background:#facc15;color:#12263f;font-weight:bold;text-decoration:none;padding:11px 22px;border-radius:8px;margin-top:10px;}
+</style></head><body>
+<header><h1>⚽ Candil Artikel Generator</h1><p>Artikel Blogspot siap copas untuk tigoals.candil.eu.org — lengkap gambar, judul &amp; deskripsi SEO. CSS cukup dipasang sekali di template.</p></header>
+<div class="wrap"><div class="grid">
+<div>
+<div class="card"><h2>1. PILIH PERTANDINGAN</h2>
+<div class="tabs row"><button id="tabJadwal" class="active">Jadwal (0)</button><button id="tabHasil">Hasil (0)</button><button id="btnReload" class="ghost">↻ Muat Ulang</button></div>
+<input id="search" placeholder="Search tim / kompetisi...">
+<div id="list"><small class="note">Memuat data API...</small></div>
+<div id="status"></div></div>
+<div class="card"><h2>ATAU FETCH MATCH ID</h2><div class="row"><input id="matchId" placeholder="Contoh: 3062966" style="flex:1"><button id="btnFetch">Fetch</button></div></div>
+<div class="card"><h2>ATAU ISI MANUAL</h2>
+<label>Tim tuan rumah</label><input id="mHome"><label>Tim tamu</label><input id="mAway">
+<label>Kompetisi</label><input id="mLeague" value="Indonesia: Liga 1">
+<label>Tanggal &amp; jam (WIB)</label><input id="mTime" type="datetime-local">
+<label>Skor (kosongkan bila jadwal)</label><div class="row"><input id="mHS" type="number" placeholder="Home" style="flex:1"><input id="mAS" type="number" placeholder="Away" style="flex:1"></div>
+<button id="btnManual">Buat Artikel Manual</button></div>
+<div class="card"><h2>CSS TEMPLATE BLOGGER (PASANG SEKALI)</h2>
+<small class="note">Sudah tertanam di template ter-upgrade Anda, jadi tidak perlu dipasang lagi. Kotak ini hanya cadangan: paste sekali sebelum &lt;/head&gt; di Tema &gt; Edit HTML. Artikel hasil generate bersih tanpa CSS.</small>
+<textarea id="cssBox" readonly style="min-height:150px"></textarea><button data-copy="cssBox">Copy CSS</button></div>
+</div>
+<div>
+<div class="card"><h2>2. JENIS ARTIKEL</h2>
+<select id="jenis"><option value="jadwal">Jadwal &amp; Preview Pertandingan</option><option value="hasil">Hasil &amp; Review Pertandingan</option><option value="harian">Jadwal Bola Hari Ini</option></select>
+<div class="row"><label><input type="radio" name="mode" value="template" checked style="width:auto"> CSS di template (bersih)</label>
+<label><input type="radio" name="mode" value="inline" style="width:auto"> Inline style (tanpa pasang CSS)</label></div>
+<div id="logoStatus"><small class="note">Pilih pertandingan untuk membuat artikel.</small></div></div>
+<div class="card"><h2>3. GAMBAR FEATURED 1200×630</h2><img id="featured" alt="Gambar featured artikel"><div class="row" style="margin-top:8px">
+<button id="btnDl">Download Gambar</button><span id="imgInfo" class="len"></span></div>
+<small class="note">Gambar sudah tertanam di HTML artikel, sekali paste di Blogspot langsung tampil.</small></div>
+<div class="card"><h2>4. REKOMENDASI JUDUL SEO</h2><div id="titles"></div></div>
+<div class="card"><h2>5. DESKRIPSI PENELUSURAN</h2><div id="metas"></div></div>
+<div class="card"><h2>6. LABEL &amp; PERMALINK</h2><label>Label Blogspot</label><input id="labels"><button data-copy="labels">Copy Label</button>
+<label>Permalink (slug)</label><input id="slug"><button data-copy="slug">Copy Permalink</button></div>
+<div class="card"><h2>7. HTML ARTIKEL (PASTE DI TAMPILAN HTML BLOGSPOT)</h2>
+<textarea id="htmlOut" readonly style="min-height:180px"></textarea>
+<div class="row"><button id="btnCopyHtml">Copy HTML Artikel</button><button id="btnCopyAll" class="alt">Copy Semua</button><span id="wordInfo" class="len"></span></div></div>
+<div class="card"><h2>PRATINJAU ARTIKEL</h2><div id="preview"><small>Pilih pertandingan dulu.</small></div></div>
+</div></div></div>
+<script>
+'use strict';
+const API='https://dapiab.aifvfjuf56juh.cfd', SITE='https://tigoals.candil.eu.org/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function fixLogoUrl(url){if(!url)return'';return url.replace('http//zq.win007.com','zqwin007').replace('http://zq.win007.com','zqwin007').replace('https://zq.win007.com','zqwin007').replace(/^\/?/,'https://cfcdn.aifvfjuf56juh.cfd/');}
+const BLOGGER_CSS='<style>\n/* Candil Artikel Generator — CSS artikel Tigoals, pasang sekali saja */\n'
++'.candil-artikel{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.75;color:#1f2937;max-width:100%;}\n'
++'.candil-artikel .candil-p{margin:0 0 16px;}\n'
++'.candil-artikel .candil-h2{font-size:21px;line-height:1.35;color:#12263f;margin:28px 0 12px;padding-bottom:6px;border-bottom:3px solid #facc15;}\n'
++'.candil-artikel .candil-figure{margin:0 0 20px;text-align:center;}\n'
++'.candil-artikel .candil-img{max-width:100%;height:auto;border-radius:10px;}\n'
++'.candil-artikel .candil-caption{font-size:13px;color:#6b7280;margin-top:8px;line-height:1.5;}\n'
++'.candil-artikel .candil-table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14.5px;}\n'
++'.candil-artikel .candil-th{background:#12263f;color:#ffffff;text-align:left;padding:9px 10px;font-size:13px;}\n'
++'.candil-artikel .candil-th-center{background:#12263f;color:#ffffff;text-align:center;padding:9px 10px;font-size:13px;}\n'
++'.candil-artikel .candil-td{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;}\n'
++'.candil-artikel .candil-td-center{padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;text-align:center;}\n'
++'.candil-artikel .candil-td-score{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:bold;white-space:nowrap;}\n'
++'.candil-artikel .candil-league-note{color:#6b7280;font-size:12.5px;}\n'
++'.candil-artikel .candil-info{background:#f3f7fd;border:1px solid #d7e5f7;border-radius:10px;padding:16px 18px;margin:0 0 20px;}\n'
++'.candil-artikel .candil-info-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px dashed #d7e5f7;}\n'
++'.candil-artikel .candil-info-key{color:#52657d;}\n'
++'.candil-artikel .candil-info-val{text-align:right;}\n'
++'.candil-artikel .candil-goals{margin:0 0 18px;padding-left:20px;}\n'
++'.candil-artikel .candil-goal{margin-bottom:6px;}\n'
++'.candil-artikel .candil-faq-q{font-weight:bold;color:#12263f;margin:18px 0 4px;}\n'
++'.candil-artikel .candil-cta{background:#12263f;color:#ffffff;border-radius:10px;padding:18px;margin:26px 0 6px;text-align:center;}\n'
++'.candil-artikel .candil-cta-title{font-size:17px;font-weight:bold;}\n'
++'.candil-artikel .candil-cta-text{margin-top:6px;}\n'
++'.candil-artikel .candil-cta-link{display:inline-block;background:#facc15;color:#12263f;font-weight:bold;text-decoration:none;padding:11px 22px;border-radius:8px;margin-top:10px;}\n'
++'</style>';
+const STYLES={};
+BLOGGER_CSS.split('\n').forEach(l=>{const m=l.match(/^\.candil-artikel(?: \.([\w-]+))?\{(.*)\}$/);if(m)STYLES[m[1]||'candil-artikel']=m[2];});
+function toInline(html){return html.replace(/class="([^"]+)"/g,(m,c)=>{const s=c.split(' ').map(x=>STYLES[x]||'').join('');return s?'style="'+s+'"':m;});}
+function msgpack(buf){const b=new Uint8Array(buf),dv=new DataView(buf);let p=0;const dec=new TextDecoder();
+function str(n){const s=dec.decode(b.subarray(p,p+n));p+=n;return s;}
+function val(){const t=b[p++];
+if(t<0x80)return t;if(t>=0xe0)return t-256;
+if(t<0x90){const o={};for(let i=0;i<(t&15);i++){const k=val();o[k]=val();}return o;}
+if(t<0xa0){const a=[];for(let i=0;i<(t&15);i++)a.push(val());return a;}
+if(t<0xc0)return str(t&31);
+switch(t){case 0xc0:return null;case 0xc2:return false;case 0xc3:return true;
+case 0xca:{const v=dv.getFloat32(p);p+=4;return v;}case 0xcb:{const v=dv.getFloat64(p);p+=8;return v;}
+case 0xcc:return b[p++];case 0xcd:{const v=dv.getUint16(p);p+=2;return v;}case 0xce:{const v=dv.getUint32(p);p+=4;return v;}
+case 0xcf:{const v=Number(dv.getBigUint64(p));p+=8;return v;}
+case 0xd0:{const v=dv.getInt8(p);p+=1;return v;}case 0xd1:{const v=dv.getInt16(p);p+=2;return v;}
+case 0xd2:{const v=dv.getInt32(p);p+=4;return v;}case 0xd3:{const v=Number(dv.getBigInt64(p));p+=8;return v;}
+case 0xd9:return str(b[p++]);case 0xda:{const n=dv.getUint16(p);p+=2;return str(n);}
+case 0xdb:{const n=dv.getUint32(p);p+=4;return str(n);}
+case 0xdc:{const n=dv.getUint16(p);p+=2;const a=[];for(let i=0;i<n;i++)a.push(val());return a;}
+case 0xdd:{const n=dv.getUint32(p);p+=4;const a=[];for(let i=0;i<n;i++)a.push(val());return a;}
+case 0xde:{const n=dv.getUint16(p);p+=2;const o={};for(let i=0;i<n;i++){const k=val();o[k]=val();}return o;}
+case 0xdf:{const n=dv.getUint32(p);p+=4;const o={};for(let i=0;i<n;i++){const k=val();o[k]=val();}return o;}
+case 0xc4:{const n=b[p++];p+=n;return null;}case 0xc5:{const n=dv.getUint16(p);p+=2+n;return null;}
+case 0xc6:{const n=dv.getUint32(p);p+=4+n;return null;}
+default:if(t>=0xd4&&t<=0xd8){p+=[1,2,4,8,16][t-0xd4]+1;return null;}throw new Error('MessagePack tidak dikenal: '+t);}}
+return val();}
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function wib(ts){return new Date(ts+7*3600e3);}
+function fmtTgl(ts){const d=wib(ts);return HARI[d.getUTCDay()]+', '+d.getUTCDate()+' '+BULAN[d.getUTCMonth()]+' '+d.getUTCFullYear();}
+function fmtTglS(ts){const d=wib(ts);return d.getUTCDate()+' '+BULAN[d.getUTCMonth()]+' '+d.getUTCFullYear();}
+function fmtJam(ts){const d=wib(ts);return String(d.getUTCHours()).padStart(2,'0')+'.'+String(d.getUTCMinutes()).padStart(2,'0')+' WIB';}
+function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90);}
+let allMatches=[],tab='jadwal',cur=null,detail=null,analysis=null,imgData='',selTitle=0,selMeta=0,titles=[],metas=[],articleHtml='';
+function setStatus(t,err){$('status').innerHTML=err?'<span class="err">'+esc(t)+'</span>':esc(t);}
+async function fetchJSON(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+async function loadList(){setStatus('Memuat data API...');const jobs=[],seen=new Map();let errs=[];
+jobs.push(fetchJSON(API+'/api/merge/schedules?d=idn.tigoals246.com&lang=4').then(d=>(d.matchList||[]).forEach(m=>seen.set(m.matchId,m))).catch(e=>errs.push('merge: '+e.message)));
+const today=new Date(Date.now()+7*3600e3);
+for(let i=-3;i<=10;i++){const d=new Date(today.getTime()+i*864e5),ds=d.toISOString().slice(0,10);
+jobs.push(fetch(API+'/api/score/schedules?date='+ds+'&lang=4&timezone=7&_t='+Date.now()).then(async r=>{if(!r.ok)throw new Error('HTTP '+r.status);const d2=msgpack(await r.arrayBuffer());(d2.matchList||[]).forEach(m=>seen.set(m.matchId,m));}).catch(e=>errs.push(ds+': '+e.message)));}
+await Promise.all(jobs);allMatches=[...seen.values()];
+if(!allMatches.length){setStatus('Gagal memuat API. '+errs.slice(0,3).join(' | '),1);$('list').innerHTML='<small class="note">Data kosong. Coba Muat Ulang, atau pakai Fetch Match ID / form manual.</small>';return;}
+setStatus('API OK: '+allMatches.length+' pertandingan termuat.'+(errs.length?' Sebagian tanggal gagal: '+errs.length+'.':''));renderList();}
+function filtered(){const now=Date.now(),q=$('search').value.trim().toLowerCase();
+let a=allMatches.filter(m=>tab==='jadwal'?(m.state===0&&m.matchTime_t>=now-3*3600e3):(m.state===-1));
+if(q)a=a.filter(m=>(m.homeName+' '+m.awayName+' '+m.leagueEn).toLowerCase().includes(q));
+a.sort((x,y)=>tab==='jadwal'?x.matchTime_t-y.matchTime_t:y.matchTime_t-x.matchTime_t);return a;}
+function renderList(){const now=Date.now();
+$('tabJadwal').textContent='Jadwal ('+allMatches.filter(m=>m.state===0&&m.matchTime_t>=now-3*3600e3).length+')';
+$('tabHasil').textContent='Hasil ('+allMatches.filter(m=>m.state===-1).length+')';
+const a=filtered().slice(0,300);
+$('list').innerHTML=a.length?a.map(m=>'<div class="match'+(cur&&cur.matchId===m.matchId?' sel':'')+'" data-id="'+m.matchId+'"><b>'+esc(m.homeName)+(m.state===-1?' '+m.homeScore+'-'+m.awayScore+' ':' vs ')+esc(m.awayName)+'</b><small>'+esc(m.leagueEn)+' • '+fmtTgl(m.matchTime_t)+' • '+fmtJam(m.matchTime_t)+'</small></div>').join(''):'<small class="note">Tidak ada pertandingan cocok.</small>';
+document.querySelectorAll('.match').forEach(el=>el.onclick=()=>{const m=allMatches.find(x=>x.matchId==el.dataset.id);if(m)selectMatch(m);});}
+async function selectMatch(m){cur=m;detail=null;analysis=null;renderList();
+$('jenis').value=m.state===-1?'hasil':'jadwal';setStatus('Mengambil detail '+m.homeName+' vs '+m.awayName+'...');
+const jobs=[];
+if(m.matchId){jobs.push(fetchJSON(API+'/api/ftb/detail?d=idn.tigoals246.com&id='+m.matchId+'&lang=4').then(d=>{detail=d;if(d.match)cur=Object.assign({},m,d.match);}).catch(e=>setStatus('Detail gagal: '+e.message+' (artikel tetap dibuat dari data daftar)',1)));
+jobs.push(fetchJSON(API+'/api/score/analysis?lang=4&matchId='+m.matchId).then(d=>analysis=d).catch(()=>{}));}
+await Promise.all(jobs);if(!detail&&m.matchId)setStatus('Detail/H2H tidak tersedia, artikel dibuat dari data dasar.');
+else setStatus('Artikel siap: '+cur.homeName+' vs '+cur.awayName);
+await generate();}
+function fitTitle(t){t=t.replace(/\s+/g,' ').trim();
+const pads=[' | Jadwal & Prediksi',' Hari Ini',' | Live Score',' Terbaru',' | Candil Sports'];
+let i=0;while(t.length<50&&i<pads.length){if(t.length+pads[i].length<=62)t+=pads[i];i++;}
+if(t.length>60){let s=t.slice(0,61);s=s.slice(0,s.lastIndexOf(' '));t=s.replace(/[:|,]$/,'');}
+return t;}
+function fitMeta(t){t=t.replace(/\s+/g,' ').trim();
+const pads=[' Pantau skor langsung dan update pertandingan hanya di Tigoals.',' Simak jadwal, head to head, dan performa terakhir kedua tim di sini.',' Jangan sampai ketinggalan, cek info lengkap pertandingannya sekarang.'];
+let i=0;while(t.length<140&&i<pads.length){if(t.length+pads[i].length<=155)t+=pads[i];i++;}
+while(t.length<140)t+=' di Tigoals.';
+if(t.length>155){let s=t.slice(0,156);s=s.slice(0,s.lastIndexOf(' '));t=s.replace(/[,;:]$/,'')+'.';}
+return t;}
+function teamName(id){const t=analysis&&analysis.teams&&analysis.teams.find(x=>String(x.id)===String(id));return t?t.name:('Tim '+id);}
+function formStats(list,teamId){let w=0,d=0,l=0,gf=0,ga=0;(list||[]).slice(0,5).forEach(m=>{const home=String(m.homeId)===String(teamId);
+const f=home?m.homeScore:m.awayScore,a=home?m.awayScore:m.homeScore;gf+=f;ga+=a;if(f>a)w++;else if(f===a)d++;else l++;});return{w,d,l,gf,ga};}
+function goalsList(){const ev=(detail&&detail.event)||[];
+return ev.filter(e=>[1,7,8].includes(e.kind)).map(e=>{let name=String(e.nameEn||'').replace(/\(Assists?:\s*/i,' (assist: ');
+const kind=e.kind===7?' (penalti)':e.kind===8?' (gol bunuh diri)':'';
+return{home:!!e.isHome,text:name+kind,minute:e.time+(e.overtime&&e.overtime!=='0'?'+'+e.overtime:'')};});}
+function statsRows(){const tc=detail&&detail.technicCount;if(!tc||typeof tc!=='string')return[];
+const names={14:'Penguasaan bola',3:'Tembakan',4:'Tembakan tepat sasaran',6:'Sepak pojok',8:'Pelanggaran',11:'Kartu kuning',13:'Kartu merah',41:'Umpan',42:'Akurasi umpan',52:'xG'};
+return tc.split(';').map(s=>s.split(',')).filter(p=>names[p[0]]).map(p=>[names[p[0]],p[1],p[2]]);}
+function buildTitles(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName,tgl=fmtTglS(m.matchTime_t),hari=HARI[wib(m.matchTime_t).getUTCDay()];
+let raw=[];
+if(j==='harian'){const d=fmtTgl(Date.now());raw=['Jadwal Bola Hari Ini, '+d+': Laga Seru & Jam Mainnya','Jadwal Pertandingan Bola Hari Ini '+tgl+' Lengkap WIB','Jadwal Bola Malam Ini: '+vs+' dan Laga Pilihan Lainnya','Live Score & Jadwal Bola Hari Ini, '+hari+' '+tgl,'Jadwal Sepak Bola Hari Ini: Semua Liga, Jam Berapa Main?'];}
+else if(j==='hasil'){const sc=m.homeScore+'-'+m.awayScore;
+raw=['Hasil '+vs+' '+sc+': Pencetak Gol & Statistik Laga','Hasil Akhir '+m.homeName+' vs '+m.awayName+' '+sc+' Hari Ini',vs+' Berakhir '+sc+', Ini Ringkasan Pertandingannya','Skor Akhir '+vs+' '+sc+' | '+m.leagueEn,'Hasil '+m.leagueEn+': '+vs+' '+sc+', Siapa Cetak Gol?'];}
+else raw=['Jadwal '+vs+' Hari Ini, Jam Berapa Main?',''+vs+': Jadwal, Prediksi Skor & Head to Head','Jadwal '+m.leagueEn+': '+vs+', '+hari+' '+tgl,vs+' Main Kapan? Jadwal & Info Lengkapnya di Sini','Preview '+vs+': Performa Terakhir & Perkiraan Skor'];
+titles=raw.map(fitTitle);}
+function buildMetas(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName;
+let raw=[];
+if(j==='harian')raw=['Jadwal bola hari ini, '+fmtTgl(Date.now())+', lengkap dengan jam kick-off WIB semua liga pilihan, termasuk '+vs+'. Pantau skor langsungnya di Tigoals.',
+'Simak jadwal pertandingan sepak bola hari ini dari berbagai liga, jam main WIB, dan laga unggulan '+vs+' yang sayang untuk dilewatkan.',
+'Jadwal bola malam ini dan hari ini lengkap: daftar pertandingan, kompetisi, dan jam kick-off WIB. Update skor langsung hanya di Tigoals.'];
+else if(j==='hasil')raw=['Hasil akhir '+vs+' berakhir '+m.homeScore+'-'+m.awayScore+' di '+m.leagueEn+'. Simak pencetak gol, statistik pertandingan, dan ringkasannya di Tigoals.',
+vs+' selesai dengan skor '+m.homeScore+'-'+m.awayScore+'. Baca review pertandingan, pencetak gol, dan statistik lengkap laga '+m.leagueEn+' ini.',
+'Skor akhir '+vs+' '+m.homeScore+'-'+m.awayScore+': siapa saja pencetak golnya dan bagaimana jalannya laga? Simak ulasan lengkapnya di sini.'];
+else raw=['Jadwal '+vs+' di '+m.leagueEn+', '+fmtTgl(m.matchTime_t)+', kick-off '+fmtJam(m.matchTime_t)+'. Simak head to head, performa terakhir, dan prediksi skornya.',
+vs+' main kapan? Catat jadwalnya, '+fmtTgl(m.matchTime_t)+' pukul '+fmtJam(m.matchTime_t)+', lengkap dengan preview dan head to head kedua tim.',
+'Preview '+vs+' '+m.leagueEn+': jadwal kick-off WIB, rekor pertemuan, performa lima laga terakhir, dan perkiraan skor pertandingan.'];
+metas=raw.map(fitMeta);}
+function p(t){return '<p class="candil-p">'+t+'</p>';}
+function h2(t){return '<h2 class="candil-h2">'+esc(t)+'</h2>';}
+function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.map((x,i)=>'<th class="'+(i===0?'candil-th':'candil-th-center')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
++rows.map(r=>'<tr>'+r.map((c,i)=>'<td class="'+(i===0?'candil-td':(String(c).match(/^\d+\s*-\s*\d+$/)?'candil-td-score':'candil-td-center'))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
+function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'/p/matchday.html" rel="noopener">Buka Tigoals</a></div>';}
+function schema(){const m=cur,j=$('jenis').value;
+const obj={'@context':'https://schema.org','@type':'SportsEvent',name:m.homeName+' vs '+m.awayName,
+startDate:new Date(m.matchTime_t).toISOString(),eventStatus:'https://schema.org/EventScheduled',
+homeTeam:{'@type':'SportsTeam',name:m.homeName},awayTeam:{'@type':'SportsTeam',name:m.awayName},
+organizer:{'@type':'Organization',name:'Candil Sports',url:SITE}};
+if(m.location)obj.location={'@type':'Place',name:m.location};
+return '<script type="application/ld+json">'+JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+'<\/script>';}
+function matchRows(list){return (list||[]).slice(0,5).map(m=>[esc(fmtTglS(m.matchTime_t)),esc(teamName(m.homeId)),m.homeScore+' - '+m.awayScore,esc(teamName(m.awayId))]);}
+function buildArticle(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName;
+const alt=(j==='hasil'?'Hasil ':'Jadwal ')+vs+' '+m.leagueEn;
+let s='<div class="candil-artikel">';
+s+='<figure class="candil-figure"><img class="candil-img" src="'+imgData+'" alt="'+esc(alt)+'" width="1200" height="630" loading="eager"><figcaption class="candil-caption">'+esc(alt)+' — '+fmtTgl(m.matchTime_t)+', '+fmtJam(m.matchTime_t)+'.</figcaption></figure>';
+if(j==='harian'){s+=buildDaily();s+=cta()+schema()+'</div>';return s;}
+const h2h=analysis?analysis.headToHead:[],hf=analysis?analysis.homeLastMatches:[],af=analysis?analysis.awayLastMatches:[];
+const hs=formStats(hf,m.homeId),as=formStats(af,m.awayId);
+if(j==='hasil'){const win=m.homeScore>m.awayScore?m.homeName:(m.awayScore>m.homeScore?m.awayName:null);
+s+=p('<strong>'+esc(vs)+'</strong> berakhir dengan skor <strong>'+m.homeScore+'-'+m.awayScore+'</strong> pada lanjutan '+esc(m.leagueEn)+', '+fmtTgl(m.matchTime_t)+'. '
++(win?esc(win)+' pulang dengan kemenangan yang berharga dari pertandingan ini.':'Kedua tim harus puas berbagi poin setelah bermain imbang.')
++' Laga yang digelar pukul '+fmtJam(m.matchTime_t)+(m.location?' di '+esc(m.location):'')+' ini menyajikan tontonan menarik bagi para pendukung kedua kesebelasan.');
+s+=p('Sejak peluit awal, kedua tim tampil berani dan saling menekan. '
++(m.homeHalfScore!=null?'Babak pertama ditutup dengan kedudukan '+m.homeHalfScore+'-'+m.awayHalfScore+', sebelum intensitas permainan meningkat di paruh kedua. ':'')
++'Hasil ini menjadi modal penting untuk pertandingan berikutnya, sementara tim yang kalah tentu harus segera berbenah dan mengevaluasi kekurangan yang terlihat sepanjang laga.');
+s+=h2('Info Pertandingan');s+=infoBox([['Kompetisi',m.leagueEn],['Pertandingan',vs],['Skor akhir',m.homeScore+' - '+m.awayScore],
+['Skor babak pertama',(m.homeHalfScore!=null?m.homeHalfScore+' - '+m.awayHalfScore:'-')],['Tanggal',fmtTgl(m.matchTime_t)],['Kick-off',fmtJam(m.matchTime_t)],['Stadion',m.location||'-']]);
+const gl=goalsList();
+s+=h2('Pencetak Gol');
+s+=gl.length?'<ul class="candil-goals">'+gl.map(g=>'<li class="candil-goal"><strong>'+esc(g.minute)+'\'</strong> '+esc(g.text)+' ('+esc(g.home?m.homeName:m.awayName)+')</li>').join('')+'</ul>'
+:p('Data pencetak gol pertandingan ini belum tersedia. Skor akhir '+m.homeScore+'-'+m.awayScore+' tetap menjadi catatan resmi hasil pertandingan '+esc(vs)+'.');
+const st=statsRows();
+if(st.length){s+=h2('Statistik Pertandingan');s+=table(['Statistik',m.homeName,m.awayName],st.map(r=>[esc(r[0]),esc(r[1]),esc(r[2])]));
+s+=p('Statistik di atas menggambarkan jalannya pertandingan secara keseluruhan. Penguasaan bola dan jumlah tembakan menjadi cerminan keberanian kedua tim dalam membangun serangan, sementara efektivitas penyelesaian akhir pada akhirnya menentukan hasil akhir di papan skor.');}
+s+=h2('Jalannya Pertandingan');
+s+=p(esc(m.homeName)+' yang bermain di hadapan pendukungnya sendiri berusaha mengambil inisiatif sejak awal, sedangkan '+esc(m.awayName)+' memilih bermain lebih sabar dan menunggu celah lewat serangan balik cepat. Pola permainan seperti ini membuat tempo laga terjaga tinggi dan peluang tercipta di kedua kotak penalti.');
+s+=p('Memasuki babak kedua, kedua pelatih melakukan penyesuaian untuk mengubah jalannya laga. Pergantian pemain memberi energi baru, dan duel di lini tengah semakin ketat. Hingga peluit panjang dibunyikan, skor '+m.homeScore+'-'+m.awayScore+' tidak berubah lagi dan menjadi hasil resmi pertandingan '+esc(m.leagueEn)+' ini.');
+}else{
+s+=p('<strong>Jadwal '+esc(vs)+'</strong> akan digelar pada '+fmtTgl(m.matchTime_t)+', kick-off pukul <strong>'+fmtJam(m.matchTime_t)+'</strong> dalam lanjutan '+esc(m.leagueEn)+'. '
++'Pertandingan ini diprediksi berjalan menarik karena kedua tim sama-sama mengincar poin penuh untuk menjaga momentum mereka musim ini'
++(m.location?', dan akan berlangsung di '+esc(m.location):'')+'.');
+s+=p(esc(m.homeName)+' yang bertindak sebagai tuan rumah tentu ingin memanfaatkan dukungan suporternya, sementara '+esc(m.awayName)+' datang dengan ambisi mencuri poin. '
++'Bagi Anda yang mencari jadwal '+esc(vs)+' main kapan dan jam berapa, artikel ini merangkum info pertandingan, head to head, performa terakhir, hingga perkiraan skornya.');
+s+=h2('Info Pertandingan');s+=infoBox([['Kompetisi',m.leagueEn],['Pertandingan',vs],['Hari / Tanggal',fmtTgl(m.matchTime_t)],['Kick-off',fmtJam(m.matchTime_t)],['Stadion',m.location||'-']]);
+s+=p('Catat jadwalnya baik-baik: '+esc(vs)+' bermain '+fmtTgl(m.matchTime_t)+' pukul '+fmtJam(m.matchTime_t)+'. Pastikan Anda sudah siap sebelum kick-off agar tidak melewatkan momen-momen penting sejak menit awal pertandingan.');
+}
+if(h2h&&h2h.length){s+=h2('Head to Head '+vs);s+=table(['Tanggal','Tuan Rumah','Skor','Tamu'],matchRows(h2h));
+let hw=0,aw=0,dr=0,tot=0;h2h.slice(0,5).forEach(x=>{tot+=x.homeScore+x.awayScore;
+const homeIsCurHome=String(x.homeId)===String(m.homeId);
+if(x.homeScore===x.awayScore)dr++;else if((x.homeScore>x.awayScore)===homeIsCurHome)hw++;else aw++;});
+s+=p('Dari lima pertemuan terakhir kedua tim, '+esc(m.homeName)+' menang '+hw+' kali, '+esc(m.awayName)+' menang '+aw+' kali, dan '+dr+' laga berakhir imbang, dengan total '+tot+' gol tercipta. '
++'Catatan ini menunjukkan pertemuan '+esc(vs)+' kerap berjalan ketat dan produktif, sehingga laga kali ini pun berpotensi menyajikan banyak peluang.');}
+if(hf&&hf.length){s+=h2('Performa Terakhir '+m.homeName);s+=table(['Tanggal','Tuan Rumah','Skor','Tamu'],matchRows(hf));
+s+=p('Dalam lima laga terakhirnya, '+esc(m.homeName)+' meraih '+hs.w+' kemenangan, '+hs.d+' hasil imbang, dan '+hs.l+' kekalahan, mencetak '+hs.gf+' gol serta kebobolan '+hs.ga+' gol. '
++(hs.w>=3?'Tren positif ini menjadi modal berharga untuk tampil percaya diri di hadapan pendukung sendiri.':'Hasil yang belum sepenuhnya konsisten membuat mereka dituntut tampil lebih fokus dan disiplin.'));}
+if(af&&af.length){s+=h2('Performa Terakhir '+m.awayName);s+=table(['Tanggal','Tuan Rumah','Skor','Tamu'],matchRows(af));
+s+=p('Sementara itu '+esc(m.awayName)+' membukukan '+as.w+' kemenangan, '+as.d+' imbang, dan '+as.l+' kekalahan dari lima pertandingan terakhir, dengan torehan '+as.gf+' gol dan kemasukan '+as.ga+' gol. '
++(as.w>=3?'Modal hasil apik ini membuat mereka berani menargetkan poin di kandang lawan.':'Mereka perlu memperbaiki penyelesaian akhir agar bisa membawa pulang hasil positif.'));}
+if(j==='jadwal'){const ph=Math.max(0,Math.round((hs.gf/5+as.ga/5)/2)),pa=Math.max(0,Math.round((as.gf/5+hs.ga/5)/2));
+s+=h2('Prediksi Skor '+vs);
+s+=p('Berdasarkan performa lima laga terakhir dan rekor pertemuan kedua tim, pertandingan '+esc(vs)+' diperkirakan berjalan seimbang dengan peluang di kedua sisi. '
++'Perkiraan skor editorial kami: <strong>'+esc(m.homeName)+' '+ph+'-'+pa+' '+esc(m.awayName)+'</strong>. Prediksi ini hanya untuk hiburan dan bahan diskusi sesama penggemar sepak bola, bukan saran taruhan. '
++'Menurut Anda, siapa yang akan keluar sebagai pemenang? Tulis prediksi skor Anda di kolom komentar.');}
+s+=h2('Pertanyaan yang Sering Ditanyakan');
+if(j==='hasil'){s+='<p class="candil-faq-q">Berapa skor akhir '+esc(vs)+'?</p>'+p('Skor akhir '+esc(vs)+' adalah '+m.homeScore+'-'+m.awayScore+' untuk pertandingan '+esc(m.leagueEn)+' pada '+fmtTgl(m.matchTime_t)+'.');
+s+='<p class="candil-faq-q">Siapa pencetak gol '+esc(vs)+'?</p>'+p(goalsList().length?goalsList().map(g=>g.text+' menit '+g.minute).join(', ')+'.':'Data pencetak gol belum tersedia pada saat artikel ini diterbitkan.');
+s+='<p class="candil-faq-q">Di mana melihat hasil pertandingan lainnya?</p>'+p('Hasil dan jadwal pertandingan sepak bola lainnya dapat Anda pantau setiap hari di Tigoals.');}
+else{s+='<p class="candil-faq-q">'+esc(vs)+' main kapan?</p>'+p(esc(vs)+' bermain pada '+fmtTgl(m.matchTime_t)+', kick-off pukul '+fmtJam(m.matchTime_t)+'.');
+s+='<p class="candil-faq-q">'+esc(vs)+' jam berapa WIB?</p>'+p('Pertandingan dimulai pukul '+fmtJam(m.matchTime_t)+' Waktu Indonesia Barat'+(m.location?' di '+esc(m.location):'')+'.');
+s+='<p class="candil-faq-q">Di mana pantau skor langsung '+esc(vs)+'?</p>'+p('Anda dapat memantau skor langsung dan update jalannya pertandingan '+esc(vs)+' di Tigoals.');}
+s+=p('Demikian '+(j==='hasil'?'hasil dan ringkasan':'jadwal dan preview')+' pertandingan '+esc(vs)+' di '+esc(m.leagueEn)+'. '
++'Terima kasih sudah membaca, dan jangan lupa bagikan artikel ini kepada sesama penggemar sepak bola agar tidak ketinggalan info pertandingan terbaru dari Candil Sports.');
+s+=cta()+schema()+'</div>';return s;}
+function buildDaily(){const todayStr=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+let a=allMatches.filter(m=>m.state===0&&new Date(m.matchTime_t+7*3600e3).toISOString().slice(0,10)===todayStr).sort((x,y)=>x.matchTime_t-y.matchTime_t);
+if(!a.length)a=allMatches.filter(m=>m.state===0).sort((x,y)=>x.matchTime_t-y.matchTime_t).slice(0,60);
+const leagues={};a.forEach(m=>{(leagues[m.leagueEn]=leagues[m.leagueEn]||[]).push(m);});
+let s=p('<strong>Jadwal bola hari ini</strong>, '+fmtTgl(Date.now())+', menghadirkan '+a.length+' pertandingan dari '+Object.keys(leagues).length+' kompetisi. '
++'Berikut daftar lengkap jadwal pertandingan sepak bola hari ini beserta jam kick-off Waktu Indonesia Barat, termasuk laga pilihan yang sayang untuk dilewatkan.');
+s+=p('Bagi Anda yang mencari jadwal bola malam ini, artikel ini merangkum semua pertandingan dari berbagai liga dalam satu halaman. Catat jam mainnya, dan pantau skor langsungnya di Tigoals agar tidak ketinggalan gol-gol penting.');
+const top=a.slice(0,3);
+if(top.length){s+=h2('Laga Pilihan Hari Ini');
+top.forEach(m=>{s+=p('<strong>'+esc(m.homeName)+' vs '+esc(m.awayName)+'</strong> ('+esc(m.leagueEn)+') kick-off pukul '+fmtJam(m.matchTime_t)+'. '
++'Pertandingan ini menjadi salah satu yang paling dinantikan hari ini, dan kedua tim diprediksi tampil ngotot demi meraih poin penuh.');});}
+Object.keys(leagues).slice(0,25).forEach(lg=>{s+=h2('Jadwal '+lg);
+s+=table(['Pertandingan','Kick-off'],leagues[lg].slice(0,20).map(m=>[esc(m.homeName)+' vs '+esc(m.awayName),fmtJam(m.matchTime_t)]));});
+s+=h2('Pertanyaan yang Sering Ditanyakan');
+s+='<p class="candil-faq-q">Jadwal bola hari ini apa saja?</p>'+p('Hari ini ada '+a.length+' pertandingan dari '+Object.keys(leagues).length+' kompetisi, daftar lengkapnya beserta jam kick-off WIB tersedia di artikel ini.');
+s+='<p class="candil-faq-q">Jadwal bola malam ini jam berapa?</p>'+p('Jam kick-off setiap pertandingan malam ini tertera pada tabel jadwal di atas dalam Waktu Indonesia Barat.');
+s+='<p class="candil-faq-q">Di mana pantau skor langsung?</p>'+p('Skor langsung semua pertandingan hari ini dapat Anda pantau di Tigoals.');
+s+=p('Demikian jadwal bola hari ini, '+fmtTgl(Date.now())+'. Terima kasih sudah membaca, bagikan artikel ini kepada sesama penggemar sepak bola, dan sampai jumpa di jadwal pertandingan berikutnya dari Candil Sports.');
+return s;}
+function loadLogo(url){return new Promise(res=>{if(!url)return res(null);
+const img=new Image();img.crossOrigin='anonymous';
+img.onload=()=>res(img);img.onerror=()=>res(null);img.src=fixLogoUrl(url);
+setTimeout(()=>res(null),6000);});}
+function initials(n){return n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+async function makeFeatured(){const m=cur,j=$('jenis').value;
+const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,'#0b2a52');g.addColorStop(.6,'#12263f');g.addColorStop(1,'#1d4e79');
+x.fillStyle=g;x.fillRect(0,0,1200,630);x.fillStyle='#facc15';x.fillRect(0,0,1200,10);
+x.textAlign='center';x.fillStyle='#facc15';x.font='bold 30px Arial';
+x.fillText((j==='hasil'?'FULL TIME':j==='harian'?'JADWAL BOLA HARI INI':'JADWAL PERTANDINGAN'),600,78);
+x.fillStyle='#bcd2ec';x.font='26px Arial';x.fillText(m.leagueEn,600,118);
+const[hl,al]=await Promise.all([loadLogo(m.homeLogoUrl),loadLogo(m.awayLogoUrl)]);
+function badge(cx,img,name){x.beginPath();x.arc(cx,285,105,0,7);x.fillStyle='#ffffff';x.fill();
+x.lineWidth=5;x.strokeStyle='#facc15';x.stroke();
+if(img){const s=Math.min(170/img.width,170/img.height);x.drawImage(img,cx-img.width*s/2,285-img.height*s/2,img.width*s,img.height*s);}
+else{x.fillStyle='#12263f';x.font='bold 64px Arial';x.fillText(initials(name),cx,308);}
+x.fillStyle='#ffffff';x.font='bold 34px Arial';
+let nm=name;while(x.measureText(nm).width>380&&nm.length>4)nm=nm.slice(0,-2);
+x.fillText(nm,cx,455);}
+badge(300,hl,m.homeName);badge(900,al,m.awayName);
+x.fillStyle='rgba(6,15,36,.85)';const bw=250,bh=120;
+x.beginPath();x.roundRect(600-bw/2,225,bw,bh,18);x.fill();x.fillStyle='#facc15';x.fillRect(600-bw/2,225,bw,6);
+x.font='bold 72px Arial';x.fillStyle='#ffffff';
+x.fillText(j==='hasil'?m.homeScore+' - '+m.awayScore:'VS',600,308);
+x.font='28px Arial';x.fillStyle='#e5edf9';
+x.fillText(fmtTgl(m.matchTime_t)+' • '+fmtJam(m.matchTime_t),600,530);
+x.font='bold 24px Arial';x.fillStyle='#facc15';x.fillText('CANDIL SPORTS • TIGOALS',600,585);
+let q=.85;imgData=c.toDataURL('image/jpeg',q);
+while(imgData.length>300000&&q>.4){q-=.1;imgData=c.toDataURL('image/jpeg',q);}
+$('featured').src=imgData;
+$('imgInfo').textContent='Ukuran gambar ±'+Math.round(imgData.length*3/4/1024)+' KB';
+$('logoStatus').innerHTML='<small class="note">Logo: '+(hl?'tuan rumah tampil ✓':'tuan rumah badge inisial (logo gagal dimuat)')+', '
++(al?'tamu tampil ✓':'tamu badge inisial (logo gagal dimuat)')+'. Logo asli tampil bila file ini dipasang di domain Anda sendiri.</small>';}
+function renderOutputs(){buildTitles();buildMetas();
+if(selTitle>=titles.length)selTitle=0;if(selMeta>=metas.length)selMeta=0;
+$('titles').innerHTML=titles.map((t,i)=>'<div class="opt'+(i===selTitle?' sel':'')+'" data-t="'+i+'">'
++(i===0?'<span class="badge">REKOMENDASI UTAMA</span> ':'')+esc(t)
++' <span class="len'+(t.length>=50&&t.length<=60?' ok':'')+'">'+t.length+' karakter</span> '
++'<button data-copytext="'+esc(t)+'">Copy</button></div>').join('');
+$('metas').innerHTML=metas.map((t,i)=>'<div class="opt'+(i===selMeta?' sel':'')+'" data-m="'+i+'">'+esc(t)
++' <span class="len'+(t.length>=140&&t.length<=155?' ok':'')+'">'+t.length+' karakter</span> '
++'<button data-copytext="'+esc(t)+'">Copy</button></div>').join('');
+document.querySelectorAll('[data-t]').forEach(el=>el.onclick=e=>{if(e.target.tagName!=='BUTTON'){selTitle=+el.dataset.t;renderOutputs();}});
+document.querySelectorAll('[data-m]').forEach(el=>el.onclick=e=>{if(e.target.tagName!=='BUTTON'){selMeta=+el.dataset.m;renderOutputs();}});
+bindCopyText();
+const m=cur,j=$('jenis').value;
+$('labels').value=[j==='hasil'?'Hasil Bola':j==='harian'?'Jadwal Bola Hari Ini':'Jadwal Bola',m.leagueEn,m.homeName,m.awayName,'Live Score'].join(', ');
+$('slug').value=slugify(titles[selTitle]);
+articleHtml=buildArticle();
+const mode=document.querySelector('input[name=mode]:checked').value;
+$('htmlOut').value=mode==='inline'?toInline(articleHtml):articleHtml;
+$('preview').innerHTML=articleHtml;
+const words=articleHtml.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+$('wordInfo').textContent='±'+words+' kata';}
+async function generate(){if(!cur)return;await makeFeatured();renderOutputs();}
+function copyText(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='Tersalin ✓';setTimeout(()=>btn.textContent=o,1500);}};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>fallback());
+else fallback();
+function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');}catch(e){}ta.remove();done();}}
+function bindCopyText(){document.querySelectorAll('[data-copytext]').forEach(b=>b.onclick=()=>copyText(b.dataset.copytext,b));}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).value,b));
+$('tabJadwal').onclick=()=>{tab='jadwal';$('tabJadwal').classList.add('active');$('tabHasil').classList.remove('active');renderList();};
+$('tabHasil').onclick=()=>{tab='hasil';$('tabHasil').classList.add('active');$('tabJadwal').classList.remove('active');renderList();};
+$('search').oninput=renderList;$('btnReload').onclick=loadList;
+$('jenis').onchange=generate;
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{if(cur)renderOutputs();});
+$('btnFetch').onclick=async()=>{const id=$('matchId').value.trim();if(!id)return setStatus('Isi Match ID dulu.',1);
+const found=allMatches.find(m=>String(m.matchId)===id);
+if(found)return selectMatch(found);
+setStatus('Fetch Match ID '+id+'...');
+try{const d=await fetchJSON(API+'/api/ftb/detail?d=idn.tigoals246.com&id='+id+'&lang=4');
+if(!d.match)throw new Error('Match ID tidak ditemukan');
+await selectMatch(d.match);}catch(e){setStatus('Fetch gagal: '+e.message,1);}};
+$('btnManual').onclick=async()=>{const h=$('mHome').value.trim(),a=$('mAway').value.trim();
+if(!h||!a)return setStatus('Isi nama kedua tim dulu.',1);
+const t=$('mTime').value?new Date($('mTime').value).getTime()-7*3600e3+new Date().getTimezoneOffset()*60e3:Date.now();
+const hs=$('mHS').value,as=$('mAS').value;
+cur={matchId:null,homeName:h,awayName:a,leagueEn:$('mLeague').value||'Sepak Bola',matchTime_t:t,
+state:hs!==''&&as!==''?-1:0,homeScore:+hs||0,awayScore:+as||0,homeId:'',awayId:'',homeLogoUrl:'',awayLogoUrl:''};
+detail=null;analysis=null;$('jenis').value=cur.state===-1?'hasil':'jadwal';await generate();};
+$('btnDl').onclick=()=>{if(!imgData)return;const a=document.createElement('a');
+a.href=imgData;a.download=slugify(cur.homeName+'-vs-'+cur.awayName)+'.jpg';a.click();};
+$('btnCopyHtml').onclick=e=>copyText($('htmlOut').value,e.target);
+$('btnCopyAll').onclick=e=>copyText('JUDUL:\n'+titles[selTitle]+'\n\nDESKRIPSI PENELUSURAN:\n'+metas[selMeta]
++'\n\nLABEL:\n'+$('labels').value+'\n\nPERMALINK:\n'+$('slug').value+'\n\nHTML ARTIKEL:\n'+$('htmlOut').value,e.target);
+$('cssBox').value=BLOGGER_CSS;
+loadList().then(async()=>{const m=allMatches.find(x=>x.matchId===3062966)
+||allMatches.filter(x=>x.state===0).sort((a,b)=>a.matchTime_t-b.matchTime_t)[0];
+if(m)await selectMatch(m);});
+</script>
+</body></html>
