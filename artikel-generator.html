@@ -75,7 +75,9 @@ small.note{color:#9db8d8;line-height:1.5;display:block}
 <div id="logoStatus"><small class="note">Pilih pertandingan untuk membuat artikel.</small></div></div>
 <div class="card"><h2>3. GAMBAR FEATURED 1200×630</h2><img id="featured" alt="Gambar featured artikel"><div class="row" style="margin-top:8px">
 <button id="btnDl">Download Gambar</button><span id="imgInfo" class="len"></span></div>
-<small class="note">Gambar sudah tertanam di HTML artikel, sekali paste di Blogspot langsung tampil.</small></div>
+<small class="note">Gambar sudah tertanam di HTML artikel, sekali paste di Blogspot langsung tampil.</small>
+<label>URL gambar postingan Blogger (opsional, untuk schema image)</label><input id="schemaImg" placeholder="https://blogger.googleusercontent.com/...">
+<small class="note">Agar schema memakai gambar postingan Blogger: upload gambar featured ini di Blogger, salin alamat gambarnya (blogger.googleusercontent.com), tempel di kolom ini, lalu copy ulang HTML artikelnya. Bila kosong, schema memakai gambar default Tigoals.</small></div>
 <div class="card"><h2>4. REKOMENDASI JUDUL SEO</h2><div id="titles"></div></div>
 <div class="card"><h2>5. LABEL &amp; PERMALINK</h2><label>Label Blogspot</label><input id="labels"><button data-copy="labels">Copy Label</button>
 <label>Permalink (slug)</label><input id="slug"><button data-copy="slug">Copy Permalink</button></div>
@@ -250,6 +252,10 @@ function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.
 +rows.map(r=>'<tr>'+r.map((c,i)=>'<td class="'+(i===0?'candil-td':(String(c).match(/^\d+\s*-\s*\d+$/)?'candil-td-score':'candil-td-center'))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
 function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
 function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'p/matchday.html" rel="noopener">Buka Skor Langsung</a></div>';}
+const SCHEMA_IMG_DEFAULT='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhD2892oAxi2JqOozahWbXAx1WajRvg2TUqajaBX1WPa3PomJpzXaVoHR9PBCNcpVFoo45ATqQ1bP32zcGI1aOkYba1bpyZJxllYgsXY1w_gBzfxeb5mK0Y7qfFqiBt-7ZaNp1M5kxFXs6xJa5QUZqGNzSHkLQcMZCYvvytcNoCd7d722sPWwdkin6NCDs/s1600/livescore%20808.png';
+function schemaImage(){const v=($('schemaImg')?$('schemaImg').value:'').trim();
+try{const u=new URL(v);if(u.protocol==='http:'||u.protocol==='https:')return v;}catch(e){}
+return SCHEMA_IMG_DEFAULT;}
 function schema(){const m=cur,j=$('jenis').value;
 const start=new Date(m.matchTime_t);
 const homeTeam={'@type':'SportsTeam',name:m.homeName},awayTeam={'@type':'SportsTeam',name:m.awayName};
@@ -259,9 +265,21 @@ startDate:start.toISOString(),endDate:new Date(start.getTime()+2*3600000).toISOS
 eventStatus:'https://schema.org/EventScheduled',sport:'Soccer',
 location:{'@type':'Place',name:m.location||('Markas '+m.homeName),
 address:Object.assign({'@type':'PostalAddress',addressCountry:'ID'},(m.city||m.addressLocality)?{addressLocality:m.city||m.addressLocality}:{})},
-image:fixLogoUrl(m.homeLogoUrl||m.homeLogo)||'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhD2892oAxi2JqOozahWbXAx1WajRvg2TUqajaBX1WPa3PomJpzXaVoHR9PBCNcpVFoo45ATqQ1bP32zcGI1aOkYba1bpyZJxllYgsXY1w_gBzfxeb5mK0Y7qfFqiBt-7ZaNp1M5kxFXs6xJa5QUZqGNzSHkLQcMZCYvvytcNoCd7d722sPWwdkin6NCDs/s1600/livescore%20808.png',
+image:schemaImage(),
 performer:[homeTeam,awayTeam],homeTeam:homeTeam,awayTeam:awayTeam,
 organizer:{'@type':'Organization',name:'Candil Sports',url:SITE}};
+return '<script type="application/ld+json">'+JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+'<\/script>';}
+function faqSchema(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName;let qa;
+if(j==='harian')qa=[['Jadwal bola hari ini apa saja?','Daftar lengkap jadwal pertandingan sepak bola hari ini beserta jam kick-off WIB tersedia di artikel ini.'],
+['Jadwal bola malam ini jam berapa?','Jam kick-off setiap pertandingan malam ini tertera pada tabel jadwal di artikel ini dalam Waktu Indonesia Barat.'],
+['Di mana pantau skor langsung?','Skor langsung semua pertandingan hari ini dapat Anda pantau di Tigoals ('+SITE+').']];
+else if(j==='hasil')qa=[['Berapa skor akhir '+vs+'?','Skor akhir '+vs+' adalah '+m.homeScore+'-'+m.awayScore+' untuk pertandingan '+m.leagueEn+' pada '+fmtTgl(m.matchTime_t)+'.'],
+['Siapa pencetak gol '+vs+'?',goalsList().length?goalsList().map(g=>g.text+' menit '+g.minute).join(', ')+'.':'Data pencetak gol belum tersedia pada saat artikel ini diterbitkan.'],
+['Di mana pantau skor langsung pertandingan lainnya?','Skor langsung, hasil, dan jadwal pertandingan sepak bola lainnya dapat Anda pantau setiap hari di Tigoals ('+SITE+').']];
+else qa=[[vs+' main kapan?','Pertandingan '+vs+' di '+m.leagueEn+' dijadwalkan berlangsung pada '+fmtTgl(m.matchTime_t)+'.'],
+[vs+' jam berapa WIB?','Kick-off '+vs+' dimulai pukul '+fmtJam(m.matchTime_t)+' WIB'+(m.location?' di '+m.location:'')+'.'],
+['Di mana pantau live score '+vs+'?','Skor langsung pertandingan '+vs+' beserta jadwal dan hasil laga lainnya dapat dipantau di Tigoals ('+SITE+').']];
+const obj={'@context':'https://schema.org','@type':'FAQPage',mainEntity:qa.map(x=>({'@type':'Question',name:x[0],acceptedAnswer:{'@type':'Answer',text:x[1]}}))};
 return '<script type="application/ld+json">'+JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+'<\/script>';}
 function matchRows(list){return (list||[]).slice(0,5).map(m=>[esc(fmtTglS(m.matchTime_t)),esc(teamName(m.homeId)),m.homeScore+' - '+m.awayScore,esc(teamName(m.awayId))]);}
 function buildArticle(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName;
@@ -269,7 +287,7 @@ const altBase=(j==='hasil'?'Hasil ':j==='harian'?'Jadwal Bola Hari Ini: ':'Jadwa
 const alt=altBase+' di Tigoals';
 let s='<div class="candil-artikel">';
 s+='<figure class="candil-figure"><img class="candil-img" src="'+imgData+'" alt="'+esc(alt)+'" width="1200" height="630" loading="eager"><figcaption class="candil-caption">'+esc(altBase)+' — '+fmtTgl(m.matchTime_t)+', '+fmtJam(m.matchTime_t)+'.</figcaption></figure>';
-if(j==='harian'){s+=buildDaily();s+=cta()+schema()+'</div>';return s;}
+if(j==='harian'){s+=buildDaily();s+=cta()+schema()+faqSchema()+'</div>';return s;}
 const h2h=analysis?analysis.headToHead:[],hf=analysis?analysis.homeLastMatches:[],af=analysis?analysis.awayLastMatches:[];
 const hs=formStats(hf,m.homeId),as=formStats(af,m.awayId);
 if(j==='hasil'){const win=m.homeScore>m.awayScore?m.homeName:(m.awayScore>m.homeScore?m.awayName:null);
@@ -326,7 +344,7 @@ s+='<p class="candil-faq-q">'+esc(vs)+' jam berapa WIB?</p>'+p('Pertandingan dim
 s+='<p class="candil-faq-q">Di mana pantau skor langsung '+esc(vs)+'?</p>'+p('Anda dapat memantau skor langsung dan update jalannya pertandingan '+esc(vs)+' di Tigoals.');}
 s+=p('Demikian '+(j==='hasil'?'hasil dan ringkasan':'jadwal dan preview')+' pertandingan '+esc(vs)+' di '+esc(m.leagueEn)+'. '
 +'Terima kasih sudah membaca, dan jangan lupa bagikan artikel ini kepada sesama penggemar sepak bola agar tidak ketinggalan info pertandingan terbaru dari Candil Sports.');
-s+=cta()+schema()+'</div>';return s;}
+s+=cta()+schema()+faqSchema()+'</div>';return s;}
 function buildDaily(){const todayStr=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 let a=allMatches.filter(m=>m.state===0&&new Date(m.matchTime_t+7*3600e3).toISOString().slice(0,10)===todayStr).sort((x,y)=>x.matchTime_t-y.matchTime_t);
 if(!a.length)a=allMatches.filter(m=>m.state===0).sort((x,y)=>x.matchTime_t-y.matchTime_t).slice(0,60);
@@ -413,6 +431,7 @@ $('tabJadwal').onclick=()=>{tab='jadwal';$('tabJadwal').classList.add('active');
 $('tabHasil').onclick=()=>{tab='hasil';$('tabHasil').classList.add('active');$('tabJadwal').classList.remove('active');renderList();};
 $('search').oninput=renderList;$('btnReload').onclick=loadList;
 $('jenis').onchange=generate;
+$('schemaImg').oninput=()=>{if(cur)renderOutputs();};
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{if(cur)renderOutputs();});
 $('btnFetch').onclick=async()=>{const id=$('matchId').value.trim();if(!id)return setStatus('Isi Match ID dulu.',1);
 const found=allMatches.find(m=>String(m.matchId)===id);
