@@ -77,9 +77,9 @@ small.note{color:#9db8d8;line-height:1.5;display:block}
 <button id="btnDl">Download Gambar</button><span id="imgInfo" class="len"></span></div>
 <small class="note">Gambar sudah tertanam di HTML artikel, sekali paste di Blogspot langsung tampil.</small></div>
 <div class="card"><h2>4. REKOMENDASI JUDUL SEO</h2><div id="titles"></div></div>
-<div class="card"><h2>5. DESKRIPSI PENELUSURAN</h2><div id="metas"></div></div>
-<div class="card"><h2>6. LABEL &amp; PERMALINK</h2><label>Label Blogspot</label><input id="labels"><button data-copy="labels">Copy Label</button>
+<div class="card"><h2>5. LABEL &amp; PERMALINK</h2><label>Label Blogspot</label><input id="labels"><button data-copy="labels">Copy Label</button>
 <label>Permalink (slug)</label><input id="slug"><button data-copy="slug">Copy Permalink</button></div>
+<div class="card"><h2>6. DESKRIPSI PENELUSURAN</h2><div id="metas"></div></div>
 <div class="card"><h2>7. HTML ARTIKEL (PASTE DI TAMPILAN HTML BLOGSPOT)</h2>
 <textarea id="htmlOut" readonly style="min-height:180px"></textarea>
 <div class="row"><button id="btnCopyHtml">Copy HTML Artikel</button><button id="btnCopyAll" class="alt">Copy Semua</button><span id="wordInfo" class="len"></span></div></div>
@@ -226,11 +226,17 @@ function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.
 function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
 function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'p/matchday.html" rel="noopener">Buka Tigoals</a></div>';}
 function schema(){const m=cur,j=$('jenis').value;
+const start=new Date(m.matchTime_t);
+const homeTeam={'@type':'SportsTeam',name:m.homeName},awayTeam={'@type':'SportsTeam',name:m.awayName};
 const obj={'@context':'https://schema.org','@type':'SportsEvent',name:m.homeName+' vs '+m.awayName,
-startDate:new Date(m.matchTime_t).toISOString(),eventStatus:'https://schema.org/EventScheduled',
-homeTeam:{'@type':'SportsTeam',name:m.homeName},awayTeam:{'@type':'SportsTeam',name:m.awayName},
+description:metas[selMeta]||(m.homeName+' vs '+m.awayName+' di '+m.leagueEn+', '+fmtTgl(m.matchTime_t)+', kick-off '+fmtJam(m.matchTime_t)+'.'),
+startDate:start.toISOString(),endDate:new Date(start.getTime()+2*3600000).toISOString(),
+eventStatus:'https://schema.org/EventScheduled',sport:'Soccer',
+location:{'@type':'Place',name:m.location||('Markas '+m.homeName),
+address:Object.assign({'@type':'PostalAddress',addressCountry:'ID'},(m.city||m.addressLocality)?{addressLocality:m.city||m.addressLocality}:{})},
+image:fixLogoUrl(m.homeLogoUrl||m.homeLogo)||'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhD2892oAxi2JqOozahWbXAx1WajRvg2TUqajaBX1WPa3PomJpzXaVoHR9PBCNcpVFoo45ATqQ1bP32zcGI1aOkYba1bpyZJxllYgsXY1w_gBzfxeb5mK0Y7qfFqiBt-7ZaNp1M5kxFXs6xJa5QUZqGNzSHkLQcMZCYvvytcNoCd7d722sPWwdkin6NCDs/s1600/livescore%20808.png',
+performer:[homeTeam,awayTeam],homeTeam:homeTeam,awayTeam:awayTeam,
 organizer:{'@type':'Organization',name:'Candil Sports',url:SITE}};
-if(m.location)obj.location={'@type':'Place',name:m.location};
 return '<script type="application/ld+json">'+JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')+'<\/script>';}
 function matchRows(list){return (list||[]).slice(0,5).map(m=>[esc(fmtTglS(m.matchTime_t)),esc(teamName(m.homeId)),m.homeScore+' - '+m.awayScore,esc(teamName(m.awayId))]);}
 function buildArticle(){const m=cur,j=$('jenis').value,vs=m.homeName+' vs '+m.awayName;
@@ -399,8 +405,8 @@ detail=null;analysis=null;$('jenis').value=cur.state===-1?'hasil':'jadwal';await
 $('btnDl').onclick=()=>{if(!imgData)return;const a=document.createElement('a');
 a.href=imgData;a.download=slugify(cur.homeName+'-vs-'+cur.awayName)+'.jpg';a.click();};
 $('btnCopyHtml').onclick=e=>copyText($('htmlOut').value,e.target);
-$('btnCopyAll').onclick=e=>copyText('JUDUL:\n'+titles[selTitle]+'\n\nDESKRIPSI PENELUSURAN:\n'+metas[selMeta]
-+'\n\nLABEL:\n'+$('labels').value+'\n\nPERMALINK:\n'+$('slug').value+'\n\nHTML ARTIKEL:\n'+$('htmlOut').value,e.target);
+$('btnCopyAll').onclick=e=>copyText('JUDUL:\n'+titles[selTitle]
++'\n\nLABEL:\n'+$('labels').value+'\n\nPERMALINK:\n'+$('slug').value+'\n\nDESKRIPSI PENELUSURAN:\n'+metas[selMeta]+'\n\nHTML ARTIKEL:\n'+$('htmlOut').value,e.target);
 $('cssBox').value=BLOGGER_CSS;
 loadList().then(async()=>{const m=allMatches.find(x=>x.matchId===3062966)
 ||allMatches.filter(x=>x.state===0).sort((a,b)=>a.matchTime_t-b.matchTime_t)[0];
