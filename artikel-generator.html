@@ -224,7 +224,7 @@ function h2(t){return '<h2 class="candil-h2">'+esc(t)+'</h2>';}
 function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.map((x,i)=>'<th class="'+(i===0?'candil-th':'candil-th-center')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
 +rows.map(r=>'<tr>'+r.map((c,i)=>'<td class="'+(i===0?'candil-td':(String(c).match(/^\d+\s*-\s*\d+$/)?'candil-td-score':'candil-td-center'))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
 function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
-function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'/p/matchday.html" rel="noopener">Buka Tigoals</a></div>';}
+function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'p/matchday.html" rel="noopener">Buka Tigoals</a></div>';}
 function schema(){const m=cur,j=$('jenis').value;
 const obj={'@context':'https://schema.org','@type':'SportsEvent',name:m.homeName+' vs '+m.awayName,
 startDate:new Date(m.matchTime_t).toISOString(),eventStatus:'https://schema.org/EventScheduled',
