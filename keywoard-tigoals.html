@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" href="data:,">
+<title>Tigoals Livescore SEO Studio | Live Score, Jadwal &amp; Hasil Bola</title>
+<meta name="description" content="Input a Match ID and auto-generate football titles, descriptions, tags and hashtags — professional match preview mode without PES, or PES 2021 simulation mode. Tigoals Livescore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#fff; --text:#172033; --muted:#687386; --line:#e4e9f1;
+  --primary:#2563eb; --primary-dark:#1d4ed8; --soft:#eff5ff; --success:#16845b;
+  --danger:#c2410c; --danger-bg:#fff4ed; --ok-bg:#ecfdf5;
+  --shadow:0 8px 28px rgba(23,32,51,.055);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:36px}
+.container{width:min(1080px,100% - 32px);margin:0 auto;padding:26px 0 44px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--primary)}
+.brand h1{font-size:17px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.3px}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.pill{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--primary);background:var(--soft);padding:6px 10px;border-radius:30px;letter-spacing:.4px}
+
+.intro{margin-bottom:20px}
+.intro h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.8px;line-height:1.15;margin:0 0 8px}
+.intro p{color:var(--muted);margin:0;max-width:680px}
+.intro strong{color:var(--text)}
+
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.panel,.result{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.panel{padding:20px}
+.panel h3{font-size:14px;margin:0 0 16px}
+
+.field{margin-bottom:14px}
+label{display:block;font-size:11px;font-weight:750;color:#4d596c;margin-bottom:6px;letter-spacing:.25px}
+input,select{width:100%;height:44px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+input::placeholder{color:#a0a9b7}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* Match ID fetch */
+.matchid-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.matchid-row input{font-weight:700;letter-spacing:.4px}
+.fetch-btn{height:44px;padding:0 18px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:800;white-space:nowrap}
+.fetch-btn:hover{background:var(--primary-dark)}
+.fetch-btn:disabled{opacity:.55;cursor:wait}
+.fetch-status{display:none;margin-top:9px;padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.5}
+.fetch-status.show{display:block}
+.fetch-status.loading{background:var(--soft);color:var(--primary-dark)}
+.fetch-status.ok{background:var(--ok-bg);color:var(--success)}
+.fetch-status.error{background:var(--danger-bg);color:var(--danger)}
+.list-btn{width:100%;height:42px;margin-top:9px;border:1px solid #c9dafe;border-radius:9px;background:var(--soft);color:var(--primary-dark);font-weight:800}
+.list-btn:hover{background:#e0ecff}
+.list-btn:disabled{opacity:.55;cursor:wait}
+.match-list{display:none;margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.match-list.show{display:block}
+.match-list-head{padding:9px 12px;background:#f8faff;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.4px;color:#4d596c}
+.match-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:10px 12px;min-height:44px}
+.match-item:last-child{border-bottom:0}
+.match-item:hover{background:var(--soft)}
+.match-item.active{background:var(--ok-bg)}
+.match-item .teams{font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.match-item .meta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+
+.match-card{display:none;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8faff}
+.match-card.show{display:block}
+.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.match-team img{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 6px}
+.match-team span{font-size:12px;font-weight:800;line-height:1.3;display:block;overflow-wrap:anywhere}
+.match-vs{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:1px}
+.match-meta{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.match-meta strong{color:var(--text)}
+
+.generate,.copy-all{width:100%;border:0;border-radius:9px;font-weight:750}
+.generate{height:46px;background:var(--primary);color:#fff;margin-top:2px}
+.generate:hover{background:var(--primary-dark)}
+.clear-btn{width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#46536a;font-weight:700}
+.clear-btn:hover{background:var(--soft);color:var(--primary)}
+.hint{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.55}
+
+.results{display:grid;gap:12px;min-width:0}
+.result{padding:16px;min-width:0}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:11px;flex-wrap:wrap}
+.result-head h3{font-size:13px;margin:0;font-weight:800;white-space:nowrap}
+.result-head .sub{font-size:11px;color:var(--muted);font-weight:600;flex:1;text-align:right;min-width:0}
+.copy{border:1px solid var(--line);background:#fff;color:#46536a;padding:7px 12px;border-radius:7px;font-size:11px;font-weight:750;min-height:36px}
+.copy:hover{background:var(--soft);color:var(--primary);border-color:#c9dafe}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;color:#344054;font-size:13px;line-height:1.75;min-height:24px}
+.output.empty{color:#9aa4b2}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f8faff;border:1px solid var(--line);border-radius:9px;padding:11px}
+.stat strong{display:block;font-size:19px;line-height:1.2}
+.stat span{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+
+.copy-all{height:46px;background:#172033;color:#fff}
+.copy-all:hover{background:#2b3850}
+.notice{border-left:3px solid #9bbcff;background:#f5f8ff;padding:11px 13px;border-radius:7px;color:#59677c;font-size:11.5px;line-height:1.6}
+footer{text-align:center;color:#929bab;font-size:11px;margin-top:24px}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:#172033;color:#fff;font-size:13px;font-weight:700;
+  padding:11px 18px;border-radius:30px;box-shadow:0 12px 32px rgba(23,32,51,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media(max-width:760px){
+  .container{width:min(100% - 22px,560px);padding-top:18px}
+  header{margin-bottom:20px}
+  .layout{grid-template-columns:1fr}
+  .panel{padding:17px;position:static}
+  .result{padding:14px}
+  .intro{margin-bottom:16px}
+}
+
+/* ===== Tema Tigoals Livescore: gelap navy, merah, kuning ===== */
+:root{
+  --bg:#071224; --surface:#0d1b31; --text:#f2f7ff; --muted:#9db4d4;
+  --line:rgba(148,190,255,.16); --primary:#dc2626; --primary-dark:#b91c1c;
+  --soft:rgba(220,38,38,.12); --success:#4ade80; --danger:#fca5a5;
+  --danger-bg:rgba(220,38,38,.14); --ok-bg:rgba(34,197,94,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+body{background:
+  radial-gradient(900px 460px at 85% -120px, rgba(220,38,38,.18), transparent 60%),
+  radial-gradient(760px 420px at -10% 0, rgba(37,99,235,.25), transparent 60%),
+  linear-gradient(180deg,#0a1a33,#071224 340px);}
+.logo{background:rgba(250,204,21,.12);color:#facc15}
+.pill{color:#facc15;background:rgba(250,204,21,.1)}
+label{color:#c7d7ef}
+input,select{background:rgba(4,12,26,.65);color:var(--text)}
+input::placeholder{color:#64799b}
+.list-btn{border-color:rgba(250,204,21,.4);background:rgba(250,204,21,.08);color:#fde68a}
+.list-btn:hover{background:rgba(250,204,21,.16)}
+.match-list-head{background:rgba(4,12,26,.7);color:#c7d7ef}
+.match-item{background:transparent;color:var(--text)}
+.match-item:hover{background:rgba(220,38,38,.1)}
+.match-card{background:rgba(4,12,26,.5)}
+.clear-btn{background:transparent;color:#c7d7ef}
+.clear-btn:hover{background:rgba(220,38,38,.1);color:#fff}
+.copy{background:transparent;color:#c7d7ef}
+.copy:hover{background:rgba(220,38,38,.12);color:#fff;border-color:rgba(220,38,38,.5)}
+.output{color:#dbe7fa}
+.output.empty{color:#7d93b5}
+.stat{background:rgba(4,12,26,.5)}
+.copy-all{background:#facc15;color:#1a1402}
+.copy-all:hover{background:#eab308}
+.notice{border-left-color:#facc15;background:rgba(250,204,21,.07);color:#c7d7ef}
+.toast{background:#facc15;color:#1a1402}
+.fetch-status.loading{background:rgba(56,189,248,.12);color:#7dd3fc}
+</style>
+</head>
+<body>
+<main class="container">
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
+    </div>
+    <div>
+      <h1>Football SEO Studio</h1>
+      <p>Tigoals Livescore · Live Score · Jadwal · Hasil Bola</p>
+    </div>
+  </div>
+  <span class="pill">TIGOALS · LIVESCORE</span>
+</header>
+
+<section class="intro">
+  <h2>Input Match ID, SEO langsung jadi.</h2>
+  <p>Enter a <strong>Match ID</strong> and the teams, competition and kick-off fill in automatically — then titles, description, tags and hashtags render instantly — in <strong>Professional mode</strong> (schedule, head to head, form &amp; prediction, no PES) or <strong>PES 2021 simulation</strong> mode.</p>
+</section>
+
+<div class="layout">
+
+<section class="panel" aria-label="Match details">
+  <h3>Match details</h3>
+
+  <div class="field">
+    <label for="matchId">MATCH ID — AUTO FETCH</label>
+    <div class="matchid-row">
+      <input id="matchId" inputmode="numeric" autocomplete="off" placeholder="e.g. 3062966" aria-describedby="fetchStatus">
+      <button class="fetch-btn" id="fetchBtn" type="button">Fetch</button>
+    </div>
+    <div class="fetch-status" id="fetchStatus" role="status" aria-live="polite"></div>
+    <button class="list-btn" id="listBtn" type="button">Load Match List — upcoming matches</button>
+    <input id="matchSearch" type="search" placeholder="🔎 Search tim / kompetisi…" style="display:none;margin-top:9px" aria-label="Search match">
+    <div class="match-list" id="matchList" aria-live="polite"></div>
+  </div>
+
+  <div class="match-card" id="matchCard" aria-live="polite">
+    <div class="match-teams">
+      <div class="match-team"><img id="homeLogo" alt=""><span id="cardHome">—</span></div>
+      <div class="match-vs">VS</div>
+      <div class="match-team"><img id="awayLogo" alt=""><span id="cardAway">—</span></div>
+    </div>
+    <div class="match-meta" id="matchMeta"></div>
+  </div>
+
+  <div class="team-grid">
+    <div class="field">
+      <label for="teamA">HOME TEAM</label>
+      <input id="teamA" placeholder="e.g. Arsenal">
+    </div>
+    <div class="field">
+      <label for="teamB">AWAY TEAM</label>
+      <input id="teamB" placeholder="e.g. Real Madrid">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="league">COMPETITION</label>
+    <input id="league" placeholder="e.g. UEFA Champions League">
+  </div>
+
+  <div class="field">
+    <label for="date">MATCH DATE</label>
+    <input id="date" type="date">
+  </div>
+
+  <div class="field">
+    <label for="contentMode">MODE KONTEN</label>
+    <select id="contentMode">
+      <option value="professional" selected>Profesional — Tanpa PES (Jadwal · H2H · Prediksi)</option>
+      <option value="pes">PES 2021 — Simulasi</option>
+    </select>
+  </div>
+
+  <div class="field" id="typeField">
+    <label for="contentType">VIDEO TYPE</label>
+    <select id="contentType">
+      <option value="live-streaming" selected>Live Streaming — Match Simulation</option>
+      <option value="highlights">Highlights — Simulation</option>
+      <option value="simulation">Football Simulation</option>
+      <option value="gameplay">Gameplay</option>
+      <option value="preview">Match Preview — Simulation</option>
+      <option value="recap">Match Recap / Resume — Simulation</option>
+    </select>
+  </div>
+
+  <div class="field" id="gameField">
+    <label for="game">GAME / PLATFORM</label>
+    <select id="game">
+      <option value="eFootball PES 2021" selected>eFootball PES 2021</option>
+      <option value="PES 2021">PES 2021</option>
+      <option value="PES 21">PES 21</option>
+      <option value="eFootball">eFootball</option>
+      <option value="EA SPORTS FC">EA SPORTS FC</option>
+      <option value="FC Mobile">FC Mobile</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="language">OUTPUT LANGUAGE</label>
+    <select id="language">
+      <option value="en">English (Global)</option>
+      <option value="id" selected>Indonesian</option>
+    </select>
+  </div>
+
+  <button class="generate" type="button" id="generateBtn">Generate SEO</button>
+  <button class="clear-btn" type="button" id="clearBtn">Clear Match</button>
+
+  <p class="hint">Fetch pulls the match from your live API (with an automatic fallback to today's match list) and generates everything automatically. Or click Load Match List and pick a match. You can still edit any field by hand, then press Generate SEO. Switching video type, game or language re-renders instantly.</p>
+</section>
+
+<section class="results" aria-label="Generated SEO content">
+
+  <div class="result">
+    <div class="result-head"><h3>SEO Overview</h3><span class="sub" id="overviewSub"></span></div>
+    <div class="stats">
+      <div class="stat"><strong id="titleCount">0</strong><span>TITLES</span></div>
+      <div class="stat"><strong id="keywordCount">0</strong><span>KEYWORDS</span></div>
+      <div class="stat"><strong id="tagCount">0</strong><span>TAGS</span></div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Hook Lines</h3><span class="sub">opening / pinned comment</span><button class="copy" type="button" data-copy="hooks">Copy</button></div>
+    <div class="output empty" id="hooks">Fetch a Match ID — hook lines from head-to-head and recent form will appear here.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Judul Sosmed — Jadwal FYP</h3><span class="sub">YouTube · Facebook · Twitter/X · bukan PES</span><button class="copy" type="button" data-copy="social">Copy</button></div>
+    <div class="output empty" id="social">Fetch a Match ID — judul sosmed versi jadwal rekomendasi FYP akan muncul di sini.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Video Titles</h3><button class="copy" type="button" data-copy="titles">Copy</button></div>
+    <div class="output empty" id="titles">Fetch a Match ID — your title ideas will appear here.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Primary Keywords</h3><button class="copy" type="button" data-copy="keywords">Copy</button></div>
+    <div class="output empty" id="keywords">Relevant search phrases will appear here.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>YouTube Tags</h3><span class="sub" id="tagChars"></span><button class="copy" type="button" data-copy="tags">Copy</button></div>
+    <div class="output empty" id="tags">YouTube tags will appear here.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Hashtags</h3><button class="copy" type="button" data-copy="hashtags">Copy</button></div>
+    <div class="output empty" id="hashtags">Relevant hashtags will appear here.</div>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><h3>Video Description</h3><button class="copy" type="button" data-copy="description">Copy</button></div>
+    <div class="output empty" id="description">Your professional description will appear here.</div>
+  </div>
+
+  <div class="notice">
+    <strong>Content transparency:</strong>
+    Professional mode is worded as match information / preview (schedule, head to head, form, prediction) — never as a live broadcast, full match, or official highlights.
+    PES mode stays clearly identified as virtual simulation / gameplay content.
+    Use original or properly licensed visuals, audio and assets.
+  </div>
+
+  <button class="copy-all" type="button" id="copyAllBtn">Copy All Content</button>
+
+</section>
+</div>
+
+<footer>Tigoals Livescore SEO Studio · Live Score, Jadwal &amp; Hasil Bola Hari Ini</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var CHANNEL = "Tigoals Livescore";
+var CHANNEL_URL = "https://livescore.candil.eu.org/";
+var API_DETAIL = "https://dapiab.aifvfjuf56juh.cfd/api/ftb/detail?d=idn.tigoals246.com&id=";
+var API_DETAIL_LANG = "&lang=4";
+var API_ANALYSIS = "https://dapiab.aifvfjuf56juh.cfd/api/score/analysis?lang=4&matchId=";
+var API_BATTLE = "https://dapiab.aifvfjuf56juh.cfd/api/ftb/battledata?id=";
+var API_MERGE = "https://dapiab.aifvfjuf56juh.cfd/api/merge/schedules?d=idn.tigoals246.com&lang=4";
+var API_SCHEDULES = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules?date=";
+var hookData = null;  // H2H + form dari endpoint analysis, untuk hook
+
+function fixLogoUrl(url){
+  if(!url) return "";
+  return String(url)
+    .replace("http//zq.win007.com", "zqwin007")
+    .replace("http://zq.win007.com", "zqwin007")
+    .replace("https://zq.win007.com", "zqwin007")
+    .replace(/^\/?/, "https://cfcdn.aifvfjuf56juh.cfd/");
+}
+
+/* Decoder MessagePack ringkas untuk endpoint score/schedules. */
+function decodeMsgpack(buf){
+  var b = new Uint8Array(buf), pos = 0, dv = new DataView(buf);
+  function str(n){ var s = new TextDecoder().decode(b.subarray(pos, pos + n)); pos += n; return s; }
+  function read(){
+    var c = b[pos++];
+    if(c < 0x80) return c;
+    if(c >= 0xe0) return c - 256;
+    if(c >= 0xa0 && c < 0xc0) return str(c & 0x1f);
+    if(c >= 0x90 && c < 0xa0){ var a = []; for(var i = 0; i < (c & 0x0f); i++) a.push(read()); return a; }
+    if(c >= 0x80 && c < 0x90){ var o = {}; for(var j = 0; j < (c & 0x0f); j++){ var k = read(); o[k] = read(); } return o; }
+    switch(c){
+      case 0xc0: return null;
+      case 0xc2: return false;
+      case 0xc3: return true;
+      case 0xca: var f = dv.getFloat32(pos); pos += 4; return f;
+      case 0xcb: var d = dv.getFloat64(pos); pos += 8; return d;
+      case 0xcc: return b[pos++];
+      case 0xcd: var v16 = dv.getUint16(pos); pos += 2; return v16;
+      case 0xce: var v32 = dv.getUint32(pos); pos += 4; return v32;
+      case 0xcf: var v64 = Number(dv.getBigUint64(pos)); pos += 8; return v64;
+      case 0xd0: var i8 = dv.getInt8(pos); pos += 1; return i8;
+      case 0xd1: var i16 = dv.getInt16(pos); pos += 2; return i16;
+      case 0xd2: var i32 = dv.getInt32(pos); pos += 4; return i32;
+      case 0xd3: var i64 = Number(dv.getBigInt64(pos)); pos += 8; return i64;
+      case 0xd9: return str(b[pos++]);
+      case 0xda: var n16 = dv.getUint16(pos); pos += 2; return str(n16);
+      case 0xdb: var n32 = dv.getUint32(pos); pos += 4; return str(n32);
+      case 0xdc: var a16 = dv.getUint16(pos); pos += 2; var arr = []; for(var x = 0; x < a16; x++) arr.push(read()); return arr;
+      case 0xdd: var a32 = dv.getUint32(pos); pos += 4; var arr2 = []; for(var y = 0; y < a32; y++) arr2.push(read()); return arr2;
+      case 0xde: var m16 = dv.getUint16(pos); pos += 2; var ob = {}; for(var z = 0; z < m16; z++){ var kk = read(); ob[kk] = read(); } return ob;
+      case 0xdf: var m32 = dv.getUint32(pos); pos += 4; var ob2 = {}; for(var w = 0; w < m32; w++){ var k2 = read(); ob2[k2] = read(); } return ob2;
+      default: throw new Error("msgpack byte " + c);
+    }
+  }
+  return read();
+}
+
+function adaptMatch(m){
+  return {
+    match_id: m.matchId, home_name: m.homeName, away_name: m.awayName,
+    competition_name: m.leagueEn,
+    match_time: Math.floor((m.matchTime_t || 0) / 1000),
+    home_logo: fixLogoUrl(m.homeLogoUrl), away_logo: fixLogoUrl(m.awayLogoUrl)
+  };
+}
+var generated = false;
+var kickoffWIB = "";   // e.g. "Tuesday, December 22, 2026 · 15:30 WIB" from the API
+var kickoffWIBId = "";
+
+function clean(v){ return String(v == null ? "" : v).trim().replace(/\s+/g, " "); }
+function unique(items){
+  var seen = {}, out = [];
+  items.forEach(function(item){
+    item = clean(item);
+    if(!item) return;
+    var key = item.toLowerCase();
+    if(seen[key]) return;
+    seen[key] = true; out.push(item);
+  });
+  return out;
+}
+function slug(v){
+  return String(v).toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "")
+    .slice(0, 30);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ================= MATCH ID FETCH ================= */
+
+function setFetchStatus(kind, msg){
+  var el = $("fetchStatus");
+  el.className = "fetch-status show " + kind;
+  el.textContent = msg;
+}
+function extractMatchId(raw){
+  raw = clean(raw);
+  if(/^\d+$/.test(raw)) return raw;
+  var m = raw.match(/\d{4,}/g);           // allow pasting a full API URL
+  return m ? m[m.length - 1] : "";
+}
+function jakartaParts(date){
+  var parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  var map = {};
+  parts.forEach(function(p){ map[p.type] = p.value; });
+  return map.year + "-" + map.month + "-" + map.day;
+}
+function kickoffText(date, lang){
+  var d = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
+    timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+  var t = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit"
+  }).format(date);
+  return d + " · " + t + " WIB";
+}
+
+/* One GET helper for both endpoints. Only an Accept header is sent, so the
+   request stays a CORS "simple request" — no preflight to fail. */
+function apiGet(url){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+  var opts = {
+    method: "GET",
+    mode: "cors",
+    credentials: "omit",
+    cache: "no-store",
+    headers: { "Accept": "application/json" }
+  };
+  if(ctrl) opts.signal = ctrl.signal;
+  return fetch(url, opts).then(function(res){
+    if(timer) clearTimeout(timer);
+    if(!res.ok){
+      var e = new Error("HTTP " + res.status);
+      e.kind = "http"; e.status = res.status;
+      throw e;
+    }
+    return res.json();
+  }, function(err){
+    if(timer) clearTimeout(timer);
+    var e = new Error(err && err.name === "AbortError"
+      ? "request timed out after 15s"
+      : ((err && err.message) || "Failed to fetch"));
+    e.kind = "network";
+    throw e;
+  });
+}
+function describeErr(err){
+  if(!err) return "unknown error";
+  if(err.kind === "http") return "API menjawab HTTP " + err.status;
+  if(err.kind === "network") return "network error — " + err.message;
+  return err.message || "unknown error";
+}
+
+function applyMatch(d, id, sourceLabel){
+  var home = clean(d.home_name), away = clean(d.away_name);
+  if(!home || !away) throw new Error("Data tim tidak lengkap untuk Match ID " + id + ".");
+
+  $("matchId").value = id;
+  $("teamA").value = home;
+  $("teamB").value = away;
+  $("league").value = clean(d.competition_name) || "Football";
+
+  var ts = Number(d.match_time);
+  kickoffWIB = ""; kickoffWIBId = "";
+  if(ts && isFinite(ts)){
+    var when = new Date(ts * 1000);
+    $("date").value = jakartaParts(when);
+    kickoffWIB = kickoffText(when, "en");
+    kickoffWIBId = kickoffText(when, "id");
+  }
+
+  $("cardHome").textContent = home;
+  $("cardAway").textContent = away;
+  setLogo($("homeLogo"), d.home_logo, home);
+  setLogo($("awayLogo"), d.away_logo, away);
+  var meta = "<strong>" + escapeHtml(clean(d.competition_name) || "Football") + "</strong>";
+  if(kickoffWIB) meta += "<br>Kick-off: " + escapeHtml(kickoffWIB);
+  meta += "<br>Match ID " + escapeHtml(id);
+  $("matchMeta").innerHTML = meta;
+  $("matchCard").classList.add("show");
+  markActiveItem(id);
+
+  setFetchStatus("ok", "Match loaded" + (sourceLabel ? " (" + sourceLabel + ")" : "") + ": " +
+    home + " vs " + away + ". Titles, description, tags and hashtags generated below.");
+  generateSEO();
+  toast("Match loaded — SEO generated");
+}
+
+function fetchHookData(id){
+  return apiGet(API_ANALYSIS + encodeURIComponent(id))
+    .then(function(d){
+      var teams = {};
+      (d.teams || []).forEach(function(t){ teams[t.id] = t.name; });
+      function stats(rows, teamId){
+        var w = 0, dr = 0, l = 0, gf = 0, ga = 0;
+        (rows || []).slice(0, 5).forEach(function(r){
+          var mine = String(r.homeId) === String(teamId) ? r.homeScore : r.awayScore;
+          var theirs = String(r.homeId) === String(teamId) ? r.awayScore : r.homeScore;
+          gf += mine; ga += theirs;
+          if(mine > theirs) w++; else if(mine === theirs) dr++; else l++;
+        });
+        return { w: w, d: dr, l: l, gf: gf, ga: ga };
+      }
+      var h2h = (d.headToHead || []).slice(0, 5);
+      hookData = {
+        h2h: h2h,
+        homeForm: (d.homeLastMatches || []).slice(0, 5),
+        awayForm: (d.awayLastMatches || []).slice(0, 5),
+        teams: teams, stats: stats
+      };
+      if(clean($("teamA").value) && clean($("teamB").value)) generateSEO();
+    })
+    .catch(function(){ hookData = null; });
+}
+
+function fetchMatch(){
+  var id = extractMatchId($("matchId").value);
+  if(!id){
+    setFetchStatus("error", "Enter a valid Match ID first — numbers only, e.g. 3062966. Atau klik \u201cLoad Match List\u201d untuk memilih pertandingan.");
+    $("matchId").focus();
+    return;
+  }
+  $("matchId").value = id;
+  var btn = $("fetchBtn");
+  btn.disabled = true;
+  btn.textContent = "Fetching\u2026";
+  setFetchStatus("loading", "Fetching match " + id + " from the new API\u2026");
+  hookData = null;
+
+  apiGet(API_DETAIL + encodeURIComponent(id) + API_DETAIL_LANG)
+    .then(function(json){
+      if(!json || !json.match || !json.match.homeName){
+        var e = new Error("Match ID " + id + " tidak ditemukan di endpoint detail");
+        e.kind = "notfound";
+        throw e;
+      }
+      applyMatch(adaptMatch(json.match), id, "");
+      return fetchHookData(id);
+    })
+    .catch(function(firstErr){
+      setFetchStatus("loading", "Jalur detail gagal (" + describeErr(firstErr) +
+        ") — mencari di jadwal 7 hari ke depan\u2026");
+      return loadSchedules(7).then(function(list){
+        renderMatchList(list);
+        var found = null;
+        list.forEach(function(m){ if(String(m.match_id) === String(id)) found = m; });
+        if(!found){
+          setFetchStatus("error",
+            "Match ID " + id + " tidak ditemukan. Jalur detail: " + describeErr(firstErr) +
+            ". ID juga tidak ada di jadwal 7 hari ke depan. Pilih dari daftar di bawah, periksa lagi ID-nya, atau isi tim manual lalu Generate SEO.");
+          return;
+        }
+        applyMatch(found, id, "via schedules");
+        return fetchHookData(id);
+      }).catch(function(secondErr){
+        setFetchStatus("error",
+          "API tidak terjangkau dari browser ini. Jalur detail: " + describeErr(firstErr) +
+          ". Jalur jadwal: " + describeErr(secondErr) +
+          ". Cek koneksi internet, matikan VPN/ad-blocker untuk halaman ini, lalu coba lagi — atau isi nama tim manual di bawah lalu Generate SEO.");
+      });
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "Fetch";
+    });
+}
+
+function loadSchedules(days){
+  var jobs = [];
+  for(var d = 0; d <= days; d++){
+    (function(offset){
+      var day = new Date(Date.now() + offset * 86400000);
+      var iso = jakartaParts(day);
+      jobs.push(fetch(API_SCHEDULES + iso + "&lang=4&timezone=7&_t=" + Date.now(),
+                      { method: "GET", mode: "cors", credentials: "omit", cache: "no-store" })
+        .then(function(res){ return res.ok ? res.arrayBuffer() : null; })
+        .then(function(buf){
+          if(!buf || !buf.byteLength) return [];
+          var data = decodeMsgpack(buf);
+          return (data.matchList || []).filter(function(m){
+            return m.homeId && m.awayId && m.state === 0;
+          }).map(adaptMatch);
+        })
+        .catch(function(){ return []; }));
+    })(d);
+  }
+  jobs.push(apiGet(API_MERGE + "&_t=" + Date.now())
+    .then(function(data){
+      return (data.matchList || []).filter(function(m){
+        return m.homeId && m.awayId && m.state === 0;
+      }).map(adaptMatch);
+    })
+    .catch(function(){ return []; }));
+  return Promise.all(jobs).then(function(groups){
+    var seen = {}, out = [];
+    groups.forEach(function(g){
+      g.forEach(function(m){
+        if(seen[m.match_id]) return;
+        seen[m.match_id] = true;
+        out.push(m);
+      });
+    });
+    out.sort(function(a, b){ return a.match_time - b.match_time; });
+    if(!out.length) throw new Error("jadwal kosong dari API");
+    return out;
+  });
+}
+
+/* ================= MATCH LIST ================= */
+
+var matchListCache = [];
+function timeWIB(ts){
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit"
+  }).format(new Date(ts * 1000));
+}
+function renderMatchList(list){
+  matchListCache = list.slice().sort(function(a, b){
+    return (Number(a.match_time) || 0) - (Number(b.match_time) || 0);
+  });
+  var q = clean($("matchSearch").value).toLowerCase();
+  var shown = q ? matchListCache.filter(function(m){
+    return (clean(m.home_name) + " " + clean(m.away_name) + " " +
+            clean(m.competition_name)).toLowerCase().indexOf(q) !== -1;
+  }) : matchListCache;
+  $("matchSearch").style.display = "block";
+  var box = $("matchList");
+  if(!shown.length){
+    box.innerHTML = '<div class="match-list-head">Tidak ada pertandingan yang cocok.</div>';
+    box.classList.add("show");
+    return;
+  }
+  var html = '<div class="match-list-head">' + shown.length +
+    ' PERTANDINGAN — KLIK UNTUK PAKAI</div>';
+  shown.forEach(function(m){ var i = matchListCache.indexOf(m);
+    var when = Number(m.match_time) ? timeWIB(Number(m.match_time)) + " WIB" : "";
+    html += '<button type="button" class="match-item" data-idx="' + i +
+      '" data-id="' + escapeHtml(String(m.match_id)) + '">' +
+      '<span class="teams">' + escapeHtml(clean(m.home_name)) + " vs " +
+      escapeHtml(clean(m.away_name)) + "</span>" +
+      '<span class="meta">' + escapeHtml(clean(m.competition_name) || "Football") +
+      (when ? " · " + when : "") + " · ID " + escapeHtml(String(m.match_id)) +
+      "</span></button>";
+  });
+  box.innerHTML = html;
+  box.classList.add("show");
+  box.querySelectorAll(".match-item").forEach(function(el){
+    el.addEventListener("click", function(){
+      var m = matchListCache[Number(el.getAttribute("data-idx"))];
+      if(m) applyMatch(m, String(m.match_id), "via match list");
+    });
+  });
+  markActiveItem(clean($("matchId").value));
+}
+function markActiveItem(id){
+  document.querySelectorAll(".match-item").forEach(function(el){
+    el.classList.toggle("active", !!id && el.getAttribute("data-id") === String(id));
+  });
+}
+function loadMatchList(){
+  var btn = $("listBtn");
+  btn.disabled = true;
+  btn.textContent = "Loading match list\u2026";
+  setFetchStatus("loading", "Mengambil daftar pertandingan dari API baru\u2026");
+  loadSchedules(7)
+    .then(function(list){
+      renderMatchList(list);
+      setFetchStatus("ok", list.length +
+        " pertandingan dimuat (hari ini sampai 7 hari ke depan) — klik salah satu untuk langsung mengisi form + generate SEO.");
+    })
+    .catch(function(err){
+      setFetchStatus("error",
+        "Gagal memuat daftar pertandingan: " + describeErr(err) +
+        ". Cek koneksi internet, matikan VPN/ad-blocker untuk halaman ini, lalu coba lagi — atau isi nama tim manual di bawah lalu Generate SEO.");
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "Load Match List — upcoming matches";
+    });
+}
+
+function setLogo(img, src, alt){
+  img.alt = alt ? alt + " logo" : "";
+  img.onerror = function(){ img.style.display = "none"; };
+  if(src){ img.style.display = "block"; img.src = src; }
+  else { img.removeAttribute("src"); img.style.display = "none"; }
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+
+/* ================= SEO GENERATOR ================= */
+
+function dateText(value, lang){
+  if(!value) return "";
+  return new Date(value + "T12:00:00").toLocaleDateString(
+    lang === "id" ? "id-ID" : "en-US",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" }
+  );
+}
+function isPes(game){ return /pes/i.test(game); }
+function gameVariants(game){
+  // Rotate the three global search spellings for PES content.
+  if(isPes(game)) return ["eFootball PES 2021", "PES 2021", "PES 21"];
+  return [game, game, game];
+}
+
+function buildHooks(A, B, league, lang){
+  var hooks = [];
+  var id = lang === "id";
+  if(hookData && hookData.h2h.length){
+    var last = hookData.h2h[0];
+    var homeName = hookData.teams[last.homeId] || A;
+    var awayName = hookData.teams[last.awayId] || B;
+    var winner = last.homeScore > last.awayScore ? homeName
+               : last.awayScore > last.homeScore ? awayName : null;
+    var loser = winner === homeName ? awayName : homeName;
+    if(winner){
+      hooks.push(id
+        ? "Misi balas dendam! Pertemuan terakhir dimenangkan " + winner + " " +
+          last.homeScore + "-" + last.awayScore + ". Bisakah " + loser + " membalasnya kali ini?"
+        : "Revenge mission! " + winner + " won the last meeting " +
+          last.homeScore + "-" + last.awayScore + ". Can " + loser + " get payback this time?");
+    }
+    var hw = 0, aw = 0, dr = 0, hg = 0, ag = 0;
+    hookData.h2h.forEach(function(r){
+      var hIsA = (hookData.teams[r.homeId] || "") === A;
+      var aGoals = hIsA ? r.homeScore : r.awayScore;
+      var bGoals = hIsA ? r.awayScore : r.homeScore;
+      hg += aGoals; ag += bGoals;
+      if(aGoals > bGoals) hw++; else if(aGoals === bGoals) dr++; else aw++;
+    });
+    hooks.push(id
+      ? hookData.h2h.length + " pertemuan terakhir: " + A + " menang " + hw + " kali, " +
+        B + " menang " + aw + " kali, imbang " + dr + " kali. Total gol " + hg + "-" + ag + ". Siapa yang unggul kali ini?"
+      : "Last " + hookData.h2h.length + " meetings: " + A + " " + hw + " wins, " + B + " " +
+        aw + " wins, " + dr + " draws. Goals " + hg + "-" + ag + ". Who comes out on top this time?");
+    if(hg + ag >= 12){
+      hooks.push(id
+        ? "Duel ini selalu banjir gol — " + (hg + ag) + " gol dari " + hookData.h2h.length +
+          " pertemuan terakhir! Jangan kedip, gol bisa datang kapan saja."
+        : "This fixture always delivers goals — " + (hg + ag) + " goals in the last " +
+          hookData.h2h.length + " meetings! Blink and you might miss one.");
+    }
+  }
+  if(hookData && hookData.homeForm.length && hookData.awayForm.length){
+    var hs = hookData.stats(hookData.homeForm, hookData.homeForm[0].homeId === undefined ? null : null);
+    // statistik dihitung ulang dengan ID tim dari baris form
+    function teamIdOf(rows, name){
+      for(var i = 0; i < rows.length; i++){
+        if(hookData.teams[rows[i].homeId] === name) return rows[i].homeId;
+        if(hookData.teams[rows[i].awayId] === name) return rows[i].awayId;
+      }
+      return null;
+    }
+    hs = hookData.stats(hookData.homeForm, teamIdOf(hookData.homeForm, A));
+    var as = hookData.stats(hookData.awayForm, teamIdOf(hookData.awayForm, B));
+    hooks.push(id
+      ? "Modal 5 laga terakhir: " + A + " (" + hs.w + " menang, " + hs.d + " imbang, " + hs.l +
+        " kalah) vs " + B + " (" + as.w + " menang, " + as.d + " imbang, " + as.l +
+        " kalah). Di atas kertas siapa yang lebih siap?"
+      : "Form check, last 5: " + A + " (" + hs.w + "W " + hs.d + "D " + hs.l + "L) vs " +
+        B + " (" + as.w + "W " + as.d + "D " + as.l + "L). Who is in better shape?");
+    if(as.l >= 4){
+      hooks.push(id
+        ? B + " sedang dalam tren buruk: " + as.l + " kekalahan dari 5 laga terakhir. "
+          + "Akankah tren itu berlanjut, atau justru bangkit di laga ini?"
+        : B + " are in free fall: " + as.l + " defeats in their last 5. "
+          + "Will the slump continue, or is this where they bounce back?");
+    }
+    if(hs.w >= 4){
+      hooks.push(id
+        ? A + " sedang panas: " + hs.w + " kemenangan dari 5 laga terakhir! "
+          + "Bisakah " + B + " menghentikan laju mereka?"
+        : A + " are on fire: " + hs.w + " wins in their last 5! "
+          + "Can " + B + " stop their run?");
+    }
+  }
+  hooks.push(id
+    ? "Jangan skip! Tonton sampai akhir dan tulis prediksi skormu di komentar — "
+      + "prediksi paling tepat kami sematkan."
+    : "Do not skip! Watch until the end and drop your score prediction in the comments — "
+      + "the closest prediction gets pinned.");
+  hooks.push(id
+    ? A + " atau " + B + "? Pilih jagoanmu sekarang, sebelum kick-off!"
+    : A + " or " + B + "? Pick your side now, before kick-off!");
+  return unique(hooks).slice(0, 6);
+}
+
+function buildSocialTitles(A, B, league, lang, date){
+  var match = A + " vs " + B;
+  var when = lang === "id" ? (kickoffWIBId || date) : (kickoffWIB || date);
+  var whenShort = when ? when.replace(/,?\s*\d{4}/, "") : "";
+  var tags = "#" + slug(A) + " #" + slug(B) + " #fyp #jadwalbola #livescore";
+  var angle = "";
+  if(hookData && hookData.h2h.length){
+    var last = hookData.h2h[0];
+    var hn = hookData.teams[last.homeId] || A, an = hookData.teams[last.awayId] || B;
+    var winner = last.homeScore > last.awayScore ? hn
+               : last.awayScore > last.homeScore ? an : null;
+    if(winner) angle = lang === "id"
+      ? "Misi balas dendam setelah kalah " + last.homeScore + "-" + last.awayScore + " di pertemuan terakhir!"
+      : "Revenge mission after the " + last.homeScore + "-" + last.awayScore + " defeat last time out!";
+  }
+  if(lang === "id"){
+    return {
+      youtube: [
+        "🔥 JADWAL " + match.toUpperCase() + " | " + league + (whenShort ? " — " + whenShort : "") + " | Live Score Tigoals Livescore",
+        match + ": Jadwal, Jam Kick-off & Info Pertandingan " + league + " — Jangan Sampai Ketinggalan!",
+        "⚽ " + match + " Main Kapan? Ini Jadwal Lengkapnya! " + (angle || "Siapa jagoanmu?")
+      ],
+      facebook: [
+        "🔥 JANGAN SAMPAI KETINGGALAN! " + match + " — " + league +
+          (when ? ", kick-off " + when : "") + ". " + (angle || "Siapa yang akan menang?") +
+          " Tulis prediksi skormu di komentar dan pantau skor langsungnya di Tigoals Livescore! " + tags,
+        "⚽ Jadwal Pertandingan: " + match + " (" + league + ")" +
+          (when ? " — " + when : "") + ". Catat jamnya, ajak temanmu nonton bareng, dan ikuti update skornya di Tigoals Livescore. " + tags,
+        "Prediksi kalian gimana? " + A + " atau " + B + "? " + match + " di " + league +
+          (whenShort ? ", " + whenShort : "") + ". Komentar prediksi paling tepat kami sematkan! " + tags
+      ],
+      twitter: [
+        "🔥 " + match + " | " + league + (whenShort ? " | " + whenShort : "") +
+          " — catat jadwalnya! Pantau live score di Tigoals Livescore. " + tags,
+        "⚽ " + A + " atau " + B + "? " + (angle || "Duel seru menanti!") +
+          (whenShort ? " Kick-off " + whenShort + "." : "") + " " + tags,
+        "Jadwal bola: " + match + " (" + league + ")" + (whenShort ? ", " + whenShort : "") +
+          ". Prediksi skor kalian? 👇 " + tags
+      ]
+    };
+  }
+  return {
+    youtube: [
+      "🔥 " + match.toUpperCase() + " SCHEDULE | " + league + (whenShort ? " — " + whenShort : "") + " | Live Score Tigoals Livescore",
+      match + ": Kick-off Time, Schedule & Match Info " + league + " — Do Not Miss It!",
+      "⚽ When Do " + match + " Play? Full Schedule Inside! " + (angle || "Who is your pick?")
+    ],
+    facebook: [
+      "🔥 DO NOT MISS IT! " + match + " — " + league +
+        (when ? ", kick-off " + when : "") + ". " + (angle || "Who will win?") +
+        " Drop your score prediction in the comments and follow the live score on Tigoals Livescore! " + tags,
+      "⚽ Match Schedule: " + match + " (" + league + ")" +
+        (when ? " — " + when : "") + ". Save the date, tag your friends, and follow live updates on Tigoals Livescore. " + tags,
+      "What is your prediction? " + A + " or " + B + "? " + match + " in the " + league +
+        (whenShort ? ", " + whenShort : "") + ". The closest prediction gets pinned! " + tags
+    ],
+    twitter: [
+      "🔥 " + match + " | " + league + (whenShort ? " | " + whenShort : "") +
+        " — save the date! Live score on Tigoals Livescore. " + tags,
+      "⚽ " + A + " or " + B + "? " + (angle || "A big clash awaits!") +
+        (whenShort ? " Kick-off " + whenShort + "." : "") + " " + tags,
+      "Fixture alert: " + match + " (" + league + ")" + (whenShort ? ", " + whenShort : "") +
+        ". Your score prediction? 👇 " + tags
+    ]
+  };
+}
+
+/* ================= MODE PROFESIONAL (TANPA PES) =================
+   Judul, keyword, tag, hashtag, dan deskripsi gaya channel olahraga
+   profesional: jadwal, head to head, performa, dan prediksi.
+   Tanpa menyebut PES/simulasi, dan tanpa janji siaran langsung. */
+function h2hSummary(A, B, lang){
+  if(!hookData || !hookData.h2h.length) return "";
+  var hw = 0, aw = 0, dr = 0, hg = 0, ag = 0;
+  hookData.h2h.forEach(function(r){
+    var hIsA = (hookData.teams[r.homeId] || "") === A;
+    var aG = hIsA ? r.homeScore : r.awayScore;
+    var bG = hIsA ? r.awayScore : r.homeScore;
+    hg += aG; ag += bG;
+    if(aG > bG) hw++; else if(aG === bG) dr++; else aw++;
+  });
+  var last = hookData.h2h[0];
+  var hn = hookData.teams[last.homeId] || A, an = hookData.teams[last.awayId] || B;
+  if(lang === "id"){
+    return "📊 HEAD TO HEAD\n\n" +
+      hookData.h2h.length + " pertemuan terakhir: " + A + " menang " + hw + " kali, " +
+      B + " menang " + aw + " kali, imbang " + dr + " kali. Total gol " + hg + "-" + ag + ".\n" +
+      "Pertemuan terakhir: " + hn + " " + last.homeScore + "-" + last.awayScore + " " + an + ".";
+  }
+  return "📊 HEAD TO HEAD\n\n" +
+    "Last " + hookData.h2h.length + " meetings: " + A + " " + hw + " wins, " + B + " " +
+    aw + " wins, " + dr + " draws. Goals " + hg + "-" + ag + ".\n" +
+    "Last meeting: " + hn + " " + last.homeScore + "-" + last.awayScore + " " + an + ".";
+}
+function formSummary(A, B, lang){
+  if(!hookData || !hookData.homeForm.length || !hookData.awayForm.length) return "";
+  function teamIdOf(rows, name){
+    for(var i = 0; i < rows.length; i++){
+      if(hookData.teams[rows[i].homeId] === name) return rows[i].homeId;
+      if(hookData.teams[rows[i].awayId] === name) return rows[i].awayId;
+    }
+    return null;
+  }
+  var hs = hookData.stats(hookData.homeForm, teamIdOf(hookData.homeForm, A));
+  var as = hookData.stats(hookData.awayForm, teamIdOf(hookData.awayForm, B));
+  if(lang === "id"){
+    return "📈 PERFORMA 5 LAGA TERAKHIR\n\n" +
+      "🔴 " + A + ": " + hs.w + " menang, " + hs.d + " imbang, " + hs.l +
+      " kalah (gol " + hs.gf + "-" + hs.ga + ")\n" +
+      "⚪ " + B + ": " + as.w + " menang, " + as.d + " imbang, " + as.l +
+      " kalah (gol " + as.gf + "-" + as.ga + ")";
+  }
+  return "📈 RECENT FORM — LAST 5 MATCHES\n\n" +
+    "🔴 " + A + ": " + hs.w + "W " + hs.d + "D " + hs.l + "L (goals " + hs.gf + "-" + hs.ga + ")\n" +
+    "⚪ " + B + ": " + as.w + "W " + as.d + "D " + as.l + "L (goals " + as.gf + "-" + as.ga + ")";
+}
+function buildProfessional(A, B, league, lang, date){
+  var match = A + " vs " + B;
+  var when = lang === "id" ? (kickoffWIBId || date) : (kickoffWIB || date);
+  var whenShort = when ? when.replace(/,?\s*\d{4}/, "") : "";
+  var angle = "";
+  if(hookData && hookData.h2h.length){
+    var last = hookData.h2h[0];
+    var hn = hookData.teams[last.homeId] || A, an = hookData.teams[last.awayId] || B;
+    var winner = last.homeScore > last.awayScore ? hn
+               : last.awayScore > last.homeScore ? an : null;
+    if(winner) angle = lang === "id" ? "Misi Balas Dendam?" : "Revenge or Repeat?";
+  }
+  var titles = lang === "id" ? [
+    "🔥 " + match + " | Jadwal, Head to Head, Performa & Prediksi | " + league,
+    match + (angle ? " — " + angle : "") + " | Preview Pertandingan " + league +
+      (whenShort ? " " + whenShort : ""),
+    "Jadwal " + match + " " + league + (whenShort ? " " + whenShort : "") +
+      " | Info Pertandingan & Prediksi Skor",
+    match + ": Siapa yang Menang? Bedah Head to Head dan Performa Terakhir",
+    "⚽ " + A + " atau " + B + "? Prediksi dan Analisis " + league,
+    match + " | Info Kick-off, Rekor Pertemuan & Prediksi | Tigoals Livescore"
+  ] : [
+    "🔥 " + match + " | Schedule, Head to Head, Form & Prediction | " + league,
+    match + (angle ? " — " + angle : "") + " | " + league + " Match Preview" +
+      (whenShort ? " " + whenShort : ""),
+    match + " Schedule " + league + (whenShort ? " " + whenShort : "") +
+      " | Kick-off Time & Score Prediction",
+    match + ": Who Will Win? Head to Head and Recent Form Breakdown",
+    "⚽ " + A + " or " + B + "? " + league + " Prediction and Analysis",
+    match + " | Kick-off Info, Meeting Record & Prediction | Tigoals Livescore"
+  ];
+  var keywords = unique([
+    match, A, B, league,
+    match + " jadwal", match + " schedule", match + " head to head",
+    match + " prediksi", match + " prediction", match + " preview",
+    "jadwal bola", "jadwal pertandingan", "football schedule",
+    "kick off time", "head to head", "recent form", "score prediction",
+    "prediksi skor", "info pertandingan", "match preview", "football",
+    "soccer", "tigoals livescore", "tigoals", "livescore", "live score"
+  ]);
+  var hashtags = unique([
+    "#" + slug(A), "#" + slug(B),
+    slug(league) ? "#" + slug(league) : "",
+    "#JadwalBola", "#HeadToHead", "#PrediksiBola", "#Football", "#TigoalsLivescore"
+  ]).slice(0, 8);
+  var allTags = unique([
+    A, B, match, league, "jadwal bola", "football schedule", "head to head",
+    "prediksi skor", "score prediction", "match preview", "recent form",
+    "kick off", "info pertandingan", "football", "soccer",
+    "Tigoals Livescore", "Tigoals", "livescore", "live score"
+  ].concat(keywords));
+  var tags = [], tagLen = 0;
+  allTags.forEach(function(tag){
+    var add = tag.length + (tags.length ? 2 : 0);
+    if(tagLen + add <= 480){ tags.push(tag); tagLen += add; }
+  });
+
+  var schedule = when
+    ? (lang === "id" ? "📅 Jadwal Pertandingan: " : "📅 Match Schedule: ") + when
+    : "";
+  var parts = lang === "id" ? [
+    match + " | " + league + " | Jadwal, Head to Head & Prediksi",
+    "Selamat datang di " + CHANNEL + "! ⚽\n\n" +
+      "Laga seru " + league + " mempertemukan " + A + " melawan " + B + ". " +
+      "Di video ini kami bedah jadwal kick-off, rekor head to head, performa lima laga terakhir kedua tim, " +
+      "dan prediksi jalannya pertandingan. Tonton sampai akhir, prediksinya kami buka di bagian penutup!",
+    schedule,
+    h2hSummary(A, B, lang),
+    formSummary(A, B, lang),
+    "🔴 " + A + "\n\nBagaimana modal tuan rumah menyambut laga ini? " +
+      "Performa terakhir dan rekor pertemuan jadi kunci apakah " + A + " bisa mengamankan poin penuh.",
+    "⚪ " + B + "\n\nTim tamu datang dengan misi mencuri poin. " +
+      "Apakah " + B + " mampu meredam tekanan tuan rumah dan membawa pulang hasil positif?",
+    "📢 MENURUT KALIAN SIAPA YANG AKAN MENANG?\n\n" +
+      "Tulis prediksi skor " + match + " di kolom komentar, prediksi paling tepat kami sematkan!\n\n" +
+      "🔴 " + A + "\n⚪ " + B + "\n🤝 Seri\n\n" +
+      "👍 Jangan lupa LIKE, SHARE dan SUBSCRIBE ke " + CHANNEL + " untuk jadwal, info pertandingan, dan prediksi bola lainnya.\n" +
+      CHANNEL_URL + "\n\n" +
+      "🔔 Aktifkan notifikasi agar tidak ketinggalan update pertandingan berikutnya.\n\n" +
+      "Terima kasih sudah menonton dan mendukung " + CHANNEL + "! ❤️",
+    "ℹ️ Catatan: video ini berisi informasi dan preview pertandingan (jadwal, head to head, performa, dan prediksi editorial untuk diskusi). " +
+      "Bukan siaran langsung dan bukan cuplikan pertandingan resmi.",
+    hashtags.join(" ")
+  ] : [
+    match + " | " + league + " | Schedule, Head to Head & Prediction",
+    "Welcome to " + CHANNEL + "! ⚽\n\n" +
+      "A big " + league + " clash sees " + A + " take on " + B + ". " +
+      "In this video we break down the kick-off schedule, the head-to-head record, both teams' form over their last five matches, " +
+      "and our prediction for how the game will go. Watch until the end — the prediction is revealed in the closing segment!",
+    schedule,
+    h2hSummary(A, B, lang),
+    formSummary(A, B, lang),
+    "🔴 " + A + "\n\nHow are the hosts shaping up for this one? " +
+      "Recent form and the meeting record will decide whether " + A + " can take all three points.",
+    "⚪ " + B + "\n\nThe visitors arrive looking to steal points on the road. " +
+      "Can " + B + " withstand the home pressure and leave with a positive result?",
+    "📢 WHO WILL WIN?\n\n" +
+      "Drop your score prediction for " + match + " in the comments — the closest prediction gets pinned!\n\n" +
+      "🔴 " + A + "\n⚪ " + B + "\n🤝 Draw\n\n" +
+      "👍 LIKE, SHARE and SUBSCRIBE to " + CHANNEL + " for more fixtures, match info, and football predictions.\n" +
+      CHANNEL_URL + "\n\n" +
+      "🔔 Turn on notifications so you never miss the next match update.\n\n" +
+      "Thanks for watching and supporting " + CHANNEL + "! ❤️",
+    "ℹ️ Note: this video contains match information and preview content (schedule, head to head, form, and an editorial prediction for discussion). " +
+      "It is not a live broadcast and not official match footage.",
+    hashtags.join(" ")
+  ];
+  return {
+    titles: unique(titles).slice(0, 6),
+    keywords: keywords,
+    tags: tags,
+    tagLen: tagLen,
+    hashtags: hashtags,
+    description: parts.filter(Boolean).join("\n\n")
+  };
+}
+
+function generateSEO(){
+  var A = clean($("teamA").value), B = clean($("teamB").value);
+  if(!A || !B){
+    toast("Fetch a Match ID or enter both team names first.");
+    if(!A) $("teamA").focus(); else $("teamB").focus();
+    return;
+  }
+  var league = clean($("league").value) || "Football";
+  var type = $("contentType").value;
+  var game = clean($("game").value);
+  var lang = $("language").value;
+  var date = dateText($("date").value, lang);
+  var match = A + " vs " + B;
+  var v = gameVariants(game);
+  var pes = isPes(game);
+
+  /* ---- Titles ---- */
+  var titlesEn = {
+    "live-streaming": [
+      "🔴 " + match + " LIVE | " + v[0] + " Match Simulation | " + league,
+      match + " Live Streaming Simulation | " + v[1] + " Gameplay",
+      v[0] + " Live Simulation | " + match + " | " + league,
+      match + " | Virtual Match Simulation (" + v[2] + ") — Full Gameplay"
+    ],
+    "highlights": [
+      match + " Highlights | " + v[1] + " Simulation | " + league,
+      match + " | " + v[0] + " Highlights Simulation — Best Virtual Moments",
+      "🔥 " + match + " Highlights Simulation | " + v[2] + " Gameplay",
+      league + " Highlights Simulation | " + match + " | " + v[0]
+    ],
+    "simulation": [
+      match + " | " + v[0] + " Match Simulation | " + league,
+      v[1] + " Football Simulation | " + match,
+      match + " Virtual Football Simulation | " + v[2] + " Gameplay",
+      league + " Simulation | " + match + " (" + v[0] + ")"
+    ],
+    "gameplay": [
+      match + " | " + v[0] + " Gameplay | " + league,
+      v[1] + " Full Match Gameplay | " + match,
+      match + " | Football Gameplay Simulation (" + v[2] + ")",
+      league + " Gameplay | " + match + " | " + v[0]
+    ],
+    "preview": [
+      match + " Preview | " + v[0] + " Simulation Prediction | " + league,
+      match + " | Match Preview & " + v[1] + " Simulation",
+      league + " Preview | " + match + " Virtual Simulation (" + v[2] + ")",
+      match + " Prediction Simulation | " + v[0] + " Gameplay"
+    ],
+    "recap": [
+      match + " Recap | " + v[0] + " Simulation Highlights | " + league,
+      match + " | Match Resume — " + v[1] + " Virtual Simulation",
+      league + " Recap Simulation | " + match + " | " + v[0],
+      match + " Full Match Summary Simulation (" + v[2] + ")"
+    ]
+  };
+  var titlesId = {
+    "live-streaming": [
+      "🔴 " + match + " LIVE | Simulasi Pertandingan " + v[0] + " | " + league,
+      match + " Live Streaming Simulation | Gameplay " + v[1],
+      "Live Simulation " + v[0] + " | " + match + " | " + league,
+      match + " | Simulasi Pertandingan Virtual (" + v[2] + ")"
+    ],
+    "highlights": [
+      match + " Highlights | Simulasi " + v[1] + " | " + league,
+      match + " | Highlights Simulation " + v[0] + " — Momen Virtual Terbaik",
+      "🔥 Highlights Simulation " + match + " | Gameplay " + v[2],
+      "Highlights Simulation " + league + " | " + match + " | " + v[0]
+    ],
+    "simulation": [
+      match + " | Simulasi Pertandingan " + v[0] + " | " + league,
+      "Simulasi Sepak Bola " + v[1] + " | " + match,
+      match + " Simulasi Virtual | Gameplay " + v[2],
+      "Simulasi " + league + " | " + match + " (" + v[0] + ")"
+    ],
+    "gameplay": [
+      match + " | Gameplay " + v[0] + " | " + league,
+      "Full Match Gameplay " + v[1] + " | " + match,
+      match + " | Gameplay Simulasi Sepak Bola (" + v[2] + ")",
+      "Gameplay " + league + " | " + match + " | " + v[0]
+    ],
+    "preview": [
+      "Preview " + match + " | Prediksi Simulasi " + v[0] + " | " + league,
+      match + " | Preview Pertandingan & Simulasi " + v[1],
+      "Preview " + league + " | Simulasi Virtual " + match + " (" + v[2] + ")",
+      "Prediksi Simulasi " + match + " | Gameplay " + v[0]
+    ],
+    "recap": [
+      "Recap " + match + " | Highlights Simulasi " + v[0] + " | " + league,
+      match + " | Resume Pertandingan — Simulasi Virtual " + v[1],
+      "Recap Simulation " + league + " | " + match + " | " + v[0],
+      "Ringkasan Simulasi " + match + " (" + v[2] + ")"
+    ]
+  };
+  var titles = (lang === "id" ? titlesId : titlesEn)[type] || titlesEn.simulation;
+  var hooks = buildHooks(A, B, league, lang);
+  var hookTitles = lang === "id" ? [
+    "🔥 " + match + " | Misi Balas Dendam? Simulasi " + v[0] + " " + league,
+    match + " — Siapa yang Menang? | Live Simulation " + v[1]
+  ] : [
+    "🔥 " + match + " | Revenge or Repeat? " + v[0] + " Simulation " + league,
+    match + " — Who Wins This Time? | " + v[1] + " Live Simulation"
+  ];
+  titles = unique(hookTitles.concat(titles)).slice(0, 6);
+
+  /* ---- Keywords ---- */
+  var pesKw = pes ? ["pes 2021", "efootball pes 2021", "pes 21", "efootball pes 21", "pes 2021 gameplay", "pes 2021 simulation"] : [game.toLowerCase(), game.toLowerCase() + " gameplay", game.toLowerCase() + " simulation"];
+  var typeKwEn = {
+    "live-streaming": [match + " live", match + " live simulation", "live football simulation", "live streaming simulation", "virtual football match", "football live simulation"],
+    "highlights": [match + " highlights", "football highlights simulation", "best virtual football moments", "match highlights simulation", "virtual match highlights"],
+    "simulation": [match + " simulation", "football match simulation", "virtual football match", "football simulation game"],
+    "gameplay": [match + " gameplay", "football gameplay", "football gaming", "full match gameplay", "football video game"],
+    "preview": [match + " preview", match + " prediction", "football match preview", "simulation prediction", "fixture preview"],
+    "recap": [match + " recap", match + " resume", "football match recap", "match summary simulation", "virtual match recap"]
+  };
+  var typeKwId = {
+    "live-streaming": [match + " live", "live simulation sepak bola", "simulasi live streaming", "simulasi pertandingan virtual"],
+    "highlights": [match + " highlights", "highlight simulasi sepak bola", "momen virtual terbaik", "cuplikan simulasi pertandingan"],
+    "simulation": [match + " simulasi", "simulasi pertandingan sepak bola", "sepak bola virtual"],
+    "gameplay": [match + " gameplay", "gameplay sepak bola", "game sepak bola"],
+    "preview": [match + " preview", "preview pertandingan", "prediksi simulasi pertandingan"],
+    "recap": [match + " recap", "resume pertandingan", "ringkasan simulasi pertandingan"]
+  };
+  var keywords = unique([
+    match, A, B, A + " " + B + " football", match + " " + league, league,
+    "football", "soccer"
+  ].concat(pesKw, (lang === "id" ? typeKwId : typeKwEn)[type] || [], [
+    match + " " + v[0].toLowerCase(), "candil pro studio"
+  ]));
+
+  /* ---- Hashtags ---- */
+  var typeTagsHash = {
+    "live-streaming": ["#LiveSimulation", "#FootballSimulation", "#VirtualFootball"],
+    "highlights": ["#Highlights", "#FootballSimulation", "#VirtualFootball"],
+    "simulation": ["#FootballSimulation", "#VirtualFootball", "#Gaming"],
+    "gameplay": ["#Gameplay", "#FootballGaming", "#VirtualFootball"],
+    "preview": ["#MatchPreview", "#FootballSimulation", "#Football"],
+    "recap": ["#MatchRecap", "#FootballSimulation", "#Football"]
+  };
+  var hashtags = unique([
+    "#" + slug(A), "#" + slug(B),
+    slug(league) ? "#" + slug(league) : "",
+    pes ? "#PES2021" : "#" + slug(game),
+    pes ? "#eFootballPES2021" : ""
+  ].concat(typeTagsHash[type] || [], ["#TigoalsLivescore"])).slice(0, 8);
+
+  /* ---- Tags (YouTube 500-char field, keep ≤ ~480) ---- */
+  var typeTags = {
+    "live-streaming": ["live match simulation", "live streaming simulation", "football live simulation", "virtual football", "live simulation"],
+    "highlights": ["match highlights simulation", "football highlights", "best virtual moments", "highlights simulation"],
+    "simulation": ["football simulation", "match simulation", "virtual football", "football game simulation"],
+    "gameplay": ["football gameplay", "football gaming", "full match gameplay", "video game football"],
+    "preview": ["match preview", "football preview", "simulation prediction", "fixture preview"],
+    "recap": ["match recap", "football recap", "match summary", "match resume"]
+  };
+  var allTags = unique([
+    A, B, match, A + " " + B, league, "football", "soccer", "Tigoals Livescore",
+    game
+  ].concat(pes ? ["PES 2021", "eFootball PES 2021", "PES 21", "eFootball PES 21"] : [],
+           typeTags[type] || [], keywords));
+  var tags = [], tagLen = 0;
+  allTags.forEach(function(tag){
+    var add = tag.length + (tags.length ? 2 : 0);
+    if(tagLen + add <= 480){ tags.push(tag); tagLen += add; }
+  });
+
+  /* ---- Description ---- */
+  var description = lang === "id"
+    ? descriptionId(A, B, league, type, game, date, hashtags)
+    : descriptionEn(A, B, league, type, game, date, hashtags);
+
+  /* ---- Mode Profesional: tanpa PES, gaya channel olahraga ---- */
+  var mode = $("contentMode").value;
+  if(mode === "professional"){
+    var proOut = buildProfessional(A, B, league, lang, date);
+    titles = proOut.titles;
+    keywords = proOut.keywords;
+    tags = proOut.tags;
+    tagLen = proOut.tagLen;
+    hashtags = proOut.hashtags;
+    description = proOut.description;
+  }
+
+  /* ---- Output ---- */
+  var social = buildSocialTitles(A, B, league, lang, date);
+  $("social").textContent =
+    "YOUTUBE\n" + social.youtube.map(function(t, i){ return (i + 1) + ". " + t; }).join("\n") +
+    "\n\nFACEBOOK\n" + social.facebook.map(function(t, i){ return (i + 1) + ". " + t; }).join("\n") +
+    "\n\nTWITTER / X\n" + social.twitter.map(function(t, i){ return (i + 1) + ". " + t; }).join("\n");
+  $("hooks").textContent = hooks.map(function(h, i){ return (i + 1) + ". " + h; }).join("\n\n");
+  $("titles").textContent = titles.map(function(t, i){ return (i + 1) + ". " + t; }).join("\n\n");
+  $("keywords").textContent = keywords.join(", ");
+  $("tags").textContent = tags.join(", ");
+  $("hashtags").textContent = hashtags.join(" ");
+  $("description").textContent = description;
+  ["hooks","social","titles","keywords","tags","hashtags","description"].forEach(function(id){
+    $(id).classList.remove("empty");
+  });
+  $("titleCount").textContent = titles.length;
+  $("keywordCount").textContent = keywords.length;
+  $("tagCount").textContent = tags.length;
+  $("tagChars").textContent = tagLen + " / 500 chars";
+  var typeLabel = $("contentType").options[$("contentType").selectedIndex].text;
+  $("overviewSub").textContent = mode === "professional"
+    ? "Profesional — Tanpa PES"
+    : typeLabel + " · " + game;
+  generated = true;
+}
+
+function disclaimerEn(game){
+  return "⚠️ IMPORTANT DISCLAIMER — SIMULATION ONLY\n\n" +
+    "This video is a virtual football simulation created in " + game + ".\n" +
+    "It is NOT an official live broadcast and NOT a real-life football match.\n" +
+    "All scores, goals, statistics and match events are generated inside the video game.\n" +
+    "This content is produced by " + CHANNEL + " for entertainment and gaming purposes only.";
+}
+function disclaimerId(game){
+  return "⚠️ DISCLAIMER PENTING — HANYA SIMULASI\n\n" +
+    "Video ini adalah simulasi sepak bola virtual yang dibuat menggunakan " + game + ".\n" +
+    "Video ini BUKAN siaran langsung resmi dan BUKAN pertandingan sepak bola nyata.\n" +
+    "Semua skor, gol, statistik dan kejadian pertandingan dihasilkan di dalam video game.\n" +
+    "Konten ini diproduksi oleh " + CHANNEL + " hanya untuk hiburan dan gaming.";
+}
+
+function descriptionEn(A, B, league, type, game, date, hashtags){
+  var match = A + " vs " + B;
+  var intro = {
+    "live-streaming":
+      "Welcome to " + CHANNEL + "! ⚽\n\n🔴 LIVE SIMULATION — " + A + " take on " + B + " in a live-style " + league + " match simulation, recreated in " + game + ".\n\nWatch the virtual match unfold in real time: attacking plays, skills, chances and unpredictable in-game moments from kick-off to the final whistle.",
+    "highlights":
+      "Welcome to " + CHANNEL + "! ⚽\n\n🔥 HIGHLIGHTS SIMULATION — the best virtual moments from " + match + " in the " + league + ", recreated in " + game + ".\n\nRelive the key attacks, chances, skills and turning points of this simulated match in one action-packed video.",
+    "simulation":
+      "Welcome to " + CHANNEL + "! ⚽\n\nEnjoy an exciting virtual football showdown featuring " + match + " in a " + league + " match simulation, created in " + game + ".\n\nExplore the simulated match action, tactics, attacking movements and in-game moments.",
+    "gameplay":
+      "Welcome to " + CHANNEL + "! ⚽\n\nExperience full football gameplay featuring " + match + " in " + game + ".\n\nWatch the virtual match action, attacking plays, passing combinations, skills and exciting in-game moments.",
+    "preview":
+      "Welcome to " + CHANNEL + "! ⚽\n\nGet ready for " + match + " in the " + league + " — with a full match preview and a " + game + " simulation prediction.\n\nWe look at both teams, the competition context and the key points to follow, then simulate how the match could play out in-game.",
+    "recap":
+      "Welcome to " + CHANNEL + "! ⚽\n\nHere is the match recap / resume of " + match + " in the " + league + ", recreated as a " + game + " simulation.\n\nTake a look at the match summary, important moments and key developments from this virtual encounter."
+  };
+  var expect = {
+    "live-streaming": "🔥 WHAT TO EXPECT:\n\n⚽ " + match + " live match simulation\n🏟️ " + league + " atmosphere recreated in-game\n🎮 " + game + " football gameplay\n🔥 Attacking football and goal-scoring chances\n📊 In-game match statistics and result\n💥 Exciting virtual match action, live-style",
+    "highlights": "🔥 WHAT TO EXPECT:\n\n⚽ " + match + " highlights simulation\n🎮 " + game + " virtual football gameplay\n🏟️ " + league + " match atmosphere\n🔥 Best attacks, chances and skills\n📊 Key in-game moments and turning points\n💥 Action-packed virtual highlights",
+    "simulation": "🔥 WHAT TO EXPECT:\n\n⚽ " + match + " football simulation\n🎮 " + game + " virtual football gameplay\n🏟️ " + league + " inspired match atmosphere\n🔥 Attacking movements and football tactics\n📊 In-game match statistics\n💥 Simulated match events and result",
+    "gameplay": "🔥 WHAT TO EXPECT:\n\n⚽ " + match + " gameplay\n🎮 " + game + " football gaming experience\n🔥 Attacking plays and passing combinations\n🏆 Virtual football competition\n📊 In-game performance and statistics\n💥 Exciting gameplay moments",
+    "preview": "🔥 MATCH PREVIEW:\n\n⚽ " + match + " fixture overview\n🏆 " + league + " competition information\n🔴 Home team overview: " + A + "\n⚪ Away team overview: " + B + "\n🎮 " + game + " simulation prediction\n📊 Key points to follow before kick-off",
+    "recap": "🔥 MATCH RECAP:\n\n⚽ " + match + " match summary simulation\n🏆 " + league + " competition recap\n🎮 " + game + " virtual match resume\n📊 Key match developments\n🔥 Important moments from the simulation\n💥 Final overview of the virtual match"
+  };
+  var schedule = kickoffWIB
+    ? "📅 Match Schedule: " + kickoffWIB
+    : (date ? "📅 Match Date: " + date : "");
+  var parts = [
+    match + " | " + league + " | " + game + " Simulation",
+    intro[type],
+    schedule,
+    disclaimerEn(game),
+    "🔴 " + A + " – Team Preview\n\nExplore " + A + "'s role in this featured matchup. Can the home side create opportunities, control the game and deliver a strong virtual performance? Follow their journey throughout the simulation.",
+    "⚪ " + B + " – Team Preview\n\nTake a closer look at " + B + " and the challenge presented by this matchup. Can the away side make an impact and produce an impressive performance in-game?",
+    expect[type],
+    "📢 WHO WILL WIN?\n\nDrop your score prediction for " + match + " in the comments!\n\n🔴 " + A + "\n⚪ " + B + "\n🤝 Draw — share your prediction below!\n\n👍 If you enjoy our football simulation content, LIKE, SHARE and SUBSCRIBE to " + CHANNEL + ".\n" + CHANNEL_URL + "\n\n🔔 Turn on notifications to stay updated with our latest PES 2021 / eFootball PES 2021 simulation videos.\n\nThanks for watching and supporting " + CHANNEL + "! ❤️",
+    hashtags.join(" ")
+  ];
+  return parts.filter(Boolean).join("\n\n");
+}
+
+function descriptionId(A, B, league, type, game, date, hashtags){
+  var match = A + " vs " + B;
+  var intro = {
+    "live-streaming":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\n🔴 LIVE SIMULATION — " + A + " menghadapi " + B + " dalam simulasi pertandingan " + league + " bergaya live, dibuat menggunakan " + game + ".\n\nSaksikan pertandingan virtualnya secara real-time: aksi serangan, skill, peluang dan momen tak terduga di dalam game dari kick-off sampai peluit akhir.",
+    "highlights":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\n🔥 HIGHLIGHTS SIMULATION — momen virtual terbaik dari " + match + " di " + league + ", dibuat menggunakan " + game + ".\n\nSaksikan kembali serangan penting, peluang, skill dan momen penentu dari simulasi pertandingan ini.",
+    "simulation":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\nNikmati simulasi pertandingan sepak bola virtual yang mempertemukan " + match + " dalam kompetisi " + league + ", dibuat menggunakan " + game + ".\n\nSimak aksi pertandingan, strategi, serangan dan berbagai momen sepak bola virtual.",
+    "gameplay":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\nSaksikan gameplay sepak bola " + game + " yang menampilkan pertandingan virtual " + match + ".\n\nNikmati aksi permainan, kombinasi serangan, peluang mencetak gol dan momen menarik dari gameplay ini.",
+    "preview":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\nSimak preview pertandingan " + match + " dalam kompetisi " + league + ", lengkap dengan prediksi simulasi " + game + ".\n\nKami membahas kedua tim, konteks kompetisi dan hal menarik menjelang pertandingan, lalu mensimulasikan jalannya laga di dalam game.",
+    "recap":
+      "Selamat datang di " + CHANNEL + "! ⚽\n\nBerikut adalah recap / resume pertandingan " + match + " dalam kompetisi " + league + ", dibuat sebagai simulasi " + game + ".\n\nSimak rangkuman pertandingan, momen penting dan perkembangan laga virtual ini."
+  };
+  var expect = {
+    "live-streaming": "🔥 YANG AKAN DITAMPILKAN:\n\n⚽ Live match simulation " + match + "\n🏟️ Atmosfer " + league + " di dalam game\n🎮 Gameplay " + game + "\n🔥 Aksi serangan dan peluang gol\n📊 Statistik dan hasil pertandingan di dalam game\n💥 Momen pertandingan virtual bergaya live",
+    "highlights": "🔥 YANG AKAN DITAMPILKAN:\n\n⚽ Highlights simulation " + match + "\n🎮 Gameplay virtual " + game + "\n🏟️ Atmosfer pertandingan " + league + "\n🔥 Serangan, peluang dan skill terbaik\n📊 Momen penting di dalam game\n💥 Highlights virtual penuh aksi",
+    "simulation": "🔥 YANG AKAN DITAMPILKAN:\n\n⚽ Simulasi pertandingan " + match + "\n🎮 Gameplay sepak bola " + game + "\n🏟️ Atmosfer kompetisi " + league + "\n🔥 Strategi dan aksi menyerang\n📊 Statistik pertandingan virtual\n💥 Kejadian dan hasil simulasi pertandingan",
+    "gameplay": "🔥 YANG AKAN DITAMPILKAN:\n\n⚽ Gameplay " + match + "\n🎮 Pengalaman bermain " + game + "\n🔥 Kombinasi serangan dan peluang gol\n🏆 Pertandingan sepak bola virtual\n📊 Statistik di dalam game\n💥 Berbagai momen gameplay menarik",
+    "preview": "🔥 INFORMASI PERTANDINGAN:\n\n⚽ Preview " + match + "\n🏆 Informasi kompetisi " + league + "\n🔴 Gambaran tim " + A + "\n⚪ Gambaran tim " + B + "\n🎮 Prediksi simulasi " + game + "\n📊 Hal menarik menjelang pertandingan",
+    "recap": "🔥 RANGKUMAN PERTANDINGAN:\n\n⚽ Resume simulasi " + match + "\n🏆 Rangkuman kompetisi " + league + "\n🎮 Resume pertandingan virtual " + game + "\n📊 Perkembangan pertandingan\n🔥 Momen penting dari simulasi\n💥 Ringkasan akhir pertandingan virtual"
+  };
+  var schedule = kickoffWIBId
+    ? "📅 Jadwal Pertandingan: " + kickoffWIBId
+    : (date ? "📅 Tanggal Pertandingan: " + date : "");
+  var parts = [
+    match + " | " + league + " | Simulasi " + game,
+    intro[type],
+    schedule,
+    disclaimerId(game),
+    "🔴 " + A + " – Profil Tim\n\nKenali " + A + " dalam pertandingan ini. Bagaimana peluang tim tuan rumah dalam membangun serangan, menguasai permainan dan memberikan penampilan virtual terbaik?",
+    "⚪ " + B + " – Profil Tim\n\nSimak gambaran tim " + B + " dalam pertandingan ini. Bagaimana tim tamu menghadapi tantangan dan berusaha memberikan penampilan terbaik di dalam game?",
+    expect[type],
+    "📢 MENURUT KALIAN SIAPA YANG AKAN MENANG?\n\nTulis prediksi skor " + match + " di kolom komentar!\n\n🔴 " + A + "\n⚪ " + B + "\n🤝 Seri — bagikan prediksi kalian!\n\n👍 Jangan lupa LIKE, SHARE dan SUBSCRIBE ke " + CHANNEL + " untuk konten simulasi sepak bola lainnya.\n" + CHANNEL_URL + "\n\n🔔 Aktifkan notifikasi agar tidak ketinggalan video simulasi PES 2021 / eFootball PES 2021 terbaru kami.\n\nTerima kasih sudah menonton dan mendukung " + CHANNEL + "! ❤️",
+    hashtags.join(" ")
+  ];
+  return parts.filter(Boolean).join("\n\n");
+}
+
+/* ================= COPY ================= */
+
+function copyText(value, label){
+  function done(){ toast((label || "Content") + " copied"); }
+  function fallback(){
+    var area = document.createElement("textarea");
+    area.value = value;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    area.remove();
+    if(ok) done(); else toast("Copy failed — select the text and copy manually.");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(value).then(done).catch(fallback);
+  } else fallback();
+}
+function copyElement(id, label){
+  if(!generated){ toast("Fetch a Match ID or generate content first."); return; }
+  copyText($(id).textContent, label);
+}
+function copyAll(){
+  if(!generated){ toast("Fetch a Match ID or generate content first."); return; }
+  var sections = [
+    ["HOOK LINES", "hooks"], ["JUDUL SOSMED JADWAL FYP", "social"], ["VIDEO TITLES", "titles"], ["PRIMARY KEYWORDS", "keywords"],
+    ["YOUTUBE TAGS", "tags"], ["HASHTAGS", "hashtags"],
+    ["VIDEO DESCRIPTION", "description"]
+  ];
+  copyText(sections.map(function(s){ return s[0] + "\n" + $(s[1]).textContent; }).join("\n\n"), "All content");
+}
+
+/* ================= WIRING ================= */
+
+$("fetchBtn").addEventListener("click", fetchMatch);
+$("matchSearch").addEventListener("input", function(){
+  if(matchListCache.length) renderMatchList(matchListCache);
+});
+$("listBtn").addEventListener("click", loadMatchList);
+$("matchId").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); fetchMatch(); }
+});
+$("generateBtn").addEventListener("click", generateSEO);
+$("copyAllBtn").addEventListener("click", copyAll);
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var labels = { hooks: "Hook lines", social: "Judul sosmed", titles: "Titles", keywords: "Keywords", tags: "Tags", hashtags: "Hashtags", description: "Description" };
+    copyElement(btn.getAttribute("data-copy"), labels[btn.getAttribute("data-copy")]);
+  });
+});
+function syncModeFields(){
+  var pro = $("contentMode").value === "professional";
+  $("game").disabled = pro;
+  $("contentType").disabled = pro;
+  $("gameField").style.opacity = pro ? ".45" : "1";
+  $("typeField").style.opacity = pro ? ".45" : "1";
+}
+$("contentMode").addEventListener("change", function(){
+  syncModeFields();
+  if(clean($("teamA").value) && clean($("teamB").value)) generateSEO();
+});
+syncModeFields();
+["contentType", "game", "language"].forEach(function(id){
+  $(id).addEventListener("change", function(){
+    if(clean($("teamA").value) && clean($("teamB").value)) generateSEO();
+  });
+});
+$("clearBtn").addEventListener("click", function(){
+  ["matchId", "teamA", "teamB", "league", "date"].forEach(function(id){ $(id).value = ""; });
+  kickoffWIB = ""; kickoffWIBId = "";
+  $("matchCard").classList.remove("show");
+  $("fetchStatus").className = "fetch-status";
+  $("fetchStatus").textContent = "";
+  var empty = {
+    social: "Fetch a Match ID — judul sosmed versi jadwal rekomendasi FYP akan muncul di sini.",
+    hooks: "Fetch a Match ID — hook lines from head-to-head and recent form will appear here.",
+    titles: "Fetch a Match ID — your title ideas will appear here.",
+    keywords: "Relevant search phrases will appear here.",
+    tags: "YouTube tags will appear here.",
+    hashtags: "Relevant hashtags will appear here.",
+    description: "Your professional description will appear here."
+  };
+  Object.keys(empty).forEach(function(id){
+    $(id).textContent = empty[id];
+    $(id).classList.add("empty");
+  });
+  $("titleCount").textContent = "0";
+  $("keywordCount").textContent = "0";
+  $("tagCount").textContent = "0";
+  $("tagChars").textContent = "";
+  $("overviewSub").textContent = "";
+  generated = false;
+  $("matchId").focus();
+  toast("Cleared — ready for a new Match ID");
+});
+</script>
+</body>
+</html>
