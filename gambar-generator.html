@@ -653,6 +653,56 @@ function drawBackground(c, W, H, th, v){
   c.fillStyle = vg; c.fillRect(0, H * 0.78, W, H * 0.22);
 }
 
+
+/* Watermark FB Score808pro: kecil dan transparan di tengah, tepat di
+   atas brand SCORE808 SPORTS di footer. Ikon f Facebook dalam
+   lingkaran biru + nama halaman. */
+function drawWatermark(c, W, H, th, v, margin, footY){
+  var label = "Score808pro";
+  c.font = "700 " + 20 * v + "px " + SANS;
+  var textW = c.measureText(label).width;
+  var iconR = 12.5 * v, padX = 12 * v, gap = 8 * v;
+  var pillW = padX * 2 + iconR * 2 + gap + textW;
+  var pillH = 38 * v;
+  var pillX = W / 2 - pillW / 2;
+  var pillY = footY - 64 * v;
+  c.save();
+  c.fillStyle = "rgba(6,18,36,.34)";
+  roundRect(c, pillX, pillY, pillW, pillH, pillH / 2); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.2 * v;
+  roundRect(c, pillX, pillY, pillW, pillH, pillH / 2); c.stroke();
+  var iconX = pillX + padX + iconR, iconY = pillY + pillH / 2;
+  c.globalAlpha = 0.88;
+  c.beginPath(); c.arc(iconX, iconY, iconR, 0, Math.PI * 2);
+  c.fillStyle = "#1877f2"; c.fill();
+  c.fillStyle = "#ffffff";
+  c.font = "800 " + 20 * v + "px " + SANS;
+  c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText("f", iconX + 1 * v, iconY + 2.5 * v);
+  c.globalAlpha = 0.82;
+  c.font = "700 " + 20 * v + "px " + SANS;
+  c.textAlign = "left";
+  c.fillStyle = "#ffffff";
+  c.fillText(label, iconX + iconR + gap, iconY + 1 * v);
+  c.restore();
+  c.textAlign = "center";
+}
+
+/* Teks berletter-spacing yang font-nya mengecil otomatis sampai muat
+   di lebar maksimum, supaya badge tidak keluar dari chip-nya. */
+function drawSpacedFit(c, text, cx, y, spacing, maxW, startPx, weight, family){
+  var px = startPx;
+  function totalWidth(){
+    c.font = weight + " " + px + "px " + family;
+    var total = 0;
+    for(var i = 0; i < text.length; i++)
+      total += c.measureText(text[i]).width + (i < text.length - 1 ? spacing : 0);
+    return total;
+  }
+  while(totalWidth() > maxW && px > 11) px -= 1;
+  c.font = weight + " " + px + "px " + family;
+  return drawSpacedText(c, text, cx, y, spacing);
+}
 function drawSpacedText(c, text, cx, y, spacing){
   var widths = [], total = 0, i;
   for(i = 0; i < text.length; i++){
@@ -817,7 +867,7 @@ function draw(){
   var info = hasil
     ? (dp.full || "")
     : ((dp.full ? dp.full + "  •  " : "") + d.time.replace(":", ".") + " WIB");
-  var infoY = H - (landscape ? 150 : 172) * v;
+  var infoY = H - (landscape ? 178 : 200) * v;
   if(info){
     var iPx = fitFont(c, info, W - margin * 2, 36 * v, "700", SANS);
     c.font = "700 " + iPx + "px " + SANS;
@@ -828,7 +878,7 @@ function draw(){
   /* footer minimal */
   var footY = H - (landscape ? 74 : 88) * v;
   c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.5 * v;
-  c.beginPath(); c.moveTo(margin, footY - 34 * v); c.lineTo(W - margin, footY - 34 * v); c.stroke();
+  c.beginPath(); c.moveTo(margin, footY - 76 * v); c.lineTo(W - margin, footY - 76 * v); c.stroke();
   c.font = "700 " + 40 * v + "px " + COND;
   c.fillStyle = th.accent;
   var brandW = drawSpacedText(c, "SCORE808 SPORTS", W / 2, footY + 6 * v, 6 * v);
@@ -836,8 +886,9 @@ function draw(){
   c.fillStyle = "rgba(255,255,255,.55)";
   c.textAlign = "left";
   if(landscape)
-    c.fillText("Candil Pro Studio", W / 2 + brandW / 2 + 26 * v, footY + 7 * v);
+    c.fillText("Candil Pro Studio", margin, footY + 7 * v);
   c.textAlign = "center";
+  drawWatermark(c, W, H, th, v, margin, footY);
 
   updateFileName(d);
 }
@@ -871,6 +922,27 @@ function compSelectedMatches(){
   return compFilteredMatches().filter(function(m){
     return state.compSelected[compKey(m)] !== false;
   }).slice(0, state.compLimit);
+}
+/* Rentang tanggal ringkas untuk pill header: "Jumat, 26 Desember 2026",
+   "25-26 Desember 2026", atau "30 Des 2026 - 2 Jan 2027". */
+function compDateLabelShort(matches, lang){
+  if(!matches.length) return "";
+  var keys = [];
+  matches.forEach(function(m){
+    var k = jakartaKey(m.timeMs);
+    if(k && keys.indexOf(k) === -1) keys.push(k);
+  });
+  keys.sort();
+  if(!keys.length) return "";
+  if(keys.length === 1) return dateParts(keys[0], lang).full;
+  var a = keys[0].split("-"), b = keys[keys.length - 1].split("-");
+  if(a[0] === b[0] && a[1] === b[1]){
+    var monthYear = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US",
+      { month:"long", year:"numeric" }).format(new Date(keys[0] + "T12:00:00"));
+    return Number(a[2]) + "-" + Number(b[2]) + " " + monthYear;
+  }
+  return shortDateLabel(matches[0].timeMs, lang) + " " + a[0] + " - " +
+    shortDateLabel(matches[matches.length - 1].timeMs, lang) + " " + b[0];
 }
 function compDateLabel(matches, lang){
   if(!matches.length) return "";
@@ -975,19 +1047,47 @@ function drawCompetition(){
   roundRect(c, W / 2 - 34 * v, titleY + leaguePx * 0.62, 68 * v, 5 * v, 3 * v); c.fill();
 
   var sub = (hasil
-      ? (state.lang === "id" ? "Hasil pertandingan" : "Match results")
-      : (state.lang === "id" ? "Jadwal pertandingan" : "Match schedule")) +
+      ? (state.lang === "id" ? "Hasil" : "Results")
+      : (state.lang === "id" ? "Jadwal" : "Fixtures")) +
     (matches.length ? "  •  " + matches.length + (state.lang === "id" ? " laga" : " matches") : "");
-  var dateLabel = compDateLabel(matches, state.lang);
-  var subY = titleY + leaguePx * 0.62 + 38 * v;
-  c.font = "600 " + 30 * v + "px " + SANS;
-  c.fillStyle = "rgba(255,255,255,.78)";
-  c.fillText(truncateText(c, sub + (dateLabel ? "  •  " + dateLabel : ""), W - margin * 2), W / 2, subY);
+  var dateLabel = compDateLabelShort(matches, state.lang);
+  var subY = titleY + leaguePx * 0.62 + 42 * v;
+  var subText = sub + (dateLabel ? "  •  " + dateLabel : "");
+  c.font = "700 " + 29 * v + "px " + SANS;
+  var subMaxW = W - margin * 2 - 92 * v;
+  var subShown = truncateText(c, subText, subMaxW);
+  var subTextW = c.measureText(subShown).width;
+  var pillW2 = subTextW + 92 * v, pillH2 = 56 * v;
+  var pillX2 = W / 2 - pillW2 / 2, pillY2 = subY - pillH2 / 2;
+  c.save();
+  c.shadowColor = "rgba(0,0,0,.30)"; c.shadowBlur = 16 * v; c.shadowOffsetY = 5 * v;
+  c.fillStyle = "rgba(6,18,36,.62)";
+  roundRect(c, pillX2, pillY2, pillW2, pillH2, pillH2 / 2); c.fill();
+  c.shadowBlur = 0; c.shadowOffsetY = 0;
+  c.strokeStyle = hexA(th.accent, 0.42); c.lineWidth = 1.5 * v;
+  roundRect(c, pillX2, pillY2, pillW2, pillH2, pillH2 / 2); c.stroke();
+  /* ikon kalender kecil */
+  var calX = pillX2 + 26 * v, calY = subY - 14 * v, calW = 28 * v, calH = 28 * v;
+  c.strokeStyle = th.accent; c.lineWidth = 2.4 * v;
+  roundRect(c, calX, calY, calW, calH, 6 * v); c.stroke();
+  c.beginPath(); c.moveTo(calX, calY + 9 * v); c.lineTo(calX + calW, calY + 9 * v); c.stroke();
+  c.beginPath();
+  c.moveTo(calX + 8 * v, calY - 4 * v); c.lineTo(calX + 8 * v, calY + 4 * v);
+  c.moveTo(calX + calW - 8 * v, calY - 4 * v); c.lineTo(calX + calW - 8 * v, calY + 4 * v);
+  c.stroke();
+  c.fillStyle = th.accent;
+  c.beginPath(); c.arc(calX + calW / 2, calY + 18 * v, 3.2 * v, 0, Math.PI * 2); c.fill();
+  c.restore();
+  c.font = "700 " + 29 * v + "px " + SANS;
+  c.fillStyle = "rgba(255,255,255,.94)";
+  c.textAlign = "left";
+  c.fillText(subShown, pillX2 + 68 * v, subY + 1 * v);
+  c.textAlign = "center";
 
   /* area baris laga */
-  var rowsTop = subY + 44 * v;
+  var rowsTop = subY + 52 * v;
   var footY = H - (landscape ? 70 : 84) * v;
-  var rowsBottom = footY - 52 * v;
+  var rowsBottom = footY - 94 * v;
   var areaH = Math.max(120 * v, rowsBottom - rowsTop);
 
   if(!matches.length){
@@ -1035,26 +1135,40 @@ function drawCompetition(){
       roundRect(c, margin, y + rowH * 0.22, 5 * v, rowH * 0.56, 3 * v); c.fill();
       c.restore();
 
-      /* kolom waktu / FT */
-      var timeW = (landscape ? 150 : 118) * v;
-      var timeX = margin + 26 * v;
-      c.textAlign = "left";
+      /* kolom jam & tanggal: chip kaca dengan jam besar dan
+         badge tanggal-bulan kecil berhuruf kapital, ala broadcast */
+      var timeW = (landscape ? 192 : 164) * v;
+      var chipX = margin + 18 * v;
+      var chipW = timeW - 30 * v;
+      var chipH = Math.min(rowH * 0.78, 92 * v);
+      var chipY = cy - chipH / 2;
+      c.save();
+      var chipGrad = c.createLinearGradient(chipX, chipY, chipX, chipY + chipH);
+      chipGrad.addColorStop(0, hexA(th.accent2, 0.20));
+      chipGrad.addColorStop(1, "rgba(255,255,255,.045)");
+      c.fillStyle = chipGrad;
+      roundRect(c, chipX, chipY, chipW, chipH, 18 * v); c.fill();
+      c.strokeStyle = hexA(th.accent, 0.40); c.lineWidth = 1.5 * v;
+      roundRect(c, chipX, chipY, chipW, chipH, 18 * v); c.stroke();
+      c.restore();
+      var chipCx = chipX + chipW / 2;
+      var dayMonth = dayMonthLabel(m.timeMs, state.lang);
+      c.textAlign = "center";
       if(hasil){
-        c.font = "800 " + Math.min(30 * v, rowH * 0.34) + "px " + SANS;
+        c.font = "800 " + Math.min(36 * v, chipH * 0.42) + "px " + SANS;
         c.fillStyle = th.accent;
-        c.fillText("FT", timeX, cy - (multiDate ? rowH * 0.17 : 0));
-        if(multiDate){
-          c.font = "600 " + Math.min(24 * v, rowH * 0.27) + "px " + SANS;
-          c.fillStyle = "rgba(255,255,255,.66)";
-          c.fillText(shortDateLabel(m.timeMs, state.lang), timeX, cy + rowH * 0.20);
-        }
+        c.fillText("FT", chipCx, cy - chipH * 0.18);
+        c.fillStyle = "rgba(255,255,255,.88)";
+        drawSpacedFit(c, dayMonth, chipCx, cy + chipH * 0.24, 2.5 * v,
+          chipW - 18 * v, Math.min(23 * v, chipH * 0.27), "800", SANS);
       } else {
-        c.font = "800 " + Math.min(34 * v, rowH * 0.38) + "px " + SANS;
+        /* ikon jam kecil di atas angka jam bila ruang cukup */
+        c.font = "800 " + Math.min(38 * v, chipH * 0.44) + "px " + SANS;
         c.fillStyle = "#ffffff";
-        c.fillText(jakartaClock(m.timeMs), timeX, cy - rowH * 0.17);
-        c.font = "600 " + Math.min(23 * v, rowH * 0.26) + "px " + SANS;
-        c.fillStyle = "rgba(255,255,255,.66)";
-        c.fillText(multiDate ? shortDateLabel(m.timeMs, state.lang) : "WIB", timeX, cy + rowH * 0.20);
+        c.fillText(jakartaClock(m.timeMs), chipCx, cy - chipH * 0.18);
+        c.fillStyle = th.accent;
+        drawSpacedFit(c, dayMonth + " • WIB", chipCx, cy + chipH * 0.24, 1.5 * v,
+          chipW - 16 * v, Math.min(22 * v, chipH * 0.26), "800", SANS);
       }
 
       /* geometri tim */
@@ -1112,7 +1226,7 @@ function drawCompetition(){
 
   /* footer */
   c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.5 * v;
-  c.beginPath(); c.moveTo(margin, footY - 34 * v); c.lineTo(W - margin, footY - 34 * v); c.stroke();
+  c.beginPath(); c.moveTo(margin, footY - 76 * v); c.lineTo(W - margin, footY - 76 * v); c.stroke();
   c.font = "600 " + 24 * v + "px " + SANS;
   c.fillStyle = "rgba(255,255,255,.55)";
   c.textAlign = "left";
@@ -1122,6 +1236,7 @@ function drawCompetition(){
   c.textAlign = "center";
   drawSpacedText(c, "SCORE808 SPORTS", W / 2, footY + 6 * v, 6 * v);
   c.textAlign = "center";
+  drawWatermark(c, W, H, th, v, margin, footY);
 
   updateFileName(formData());
 }
@@ -1134,6 +1249,15 @@ function drawSpacedTextLeft(c, text, x, y, spacing){
     cx += c.measureText(text[i]).width + spacing;
   }
   c.textAlign = prev;
+}
+function dayMonthLabel(ms, lang){
+  if(!ms) return "";
+  var day = new Intl.DateTimeFormat("en-GB", { timeZone:"Asia/Jakarta", day:"numeric" })
+    .format(new Date(ms));
+  var mon = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US",
+    { timeZone:"Asia/Jakarta", month:"short" }).format(new Date(ms))
+    .replace(/\./g, "").toUpperCase();
+  return day + " " + mon;
 }
 function shortDateLabel(ms, lang){
   if(!ms) return "";
