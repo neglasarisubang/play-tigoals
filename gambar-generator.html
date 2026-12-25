@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#071224">
 <link rel="icon" href="data:,">
-<title>Candil Image Generator — Jadwal, Hasil & Per Kompetisi</title>
-<meta name="description" content="Generator gambar jadwal, hasil, dan per kompetisi Score808 Sports, lengkap dengan pencetak gol, statistik, dan caption rapi aman dari spam untuk media sosial.">
+<title>Score808 &amp; Tigoals Livescore Image Generator — Jadwal, Hasil &amp; Per Kompetisi</title>
+<meta name="description" content="Generator gambar jadwal, hasil, dan per kompetisi Score808 Sports dan Tigoals Livescore, lengkap dengan pencetak gol, statistik, dan caption rapi aman dari spam untuk media sosial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -148,7 +148,7 @@ summary{cursor:pointer;color:var(--muted);font-size:12.5px;font-weight:700;paddi
 details .field{margin-top:8px}
 
 /* ---------- preview ---------- */
-.preview-col{position:sticky;top:16px;min-width:0}
+.preview-col{min-width:0}
 .canvas-shell{background:rgba(4,12,26,.55);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .canvas-frame{display:flex;justify-content:center;min-width:0}
 canvas#preview{display:block;width:100%;max-width:680px;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#0a1a33}
@@ -202,9 +202,17 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
     </div>
     <span class="brand-pill">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
-      SCORE808 SPORTS
+      <span id="brandPillText">SCORE808 SPORTS</span>
     </span>
   </section>
+
+  <div class="field" style="margin-bottom:14px">
+    <label>Brand</label>
+    <div class="chips" id="brandChips">
+      <button class="chip" type="button" data-brand="score808" aria-pressed="true">Score808</button>
+      <button class="chip" type="button" data-brand="tigoals" aria-pressed="false">Tigoals Livescore</button>
+    </div>
+  </div>
 
   <div class="tabs" role="tablist" aria-label="Mode generator">
     <button class="tab" id="tabJadwal" role="tab" aria-selected="true" type="button">📅 Jadwal <span id="tabJadwalCount"></span> <small>sebelum pertandingan</small></button>
@@ -319,7 +327,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
         <div class="field">
           <label>Tema Warna</label>
           <div class="chips" id="themeChips">
-            <button class="chip" type="button" data-theme="biru" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#0b2a5b,#0ea5e9)"></span>Biru Candil</button>
+            <button class="chip" type="button" data-theme="biru" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#0b2a5b,#0ea5e9)"></span>Biru</button>
             <button class="chip" type="button" data-theme="emas" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#111,#b45309)"></span>Hitam Emas</button>
             <button class="chip" type="button" data-theme="merah" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#450a0a,#dc2626)"></span>Merah</button>
             <button class="chip" type="button" data-theme="hijau" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#052e22,#16a34a)"></span>Hijau Lapangan</button>
@@ -404,7 +412,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
     </div>
   </div>
 
-  <footer>SCORE808 SPORTS · Candil Pro Studio — pantau skor langsungnya!</footer>
+  <footer id="pageFooter">SCORE808 SPORTS — pantau skor langsungnya!</footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -433,6 +441,7 @@ var state = {
   mode: "jadwal",            // jadwal | hasil
   w: 1080, h: 1080,
   theme: "biru",
+  brand: "score808",   // score808 | tigoals
   lang: "id",
   bgImage: null,
   logoImgA: null, logoImgB: null,
@@ -463,6 +472,16 @@ var THEMES = {
   merah: { top:"#5b0f16", mid:"#38080f", bottom:"#1c0407", accent:"#facc15", accent2:"#fb7185", pill:"rgba(251,113,133,.16)", pillText:"#fecdd3" },
   hijau: { top:"#0a3d2a", mid:"#062a1d", bottom:"#03170f", accent:"#facc15", accent2:"#4ade80", pill:"rgba(74,222,128,.15)", pillText:"#bbf7d0" }
 };
+
+var BRANDS = {
+  score808: { name:"SCORE808 SPORTS", title:"Score808 Sports",
+    watermark:"Score808pro", handle:"@Score808pro", tag:"#score808",
+    theme:"biru", footer:"SCORE808 SPORTS — pantau skor langsungnya!" },
+  tigoals: { name:"TIGOALS LIVESCORE", title:"Tigoals Livescore",
+    watermark:"Tigoals Livescore", handle:"Tigoals Livescore", tag:"#tigoals",
+    theme:"merah", footer:"TIGOALS LIVESCORE — live score, jadwal & hasil bola hari ini!" }
+};
+function brandCfg(){ return BRANDS[state.brand] || BRANDS.score808; }
 
 function formData(){
   return {
@@ -658,7 +677,7 @@ function drawBackground(c, W, H, th, v){
    atas brand SCORE808 SPORTS di footer. Ikon f Facebook dalam
    lingkaran biru + nama halaman. */
 function drawWatermark(c, W, H, th, v, margin, footY){
-  var label = "Score808pro";
+  var label = brandCfg().watermark;
   c.font = "700 " + 20 * v + "px " + SANS;
   var textW = c.measureText(label).width;
   var iconR = 12.5 * v, padX = 12 * v, gap = 8 * v;
@@ -881,12 +900,12 @@ function draw(){
   c.beginPath(); c.moveTo(margin, footY - 76 * v); c.lineTo(W - margin, footY - 76 * v); c.stroke();
   c.font = "700 " + 40 * v + "px " + COND;
   c.fillStyle = th.accent;
-  var brandW = drawSpacedText(c, "SCORE808 SPORTS", W / 2, footY + 6 * v, 6 * v);
+  var brandW = drawSpacedText(c, brandCfg().name, W / 2, footY + 6 * v, 6 * v);
   c.font = "600 " + 24 * v + "px " + SANS;
   c.fillStyle = "rgba(255,255,255,.55)";
   c.textAlign = "left";
   if(landscape)
-    c.fillText("Candil Pro Studio", margin, footY + 7 * v);
+    c.fillText("Live Score", margin, footY + 7 * v);
   c.textAlign = "center";
   drawWatermark(c, W, H, th, v, margin, footY);
 
@@ -1234,7 +1253,7 @@ function drawCompetition(){
   c.font = "700 " + 40 * v + "px " + COND;
   c.fillStyle = th.accent;
   c.textAlign = "center";
-  drawSpacedText(c, "SCORE808 SPORTS", W / 2, footY + 6 * v, 6 * v);
+  drawSpacedText(c, brandCfg().name, W / 2, footY + 6 * v, 6 * v);
   c.textAlign = "center";
   drawWatermark(c, W, H, th, v, margin, footY);
 
@@ -1485,7 +1504,7 @@ function captions(){
   var modeTag = mode === "jadwal"
     ? (lang === "id" ? "#jadwalbola" : "#fixtures")
     : (lang === "id" ? "#hasilbola" : "#results");
-  var sportTag = lang === "id" ? "#sepakbola" : "#football";
+  var sportTag = brandCfg().tag;
   var tagsFb = hashtagsFor([modeTag, leagueTag(d.league), sportTag], 3);
   var tagsIg = hashtagsFor([modeTag, leagueTag(d.league),
     "#" + slugTag(d.A), "#" + slugTag(d.B), sportTag], 5);
@@ -1513,7 +1532,7 @@ function captions(){
     ig = opening + "\n\n" + dp.short + ", kick-off " + timeWib +
       (detailShort ? "\n\n" + detailShort : "") +
       "\n\n" + question +
-      "\nJadwal dan hasil pertandingan lainnya ada di @Score808pro." +
+      "\nJadwal dan hasil pertandingan lainnya ada di " + brandCfg().handle + "." +
       "\n\n" + tagsIg;
     x = match + " (" + d.league + "), " + dp.short + " pukul " + timeWib + ". " +
       question + " " + tagsX;
@@ -1521,7 +1540,7 @@ function captions(){
       opening + ".\n\n" + infoLines +
       (detailFull ? "\n\n" + detailFull : "") +
       "\n\n" + question +
-      "\nIkuti Candil Pro Studio untuk jadwal dan hasil pertandingan berikutnya." +
+      "\nIkuti " + brandCfg().title + " untuk jadwal dan hasil pertandingan berikutnya." +
       "\n\n" + tagsYt;
   } else if(lang === "id" && mode === "hasil"){
     opening = variantPick(seed, [
@@ -1541,7 +1560,7 @@ function captions(){
     ig = opening + "\n" + winnerText(d, lang) +
       (detailShort ? "\n\n" + detailShort : "") +
       "\n\n" + question +
-      "\nHasil dan jadwal pertandingan lainnya ada di @Score808pro." +
+      "\nHasil dan jadwal pertandingan lainnya ada di " + brandCfg().handle + "." +
       "\n\n" + tagsIg;
     x = "Hasil akhir: " + scoreLine + " (" + d.league + "). " +
       winnerText(d, lang) + " " + tagsX;
@@ -1549,7 +1568,7 @@ function captions(){
       opening + ". " + winnerText(d, lang) + "\n\n" + infoLines +
       (detailFull ? "\n\n" + detailFull : "") +
       "\n\n" + question +
-      "\nIkuti Candil Pro Studio untuk hasil dan jadwal pertandingan berikutnya." +
+      "\nIkuti " + brandCfg().title + " untuk hasil dan jadwal pertandingan berikutnya." +
       "\n\n" + tagsYt;
   } else if(lang === "en" && mode === "jadwal"){
     opening = variantPick(seed, [
@@ -1569,7 +1588,7 @@ function captions(){
     ig = opening + "\n\n" + dp.short + ", kick-off " + timeWib +
       (detailShort ? "\n\n" + detailShort : "") +
       "\n\n" + question +
-      "\nMore fixtures and results at @Score808pro." +
+      "\nMore fixtures and results at " + brandCfg().handle + "." +
       "\n\n" + tagsIg;
     x = match + " (" + d.league + "), " + dp.short + " at " + timeWib + ". " +
       question + " " + tagsX;
@@ -1577,7 +1596,7 @@ function captions(){
       opening + ".\n\n" + infoLines +
       (detailFull ? "\n\n" + detailFull : "") +
       "\n\n" + question +
-      "\nFollow Candil Pro Studio for upcoming fixtures and results." +
+      "\nFollow " + brandCfg().title + " for upcoming fixtures and results." +
       "\n\n" + tagsYt;
   } else {
     opening = variantPick(seed, [
@@ -1597,7 +1616,7 @@ function captions(){
     ig = opening + "\n" + winnerText(d, lang) +
       (detailShort ? "\n\n" + detailShort : "") +
       "\n\n" + question +
-      "\nMore results and fixtures at @Score808pro." +
+      "\nMore results and fixtures at " + brandCfg().handle + "." +
       "\n\n" + tagsIg;
     x = "Full time: " + scoreLine + " (" + d.league + "). " +
       winnerText(d, lang) + " " + tagsX;
@@ -1605,7 +1624,7 @@ function captions(){
       opening + ". " + winnerText(d, lang) + "\n\n" + infoLines +
       (detailFull ? "\n\n" + detailFull : "") +
       "\n\n" + question +
-      "\nFollow Candil Pro Studio for upcoming results and fixtures." +
+      "\nFollow " + brandCfg().title + " for upcoming results and fixtures." +
       "\n\n" + tagsYt;
   }
 
@@ -1677,7 +1696,7 @@ function compCaptions(){
   var modeTag = hasil
     ? (lang === "id" ? "#hasilbola" : "#results")
     : (lang === "id" ? "#jadwalbola" : "#fixtures");
-  var sportTag = lang === "id" ? "#sepakbola" : "#football";
+  var sportTag = brandCfg().tag;
   var tagsFb = hashtagsFor([modeTag, leagueTag(league), sportTag], 3);
   var tagsIg = hashtagsFor([modeTag, leagueTag(league), sportTag,
     lang === "id" ? "#jadwalpertandingan" : "#matchday"], 5);
@@ -1689,8 +1708,8 @@ function compCaptions(){
   var fb = head + "\n\n" + listText + "\n\n" + question + "\n\n" + tagsFb;
   var ig = head + "\n\n" + listText + "\n\n" + question +
     "\n" + (lang === "id"
-      ? "Jadwal dan hasil pertandingan lainnya ada di @Score808pro."
-      : "More fixtures and results at @Score808pro.") +
+      ? "Jadwal dan hasil pertandingan lainnya ada di " + brandCfg().handle + "."
+      : "More fixtures and results at " + brandCfg().handle + ".") +
     "\n\n" + tagsIg;
 
   /* X: sebut laga sebanyak yang muat, sisanya diringkas. */
@@ -1717,8 +1736,8 @@ function compCaptions(){
     (dateLabel ? " | " + shortDateLabel(matches[0].timeMs, lang) : "");
   var yt = ytTitle + "\n\n" + head + "\n\n" + listText + "\n\n" + question +
     "\n" + (lang === "id"
-      ? "Ikuti Candil Pro Studio untuk jadwal dan hasil pertandingan berikutnya."
-      : "Follow Candil Pro Studio for upcoming fixtures and results.") +
+      ? "Ikuti " + brandCfg().title + " untuk jadwal dan hasil pertandingan berikutnya."
+      : "Follow " + brandCfg().title + " for upcoming fixtures and results.") +
     "\n\n" + tagsYt;
   setCaptionTexts(fb, ig, x, yt, modeLabel);
 }
@@ -1818,6 +1837,19 @@ $("sizeChips").addEventListener("click", function(e){
   state.h = parseInt(btn.getAttribute("data-h"), 10);
   this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
   draw();
+});
+$("brandChips").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-brand]"); if(!btn) return;
+  state.brand = btn.getAttribute("data-brand");
+  this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
+  var cfg = brandCfg();
+  state.theme = cfg.theme;
+  $("themeChips").querySelectorAll(".chip").forEach(function(ch){
+    ch.setAttribute("aria-pressed", ch.getAttribute("data-theme") === cfg.theme ? "true" : "false");
+  });
+  $("brandPillText").textContent = cfg.name;
+  $("pageFooter").textContent = cfg.footer;
+  refresh();
 });
 $("themeChips").addEventListener("click", function(e){
   var btn = e.target.closest("[data-theme]"); if(!btn) return;
