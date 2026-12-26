@@ -82,7 +82,14 @@ small.note{color:#9db8d8;line-height:1.5;display:block}
 <div class="card"><h2>5. LABEL &amp; PERMALINK</h2><label>Label Blogspot</label><input id="labels"><button data-copy="labels">Copy Label</button>
 <label>Permalink (slug)</label><input id="slug"><button data-copy="slug">Copy Permalink</button></div>
 <div class="card"><h2>6. DESKRIPSI PENELUSURAN</h2><div id="metas"></div></div>
-<div class="card"><h2>7. HTML ARTIKEL (PASTE DI TAMPILAN HTML BLOGSPOT)</h2>
+<div class="card"><h2>7. JADWAL UPLOAD</h2>
+<div id="scheduleInfo"><small class="note">Pilih pertandingan dulu.</small></div>
+<label>Tanggal &amp; jam upload (WIB) — otomatis 20 menit sebelum kick-off, bisa diubah manual</label>
+<input id="uploadTime" type="datetime-local">
+<div class="row"><button id="btnQueue">Tambah ke Antrean</button><button id="btnCopySchedule" class="ghost">Copy Jadwal</button></div>
+<small class="note">Di Blogger: Setelan postingan &gt; Tanggal publikasi &gt; atur tanggal &amp; jam sesuai jadwal ini, lalu Publikasikan. Artikel dengan jam kick-off sama otomatis dibedakan menitnya (20, 18, 16 menit sebelum kick-off, dst) lewat antrean di bawah.</small>
+<div id="queueList" style="margin-top:10px"></div></div>
+<div class="card"><h2>8. HTML ARTIKEL (PASTE DI TAMPILAN HTML BLOGSPOT)</h2>
 <textarea id="htmlOut" readonly style="min-height:180px"></textarea>
 <div class="row"><button id="btnCopyHtml">Copy HTML Artikel</button><button id="btnCopyAll" class="alt">Copy Semua</button><span id="wordInfo" class="len"></span></div></div>
 <div class="card"><h2>PRATINJAU ARTIKEL</h2><div id="preview"><small>Pilih pertandingan dulu.</small></div></div>
@@ -251,7 +258,7 @@ function h2(t){return '<h2 class="candil-h2">'+esc(t)+'</h2>';}
 function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.map((x,i)=>'<th class="'+(i===0?'candil-th':'candil-th-center')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
 +rows.map(r=>'<tr>'+r.map((c,i)=>'<td class="'+(i===0?'candil-td':(String(c).match(/^\d+\s*-\s*\d+$/)?'candil-td-score':'candil-td-center'))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
 function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
-function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'p/livescore.html" rel="noopener">Buka Skor Langsung</a></div>';}
+function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'" rel="noopener">Buka Skor Langsung</a></div>';}
 const SCHEMA_IMG_DEFAULT='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhD2892oAxi2JqOozahWbXAx1WajRvg2TUqajaBX1WPa3PomJpzXaVoHR9PBCNcpVFoo45ATqQ1bP32zcGI1aOkYba1bpyZJxllYgsXY1w_gBzfxeb5mK0Y7qfFqiBt-7ZaNp1M5kxFXs6xJa5QUZqGNzSHkLQcMZCYvvytcNoCd7d722sPWwdkin6NCDs/s1600/livescore%20808.png';
 function schemaImage(){const v=($('schemaImg')?$('schemaImg').value:'').trim();
 try{const u=new URL(v);if(u.protocol==='http:'||u.protocol==='https:')return v;}catch(e){}
@@ -418,7 +425,7 @@ const mode=document.querySelector('input[name=mode]:checked').value;
 $('htmlOut').value=mode==='inline'?toInline(articleHtml):articleHtml;
 $('preview').innerHTML=articleHtml;
 const words=articleHtml.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
-$('wordInfo').textContent='±'+words+' kata';}
+$('wordInfo').textContent='±'+words+' kata';renderSchedule();}
 async function generate(){if(!cur)return;await makeFeatured();renderOutputs();}
 function copyText(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='Tersalin ✓';setTimeout(()=>btn.textContent=o,1500);}};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>fallback());
@@ -451,7 +458,67 @@ $('btnDl').onclick=()=>{if(!imgData)return;const a=document.createElement('a');
 a.href=imgData;a.download=slugify(cur.homeName+'-vs-'+cur.awayName)+'.jpg';a.click();};
 $('btnCopyHtml').onclick=e=>copyText($('htmlOut').value,e.target);
 $('btnCopyAll').onclick=e=>copyText('JUDUL:\n'+titles[selTitle]
-+'\n\nLABEL:\n'+$('labels').value+'\n\nPERMALINK:\n'+$('slug').value+'\n\nDESKRIPSI PENELUSURAN:\n'+metas[selMeta]+'\n\nHTML ARTIKEL:\n'+$('htmlOut').value,e.target);
++'\n\nLABEL:\n'+$('labels').value+'\n\nPERMALINK:\n'+$('slug').value+'\n\nDESKRIPSI PENELUSURAN:\n'+metas[selMeta]+'\n\nJADWAL UPLOAD:\n'+fmtUpload(uploadTimeValue())+'\n\nHTML ARTIKEL:\n'+$('htmlOut').value,e.target);
+/* ===== JADWAL UPLOAD: 20 menit sebelum kick-off =====
+   Artikel dengan jam kick-off sama dibedakan menitnya:
+   artikel pertama kick-off-20, berikutnya -18, -16, -14, ... */
+let uploadQueue=[];
+try{uploadQueue=JSON.parse(localStorage.getItem('candil_upload_queue')||'[]');}catch(e){uploadQueue=[];}
+function saveQueue(){try{localStorage.setItem('candil_upload_queue',JSON.stringify(uploadQueue));}catch(e){}}
+function fmtUpload(ts){return fmtTgl(ts)+' pukul '+fmtJam(ts);}
+function toLocalInput(ts){const d=wib(ts);const p=n=>String(n).padStart(2,'0');
+return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+'T'+p(d.getUTCHours())+':'+p(d.getUTCMinutes());}
+function recommendedUpload(){
+  if(!cur)return null;
+  const j=$('jenis').value;
+  if(j==='hasil')return cur.matchTime_t+130*60e3; /* ±20 menit setelah FT */
+  if(j==='harian'){const d=wib(cur.matchTime_t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),5,30)-7*3600e3;}
+  /* jadwal: 20 menit sebelum kick-off, geser +2 menit bila bentrok antrean */
+  let t=cur.matchTime_t-20*60e3;
+  const taken=new Set(uploadQueue.filter(q=>q.matchId!==cur.matchId).map(q=>q.time));
+  while(taken.has(t)&&t<cur.matchTime_t-4*60e3)t+=2*60e3;
+  return t;
+}
+function renderSchedule(){
+  const box=$('scheduleInfo');if(!box||!cur)return;
+  const t=recommendedUpload();
+  const input=$('uploadTime');
+  if(document.activeElement!==input)input.value=toLocalInput(t);
+  const clash=uploadQueue.filter(q=>q.time===t&&q.matchId!==cur.matchId).length;
+  box.innerHTML='Rekomendasi upload: <strong>'+esc(fmtUpload(t))+'</strong>'
+    +($('jenis').value==='jadwal'?' (20 menit sebelum kick-off '+esc(fmtJam(cur.matchTime_t))
+      +(t!==cur.matchTime_t-20*60e3?', digeser karena jam sama dengan artikel lain di antrean':'')+')':'')
+    +(t<Date.now()?' <span class="err">— waktu sudah lewat, upload sekarang atau ubah manual.</span>':'');
+  renderQueue();
+}
+function renderQueue(){
+  const el=$('queueList');if(!el)return;
+  const sorted=[...uploadQueue].sort((a,b)=>a.time-b.time);
+  el.innerHTML=sorted.length?sorted.map(q=>'<div class="opt"><strong>'+esc(fmtUpload(q.time))+'</strong> — '+esc(q.title)
+    +' <button class="ghost" data-delq="'+q.time+'|'+esc(String(q.matchId))+'">Hapus</button></div>').join('')
+    :'<small class="note">Antrean kosong. Klik "Tambah ke Antrean" setelah artikel siap, supaya jam upload artikel berikutnya otomatis dibedakan menitnya.</small>';
+  el.querySelectorAll('[data-delq]').forEach(b=>b.onclick=()=>{
+    const [time,id]=b.dataset.delq.split('|');
+    uploadQueue=uploadQueue.filter(q=>!(String(q.time)===time&&String(q.matchId)===id));
+    saveQueue();renderSchedule();});
+}
+function uploadTimeValue(){
+  const v=$('uploadTime')?$('uploadTime').value:'';
+  if(v){const d=new Date(v);if(!isNaN(d))return d.getTime()-7*3600e3+d.getTimezoneOffset()*60e3;}
+  return recommendedUpload();
+}
+$('btnQueue').onclick=()=>{
+  if(!cur)return;
+  const t=uploadTimeValue();
+  uploadQueue=uploadQueue.filter(q=>q.matchId!==cur.matchId);
+  uploadQueue.push({matchId:cur.matchId,title:titles[selTitle]||(cur.homeName+' vs '+cur.awayName),time:t});
+  saveQueue();renderSchedule();
+  setStatus('Masuk antrean upload: '+fmtUpload(t));
+};
+$('btnCopySchedule').onclick=e=>copyText(fmtUpload(uploadTimeValue()),e.target);
+$('uploadTime').onchange=()=>{const t=uploadTimeValue();
+  $('scheduleInfo').innerHTML='Jadwal upload dipilih manual: <strong>'+esc(fmtUpload(t))+'</strong>';};
+
 $('cssBox').value=BLOGGER_CSS;
 loadList().then(async()=>{const m=allMatches.find(x=>x.matchId===3062966)
 ||allMatches.filter(x=>x.state===0).sort((a,b)=>a.matchTime_t-b.matchTime_t)[0];
