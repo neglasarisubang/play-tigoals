@@ -266,6 +266,8 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
           <p class="hint">Centang laga yang mau ditampilkan. Gambar dan caption memakai laga yang sama, urut jam kick-off (jadwal) atau terbaru dulu (hasil). Semua jam WIB.</p>
         </div>
         <div class="klasemen-only" id="standPanel">
+          <div class="field"><label for="standSearch">Cari Nama Liga</label>
+            <input id="standSearch" type="search" autocomplete="off" placeholder="Ketik nama liga… contoh: Indonesia, Inggris, Spanyol"></div>
           <div class="field"><label for="standLeague">Kompetisi</label>
             <select id="standLeague"><option value="">Muat daftar pertandingan dulu…</option></select></div>
           <div class="field"><label for="standLimit">Tim di Gambar</label>
@@ -2799,7 +2801,7 @@ function populateCompControls(resetSelection){
   leagueSel.innerHTML = options.map(function(o){
     return '<option value="' + escapeHtml(o.league) + '"' +
       (o.league === state.compLeague ? " selected" : "") + '>' +
-      escapeHtml(o.league) + " (" + o.count + " laga)</option>";
+      escapeHtml(o.league) + (o.count ? " (" + o.count + " laga)" : "") + "</option>";
   }).join("");
 
   var dates = [];
@@ -3066,10 +3068,14 @@ function standingsLeagueOptions(){
 function populateStandingsControls(){
   var sel = $("standLeague");
   if(!sel) return;
-  var options = (typeof allMatches !== "undefined" && allMatches.length)
-    ? standingsLeagueOptions() : [];
+  var options = standingsLeagueOptions();
+  if(!options.some(function(o){ return /indonesia/i.test(o.league); }))
+    options.unshift({ league: "Indonesia: Liga 1", count: 0 });
+  var q = (($("standSearch") || {}).value || "").trim().toLowerCase();
+  if(q) options = options.filter(function(o){
+    return o.league.toLowerCase().indexOf(q) !== -1; });
   if(!options.length){
-    sel.innerHTML = '<option value="">Muat daftar pertandingan dulu…</option>';
+    sel.innerHTML = '<option value="">Liga tidak ditemukan, coba kata lain…</option>';
     return;
   }
   if(!options.some(function(o){ return o.league === state.standLeague; }))
@@ -3377,6 +3383,14 @@ function standingsCaptions(){
   setCaptionTexts(fb, ig, x, yt, modeLabel);
 }
 
+$("standSearch").addEventListener("input", function(){
+  populateStandingsControls();
+});
+$("standSearch").addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  var sel = $("standLeague");
+  if(sel && sel.value){ state.standLeague = sel.value; state.standRows = null; loadStandings(); }
+});
 $("standLeague").addEventListener("change", function(){
   state.standLeague = this.value;
   state.standRows = null;
