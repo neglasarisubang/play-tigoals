@@ -47,6 +47,22 @@ small.note{color:#9db8d8;line-height:1.5;display:block}
 .candil-artikel .candil-cta-title{font-size:17px;font-weight:bold;}
 .candil-artikel .candil-cta-text{margin-top:6px;}
 .candil-artikel .candil-cta-link{display:inline-block;background:#facc15;color:#12263f;font-weight:bold;text-decoration:none;padding:11px 22px;border-radius:8px;margin-top:10px;}
+/* Tabel artikel mobile friendly (termasuk artikel lama) */
+.candil-artikel{box-sizing:border-box;overflow-wrap:break-word;}
+.candil-artikel .candil-table{max-width:100%;box-sizing:border-box;}
+@media (max-width:640px){
+.candil-artikel{font-size:15px;}
+.candil-artikel .candil-table{font-size:12.5px;table-layout:auto;}
+.candil-artikel .candil-th,.candil-artikel .candil-th-center{padding:7px 3px;font-size:11.5px;}
+.candil-artikel .candil-td,.candil-artikel .candil-td-center,.candil-artikel .candil-td-score{padding:7px 3px;}
+.candil-artikel .candil-table td:nth-child(2){overflow-wrap:anywhere;line-height:1.35;}
+/* Klasemen 10 kolom: sembunyikan GM dan GK di HP, SG tetap tampil */
+.candil-artikel .candil-table th:nth-child(7),.candil-artikel .candil-table td:nth-child(7),
+.candil-artikel .candil-table th:nth-child(8),.candil-artikel .candil-table td:nth-child(8){display:none;}
+.candil-artikel .candil-info{padding:14px;}
+.candil-artikel .candil-info-row{gap:10px;}
+}
+
 </style></head><body>
 <header><h1>⚽ Candil Artikel Generator</h1><p>Artikel Blogspot siap copas untuk tigoals.candil.eu.org — lengkap gambar, judul &amp; deskripsi SEO. CSS cukup dipasang sekali di template.</p></header>
 <div class="wrap"><div class="grid">
@@ -125,6 +141,21 @@ const BLOGGER_CSS='<style>\n/* Candil Artikel Generator — CSS artikel Tigoals,
 +'.candil-artikel .candil-cta-title{font-size:17px;font-weight:bold;}\n'
 +'.candil-artikel .candil-cta-text{margin-top:6px;}\n'
 +'.candil-artikel .candil-cta-link{display:inline-block;background:#facc15;color:#12263f;font-weight:bold;text-decoration:none;padding:11px 22px;border-radius:8px;margin-top:10px;}\n'
++'/* Tabel artikel mobile friendly (termasuk artikel lama) */\n'
++'.candil-artikel{box-sizing:border-box;overflow-wrap:break-word;}\n'
++'.candil-artikel .candil-table{max-width:100%;box-sizing:border-box;}\n'
++'@media (max-width:640px){\n'
++'.candil-artikel{font-size:15px;}\n'
++'.candil-artikel .candil-table{font-size:12.5px;table-layout:auto;}\n'
++'.candil-artikel .candil-th,.candil-artikel .candil-th-center{padding:7px 3px;font-size:11.5px;}\n'
++'.candil-artikel .candil-td,.candil-artikel .candil-td-center,.candil-artikel .candil-td-score{padding:7px 3px;}\n'
++'.candil-artikel .candil-table td:nth-child(2){overflow-wrap:anywhere;line-height:1.35;}\n'
++'/* Klasemen 10 kolom: sembunyikan GM dan GK di HP, SG tetap tampil */\n'
++'.candil-artikel .candil-table th:nth-child(7),.candil-artikel .candil-table td:nth-child(7),\n'
++'.candil-artikel .candil-table th:nth-child(8),.candil-artikel .candil-table td:nth-child(8){display:none;}\n'
++'.candil-artikel .candil-info{padding:14px;}\n'
++'.candil-artikel .candil-info-row{gap:10px;}\n'
++'}\n'
 +'</style>';
 const STYLES={};
 BLOGGER_CSS.split('\n').forEach(l=>{const m=l.match(/^\.candil-artikel(?: \.([\w-]+))?\{(.*)\}$/);if(m)STYLES[m[1]||'candil-artikel']=m[2];});
@@ -157,7 +188,7 @@ const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus',
 function wib(ts){return new Date(ts+7*3600e3);}
 function fmtTgl(ts){const d=wib(ts);return HARI[d.getUTCDay()]+', '+d.getUTCDate()+' '+BULAN[d.getUTCMonth()]+' '+d.getUTCFullYear();}
 function fmtTglS(ts){const d=wib(ts);return d.getUTCDate()+' '+BULAN[d.getUTCMonth()]+' '+d.getUTCFullYear();}
-function fmtJam(ts){const d=wib(ts);return String(d.getUTCHours()).padStart(2,'0')+'.'+String(d.getUTCMinutes()).padStart(2,'0')+' WIB';}
+function fmtJam(ts){const d=wib(ts);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' WIB';}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,90);}
 let allMatches=[],tab='jadwal',cur=null,detail=null,analysis=null,imgData='',selTitle=0,selMeta=0,titles=[],metas=[],articleHtml='';
 function setStatus(t,err){$('status').innerHTML=err?'<span class="err">'+esc(t)+'</span>':esc(t);}
@@ -255,7 +286,7 @@ vs+' main kapan? Catat jadwalnya di Tigoals, '+fmtTgl(m.matchTime_t)+' pukul '+f
 metas=raw.map(fitMeta);}
 function p(t){return '<p class="candil-p">'+t+'</p>';}
 function h2(t){return '<h2 class="candil-h2">'+esc(t)+'</h2>';}
-function table(head,rows){return '<table class="candil-table"><thead><tr>'+head.map((x,i)=>'<th class="'+(i===0?'candil-th':'candil-th-center')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
+function table(head,rows,cls){return '<table class="candil-table'+(cls?' '+cls:'')+'"><thead><tr>'+head.map((x,i)=>'<th class="'+(i===0?'candil-th':'candil-th-center')+'">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'
 +rows.map(r=>'<tr>'+r.map((c,i)=>'<td class="'+(i===0?'candil-td':(String(c).match(/^\d+\s*-\s*\d+$/)?'candil-td-score':'candil-td-center'))+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
 function infoBox(rows){return '<div class="candil-info">'+rows.map(r=>'<div class="candil-info-row"><span class="candil-info-key">'+esc(r[0])+'</span><strong class="candil-info-val">'+esc(r[1])+'</strong></div>').join('')+'</div>';}
 function cta(){return '<div class="candil-cta"><div class="candil-cta-title">Pantau Skor Langsung di Tigoals</div><div class="candil-cta-text">Jadwal, hasil, dan update pertandingan sepak bola setiap hari.</div><a class="candil-cta-link" href="'+SITE+'p/livescore.html" rel="noopener">Buka Skor Langsung</a></div>';}
@@ -317,7 +348,7 @@ String(r.loseCount),String(r.getScore),String(r.loseScore),
 ((+r.goalDifference>0?'+':'')+r.goalDifference),'<strong>'+r.integral+'</strong>'];
 let s=h2('Posisi Klasemen '+m.leagueEn);
 s+=table(['Pos','Tim','Main','M','S','K','GM','GK','SG','Poin'],
-[row(m.homeName,pair.h),row(m.awayName,pair.a)].sort((x,y)=>+x[0]-+y[0]));
+[row(m.homeName,pair.h),row(m.awayName,pair.a)].sort((x,y)=>+x[0]-+y[0]),'candil-table-klasemen');
 const gap=Math.abs(pair.h.integral-pair.a.integral);
 s+=p('Di klasemen sementara '+esc(m.leagueEn)+', '+esc(m.homeName)+' berada di peringkat '+pair.h.rank
 +' dengan '+pair.h.integral+' poin dari '+pair.h.totalCount+' pertandingan, sedangkan '+esc(m.awayName)
@@ -518,7 +549,7 @@ if(!d.match)throw new Error('Match ID tidak ditemukan');
 await selectMatch(d.match);}catch(e){setStatus('Fetch gagal: '+e.message,1);}};
 $('btnManual').onclick=async()=>{const h=$('mHome').value.trim(),a=$('mAway').value.trim();
 if(!h||!a)return setStatus('Isi nama kedua tim dulu.',1);
-const t=$('mTime').value?new Date($('mTime').value).getTime()-7*3600e3+new Date().getTimezoneOffset()*60e3:Date.now();
+const t=parseWibInput($('mTime').value)||Date.now();
 const hs=$('mHS').value,as=$('mAS').value;
 cur={matchId:null,homeName:h,awayName:a,leagueEn:$('mLeague').value||'Sepak Bola',matchTime_t:t,
 state:hs!==''&&as!==''?-1:0,homeScore:+hs||0,awayScore:+as||0,homeId:'',awayId:'',homeLogoUrl:'',awayLogoUrl:''};
@@ -535,6 +566,8 @@ let uploadQueue=[];
 try{uploadQueue=JSON.parse(localStorage.getItem('candil_upload_queue')||'[]');}catch(e){uploadQueue=[];}
 function saveQueue(){try{localStorage.setItem('candil_upload_queue',JSON.stringify(uploadQueue));}catch(e){}}
 function fmtUpload(ts){return fmtTgl(ts)+' pukul '+fmtJam(ts);}
+function parseWibInput(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-7*3600e3;}
 function fmtJamOnly(ts){const d=wib(ts);return String(d.getUTCHours()).padStart(2,'0')+'.'+String(d.getUTCMinutes()).padStart(2,'0');}
 function toLocalInput(ts){const d=wib(ts);const p=n=>String(n).padStart(2,'0');
 return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+'T'+p(d.getUTCHours())+':'+p(d.getUTCMinutes());}
@@ -574,7 +607,7 @@ function renderQueue(){
 }
 function uploadTimeValue(){
   const v=$('uploadTime')?$('uploadTime').value:'';
-  if(v){const d=new Date(v);if(!isNaN(d))return d.getTime()-7*3600e3+d.getTimezoneOffset()*60e3;}
+  const t=parseWibInput(v);if(t!==null)return t;
   return recommendedUpload();
 }
 $('btnQueue').onclick=()=>{
