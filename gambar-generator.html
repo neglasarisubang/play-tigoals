@@ -44,7 +44,7 @@ button:disabled{opacity:.55;cursor:wait}
 .brand-pill svg{flex:0 0 auto}
 
 /* ---------- mode tabs ---------- */
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:rgba(6,16,34,.72);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;background:rgba(6,16,34,.72);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:18px}
 .tab{border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:"Barlow Condensed",Archivo,sans-serif;font-size:23px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:12px 8px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px}
 .tab small{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;text-transform:none;opacity:.85}
 .tab[aria-selected="true"]{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;box-shadow:0 10px 26px rgba(14,165,233,.28)}
@@ -52,9 +52,14 @@ button:disabled{opacity:.55;cursor:wait}
 
 
 .tab.kompetisi[aria-selected="true"]{background:linear-gradient(135deg,#6d28d9,#0ea5e9);box-shadow:0 10px 26px rgba(109,40,217,.3)}
+.tab.klasemen[aria-selected="true"]{background:linear-gradient(135deg,#047857,#22d3ee);box-shadow:0 10px 26px rgba(16,185,129,.3)}
 .kompetisi-only{display:none}
 body.mode-kompetisi .kompetisi-only{display:block}
 body.mode-kompetisi .single-only{display:none}
+.klasemen-only{display:none}
+body.mode-klasemen .klasemen-only{display:block}
+body.mode-klasemen .single-only{display:none}
+body.mode-klasemen .kompetisi-only{display:none}
 .comp-check{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .comp-check-head{padding:9px 12px;background:rgba(4,12,26,.7);border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
 .comp-check-head button{border:1px solid var(--line);background:transparent;color:#cfe3ff;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;min-height:32px}
@@ -182,6 +187,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
   .preview-col{position:static;order:-1}
 }
 @media(max-width:680px){
+  .tabs{grid-template-columns:1fr 1fr}
   .wrap{width:calc(100% - 22px);padding-top:16px}
   .caption-grid{grid-template-columns:1fr}
   .tab{font-size:16px;flex-direction:column;gap:1px;padding:10px 2px}
@@ -218,6 +224,7 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
     <button class="tab" id="tabJadwal" role="tab" aria-selected="true" type="button">📅 Jadwal <span id="tabJadwalCount"></span> <small>sebelum pertandingan</small></button>
     <button class="tab hasil" id="tabHasil" role="tab" aria-selected="false" type="button">🏆 Hasil <span id="tabHasilCount"></span> <small>skor akhir / full time</small></button>
     <button class="tab kompetisi" id="tabKompetisi" role="tab" aria-selected="false" type="button">🏟️ Kompetisi <small>semua laga satu liga</small></button>
+    <button class="tab klasemen" id="tabKlasemen" role="tab" aria-selected="false" type="button">📊 Klasemen <small>tabel sementara liga</small></button>
   </div>
 
   <div class="layout">
@@ -257,6 +264,19 @@ footer{text-align:center;color:#5f7599;font-size:12px;margin-top:28px;letter-spa
             </select></div>
           <div class="comp-check" id="compCheck"></div>
           <p class="hint">Centang laga yang mau ditampilkan. Gambar dan caption memakai laga yang sama, urut jam kick-off (jadwal) atau terbaru dulu (hasil). Semua jam WIB.</p>
+        </div>
+        <div class="klasemen-only" id="standPanel">
+          <div class="field"><label for="standLeague">Kompetisi</label>
+            <select id="standLeague"><option value="">Muat daftar pertandingan dulu…</option></select></div>
+          <div class="field"><label for="standLimit">Tim di Gambar</label>
+            <select id="standLimit">
+              <option value="all" selected>Semua tim — portrait/story disarankan</option>
+              <option value="top10">10 teratas</option>
+              <option value="top5">5 teratas</option>
+              <option value="bottom5">5 terbawah</option>
+            </select></div>
+          <div class="field"><button class="btn btn-ghost" id="standReload" type="button">📊 Muat Ulang Klasemen</button></div>
+          <p class="hint" id="standStatus" role="status" aria-live="polite">Pilih kompetisi, klasemen dimuat otomatis dari API klasemen resmi; liga yang belum ada di sana memakai agregasi data pertandingan terbaru tiap tim.</p>
         </div>
         <div class="search-wrap single-only" id="searchWrap">
           <label for="searchInput">Cari tim / kompetisi</label>
@@ -464,6 +484,7 @@ var state = {
   compDate: "",
   compLimit: 8,
   compSelected: {},      // key laga -> true/false untuk gambar kompetisi
+  standLeague: "", standLimit: "all", standRows: null, standSource: "", standStatus: "",
   logoCache: {}          // url logo -> {img, tainted, state} untuk mode kompetisi
 };
 var THEMES = {
@@ -739,7 +760,10 @@ function drawSpacedText(c, text, cx, y, spacing){
   return total;
 }
 function draw(){
-  if(state.mode === "kompetisi"){ drawCompetition(); return; }
+  if(state.mode === "klasemen"){
+    name = "klasemen-" + fileSlug(state.standLeague || d.league) + ".png";
+  } else if(state.mode === "kompetisi"){ drawCompetition(); return; }
+  if(state.mode === "klasemen"){ drawStandings(); return; }
   var d = formData(), th = THEMES[state.theme];
   var W = state.w, H = state.h;
   if(canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
@@ -998,7 +1022,7 @@ function getCompLogo(url){
     img.onload = function(){
       if(!img.naturalWidth){ next(); return; }
       entry.img = img; entry.tainted = !attempt.cors; entry.state = "ok";
-      if(state.mode === "kompetisi") draw();
+      if(state.mode === "kompetisi" || state.mode === "klasemen") draw();
     };
     img.onerror = next;
     img.src = attempt.src;
@@ -1495,6 +1519,7 @@ function setCaptionTexts(fb, ig, x, yt, modeLabel){
 }
 function captions(){
   if(state.mode === "kompetisi"){ compCaptions(); return; }
+  if(state.mode === "klasemen"){ standingsCaptions(); return; }
   var d = formData(), lang = state.lang, mode = state.mode;
   var dp = dateParts(d.date, lang);
   var timeWib = d.time.replace(":", ".") + " WIB";
@@ -1742,7 +1767,7 @@ function compCaptions(){
   setCaptionTexts(fb, ig, x, yt, modeLabel);
 }
 
-function refresh(){ draw(); captions(); updateApiDataSummary(); }
+function refresh(){ draw(); captions(); updateApiDataSummary(); var ss = $("standStatus"); if(ss && state.standStatus) ss.textContent = state.standStatus; }
 
 /* ================= COPY & DOWNLOAD ================= */
 function copyText(value, label){
@@ -1815,13 +1840,23 @@ function setMode(mode){
   document.body.classList.toggle("mode-hasil", mode === "hasil");
   document.body.classList.toggle("mode-jadwal", mode === "jadwal");
   document.body.classList.toggle("mode-kompetisi", mode === "kompetisi");
+  document.body.classList.toggle("mode-klasemen", mode === "klasemen");
   $("tabJadwal").setAttribute("aria-selected", mode === "jadwal" ? "true" : "false");
   $("tabHasil").setAttribute("aria-selected", mode === "hasil" ? "true" : "false");
   $("tabKompetisi").setAttribute("aria-selected", mode === "kompetisi" ? "true" : "false");
+  $("tabKlasemen").setAttribute("aria-selected", mode === "klasemen" ? "true" : "false");
   if(mode === "kompetisi"){
     populateCompControls(false);
     refresh();
     if((typeof allMatches === "undefined" || !allMatches.length) && !listLoading) loadList();
+    return;
+  }
+  if(mode === "klasemen"){
+    populateStandingsControls();
+    refresh();
+    if(typeof allMatches === "undefined" || !allMatches.length){
+      if(!listLoading) loadList();
+    } else if(!state.standRows && !standingLoading) loadStandings();
     return;
   }
   refresh();
@@ -1830,6 +1865,7 @@ function setMode(mode){
 $("tabJadwal").addEventListener("click", function(){ setMode("jadwal"); });
 $("tabHasil").addEventListener("click", function(){ setMode("hasil"); });
 $("tabKompetisi").addEventListener("click", function(){ setMode("kompetisi"); });
+$("tabKlasemen").addEventListener("click", function(){ setMode("klasemen"); });
 
 $("sizeChips").addEventListener("click", function(e){
   var btn = e.target.closest("[data-w]"); if(!btn) return;
@@ -1862,6 +1898,7 @@ $("langSelect").addEventListener("change", function(){
   if(state.analysisRaw && state.analysisMatch)
     state.analysis = parseAnalysisData(state.analysisRaw, state.analysisMatch);
   if(state.mode === "kompetisi") populateCompControls(false);
+  if(state.mode === "klasemen") populateStandingsControls();
   refresh();
 });
 
@@ -2399,6 +2436,7 @@ function normalizeMatch(m){
     awayScore: m.awayScore != null ? Number(m.awayScore) : null,
     state: m.state != null ? Number(m.state) : 0,
     timeMs: matchTimeMs(m),
+    leagueId: m.leagueId != null ? String(m.leagueId) : "",
     homeId: m.homeId != null ? String(m.homeId) : "",
     awayId: m.awayId != null ? String(m.awayId) : "",
     htA: m.homeHalfScore != null ? Number(m.homeHalfScore) : null,
@@ -2593,7 +2631,7 @@ function renderList(){
   var jadwal = matchesForMode("jadwal"), hasil = matchesForMode("hasil");
   $("tabJadwalCount").textContent = allMatches.length ? "(" + jadwal.length + ")" : "";
   $("tabHasilCount").textContent = allMatches.length ? "(" + hasil.length + ")" : "";
-  if(state.mode === "kompetisi") return;
+  if(state.mode === "kompetisi" || state.mode === "klasemen") return;
   var modeList = state.mode === "hasil" ? hasil : jadwal;
   var q = clean($("searchInput").value).toLowerCase();
   var filtered = modeList.filter(function(m){
@@ -2670,6 +2708,7 @@ function loadList(){
           if(prev.homeScore == null && m.homeScore != null) prev.homeScore = m.homeScore;
           if(prev.awayScore == null && m.awayScore != null) prev.awayScore = m.awayScore;
           if(!prev.timeMs && m.timeMs) prev.timeMs = m.timeMs;
+          if(!prev.leagueId && m.leagueId) prev.leagueId = m.leagueId;
           return;
         }
         seen[key] = m; merged.push(m);
@@ -2687,6 +2726,7 @@ function loadList(){
     $("searchWrap").classList.add("show");
     renderList();
     if(state.mode === "kompetisi"){ populateCompControls(true); refresh(); }
+    if(state.mode === "klasemen"){ populateStandingsControls(); loadStandings(); }
     setStatus("ok", "✅ Daftar dimuat: Jadwal (" + matchesForMode("jadwal").length +
       ") laga belum mulai 10 hari ke depan · Hasil (" + matchesForMode("hasil").length +
       ") laga selesai. Daftar mengikuti tab aktif — cari tim/kompetisi di kolom search, lalu klik laganya.");
@@ -2859,6 +2899,496 @@ $("compLimit").addEventListener("change", function(){
   resetCompSelection();
   renderCompChecklist();
   refresh();
+});
+
+
+/* ================= MODE KLASEMEN =================
+   Sumber utama: standing/list resmi Jalur (parameter d lalu lang).
+   Liga yang belum ada di sana (mis. Liga 1 Indonesia) memakai fallback
+   agregasi: baris klasemen typeId 1 dari analysis pertandingan terbaru
+   tiap tim, divalidasi aritmetikanya. Data tidak valid = tidak digambar. */
+var standingCache = null, standingCacheAt = 0, standingLoading = false;
+var analysisCache = {};
+
+function leagueMatches(league){
+  return (typeof allMatches !== "undefined" ? allMatches : []).filter(function(m){
+    return m.league === league;
+  });
+}
+function leagueIdOf(league){
+  var ms = leagueMatches(league);
+  for(var i = 0; i < ms.length; i++) if(ms[i].leagueId) return String(ms[i].leagueId);
+  return "";
+}
+function teamDirectory(){
+  var dir = {};
+  (typeof allMatches !== "undefined" ? allMatches : []).forEach(function(m){
+    if(m.homeId && !dir[m.homeId]) dir[m.homeId] = { name: m.home, logo: m.homeLogo };
+    if(m.awayId && !dir[m.awayId]) dir[m.awayId] = { name: m.away, logo: m.awayLogo };
+    if(m.homeId && !dir[m.homeId].logo && m.homeLogo) dir[m.homeId].logo = m.homeLogo;
+    if(m.awayId && !dir[m.awayId].logo && m.awayLogo) dir[m.awayId].logo = m.awayLogo;
+  });
+  return dir;
+}
+function validStandingRow(r){
+  if(!r) return false;
+  var main = +r.main, w = +r.win, d = +r.draw, l = +r.lose, pts = +r.pts;
+  return main > 0 && +r.rank > 0 && (w + d + l) === main && pts === 3 * w + d + (+r.addPts || 0);
+}
+function fetchStandingList(){
+  if(standingCache && Date.now() - standingCacheAt < 10 * 60 * 1000)
+    return Promise.resolve(standingCache);
+  return apiFetch(API_BASE + "/standing/list?d=idn.score808pro.st&lang=4", false)
+    .then(function(json){
+      standingCache = (json && json.footballStandings) || [];
+      standingCacheAt = Date.now();
+      return standingCache;
+    });
+}
+function fetchAnalysis(matchId){
+  if(analysisCache[matchId]) return Promise.resolve(analysisCache[matchId]);
+  return apiFetch(API_BASE + "/score/analysis?lang=4&matchId=" + encodeURIComponent(matchId), false)
+    .then(function(json){ analysisCache[matchId] = json; return json; })
+    .catch(function(){ return null; });
+}
+/* Nama/logo tim dari analysis satu laga liga ini (teams[] berisi banyak tim). */
+function enrichDirectory(league, dir){
+  var ms = leagueMatches(league).filter(function(m){ return m.id; });
+  if(!ms.length) return Promise.resolve(dir);
+  ms.sort(function(a, b){ return (b.timeMs || 0) - (a.timeMs || 0); });
+  return fetchAnalysis(ms[0].id).then(function(json){
+    ((json && json.teams) || []).forEach(function(t){
+      var id = String(t.id);
+      if(!dir[id]) dir[id] = { name: clean(t.name), logo: fixLogoUrl(t.logo || "") };
+      else {
+        if(!dir[id].name) dir[id].name = clean(t.name);
+        if(!dir[id].logo) dir[id].logo = fixLogoUrl(t.logo || "");
+      }
+    });
+    return dir;
+  });
+}
+function standingsFromOfficial(league){
+  var lid = leagueIdOf(league);
+  if(!lid) return Promise.resolve(null);
+  return fetchStandingList().then(function(rows){
+    var groups = {};
+    rows.forEach(function(r){
+      if(String(r.leagueId) !== lid) return;
+      var key = r.subLeagueId + "|" + (r.grouping || "");
+      (groups[key] = groups[key] || []).push(r);
+    });
+    var keys = Object.keys(groups);
+    if(!keys.length) return null;
+    keys.sort(function(a, b){ return groups[b].length - groups[a].length; });
+    var group = groups[keys[0]];
+    var mapped = group.map(function(r){
+      return { teamId: String(r.teamId), rank: +r.rank,
+        main: +r.win + +r.draw + +r.lose, win: +r.win, draw: +r.draw,
+        lose: +r.lose, diff: +r.diff, pts: +r.pts, addPts: 0 };
+    });
+    if(mapped.length < 4 || !mapped.every(validStandingRow)) return null;
+    var ranks = mapped.map(function(r){ return r.rank; }).sort(function(a, b){ return a - b; });
+    for(var i = 0; i < ranks.length; i++) if(ranks[i] !== i + 1) return null;
+    mapped.sort(function(a, b){ return a.rank - b.rank; });
+    return { rows: mapped, source: "official" };
+  }).catch(function(){ return null; });
+}
+function standingsFromAggregation(league){
+  var ms = leagueMatches(league).filter(function(m){ return m.id; });
+  var latestByTeam = {};
+  ms.forEach(function(m){
+    [m.homeId, m.awayId].forEach(function(id){
+      if(!id) return;
+      if(!latestByTeam[id] || (m.timeMs || 0) > (latestByTeam[id].timeMs || 0))
+        latestByTeam[id] = m;
+    });
+  });
+  var teamIds = Object.keys(latestByTeam);
+  if(teamIds.length < 4) return Promise.resolve(null);
+  var matchIds = {};
+  teamIds.forEach(function(id){ matchIds[latestByTeam[id].id] = true; });
+  var ids = Object.keys(matchIds);
+  var results = {}, idx = 0;
+  function worker(){
+    if(idx >= ids.length) return Promise.resolve();
+    var id = ids[idx++];
+    return fetchAnalysis(id).then(function(json){
+      results[id] = json;
+      return worker();
+    });
+  }
+  var workers = [];
+  for(var i = 0; i < Math.min(6, ids.length); i++) workers.push(worker());
+  return Promise.all(workers).then(function(){
+    var rows = [], seenRank = {};
+    teamIds.forEach(function(teamId){
+      var json = results[latestByTeam[teamId].id];
+      var list = (json && json.leagueStandings) || [];
+      var r = null;
+      list.forEach(function(x){
+        if(String(x.teamId) === String(teamId) && x.typeId === 1) r = x;
+      });
+      if(!r) return;
+      var row = { teamId: String(teamId), rank: +r.rank, main: +r.totalCount,
+        win: +r.winCount, draw: +r.drawCount, lose: +r.loseCount,
+        diff: +r.goalDifference, pts: +r.integral, addPts: +r.totalAddScore || 0 };
+      if(validStandingRow(row) && !seenRank[row.rank]){
+        seenRank[row.rank] = true;
+        rows.push(row);
+      }
+    });
+    if(rows.length < 4) return null;
+    rows.sort(function(a, b){ return a.rank - b.rank; });
+    for(var ri = 0; ri < rows.length; ri++)
+      if(rows[ri].rank !== ri + 1) return null;
+    var mains = rows.map(function(r){ return r.main; });
+    if(Math.max.apply(null, mains) - Math.min.apply(null, mains) > 2) return null;
+    rows.sort(function(a, b){ return a.rank - b.rank; });
+    return { rows: rows, source: "aggregation" };
+  });
+}
+function standingsLeagueOptions(){
+  var counts = {};
+  (typeof allMatches !== "undefined" ? allMatches : []).forEach(function(m){
+    counts[m.league] = (counts[m.league] || 0) + 1;
+  });
+  return Object.keys(counts).map(function(league){
+    return { league: league, count: counts[league] };
+  }).sort(function(a, b){
+    var aId = /indonesia|liga 1/i.test(a.league) ? 0 : 1;
+    var bId = /indonesia|liga 1/i.test(b.league) ? 0 : 1;
+    if(aId !== bId) return aId - bId;
+    if(b.count !== a.count) return b.count - a.count;
+    return a.league.localeCompare(b.league);
+  });
+}
+function populateStandingsControls(){
+  var sel = $("standLeague");
+  if(!sel) return;
+  var options = (typeof allMatches !== "undefined" && allMatches.length)
+    ? standingsLeagueOptions() : [];
+  if(!options.length){
+    sel.innerHTML = '<option value="">Muat daftar pertandingan dulu…</option>';
+    return;
+  }
+  if(!options.some(function(o){ return o.league === state.standLeague; }))
+    state.standLeague = options[0].league;
+  sel.innerHTML = options.map(function(o){
+    return '<option value="' + escapeHtml(o.league) + '"' +
+      (o.league === state.standLeague ? " selected" : "") + '>' +
+      escapeHtml(o.league) + " (" + o.count + " laga)</option>";
+  }).join("");
+}
+function loadStandings(){
+  if(standingLoading || !state.standLeague) return;
+  standingLoading = true;
+  state.standStatus = "Memuat klasemen " + state.standLeague + "…";
+  state.standRows = null; state.standSource = "";
+  refresh();
+  var league = state.standLeague;
+  standingsFromOfficial(league).then(function(result){
+    if(result) return result;
+    return standingsFromAggregation(league);
+  }).then(function(result){
+    if(league !== state.standLeague){ standingLoading = false; return; }
+    if(!result){
+      standingLoading = false;
+      state.standRows = [];
+      state.standStatus = "Data klasemen " + league + " belum tersedia atau tidak konsisten di API, jadi tabel tidak digambar. Coba kompetisi lain atau muat ulang daftar pertandingan.";
+      refresh();
+      return;
+    }
+    return enrichDirectory(league, teamDirectory()).then(function(dir){
+      standingLoading = false;
+      result.rows.forEach(function(r){
+        var t = dir[r.teamId] || {};
+        r.name = t.name || ("Tim " + r.teamId);
+        r.logo = t.logo || "";
+      });
+      state.standRows = result.rows;
+      state.standSource = result.source;
+      state.standStatus = result.source === "official"
+        ? "Sumber: API klasemen resmi (standing/list), " + result.rows.length + " tim."
+        : "Sumber: agregasi data pertandingan terbaru tiap tim (liga ini belum ada di API klasemen resmi), " + result.rows.length + " tim tervalidasi.";
+      refresh();
+    });
+  }).catch(function(){
+    standingLoading = false;
+    state.standRows = [];
+    state.standStatus = "Gagal memuat klasemen dari API. Cek koneksi lalu coba lagi.";
+    refresh();
+  });
+}
+function standShownRows(){
+  var rows = state.standRows || [];
+  if(state.standLimit === "top5") return rows.slice(0, 5);
+  if(state.standLimit === "top10") return rows.slice(0, 10);
+  if(state.standLimit === "bottom5") return rows.slice(-5);
+  return rows;
+}
+function drawStandings(){
+  var th = THEMES[state.theme];
+  var W = state.w, H = state.h;
+  if(canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
+  canvas.style.maxWidth = Math.round(680 * Math.min(1, W / H)) + "px";
+  var landscape = W > H;
+  var v = Math.min(W, H) / 1080;
+  var c = ctx;
+  var rows = standShownRows();
+  var hiddenRows = 0;
+  var league = state.standLeague || "Football";
+  c.clearRect(0, 0, W, H);
+  c.textAlign = "center"; c.textBaseline = "middle";
+  drawBackground(c, W, H, th, v);
+  var margin = W * (landscape ? 0.05 : 0.065);
+  var topY = (landscape ? 58 : 70) * v;
+
+  c.textAlign = "left";
+  c.fillStyle = th.accent;
+  roundRect(c, margin, topY - 16 * v, 6 * v, 32 * v, 3 * v); c.fill();
+  c.font = "800 " + 27 * v + "px " + SANS;
+  c.fillStyle = "rgba(255,255,255,.92)";
+  drawSpacedTextLeft(c, state.lang === "id" ? "KLASEMEN SEMENTARA" : "LEAGUE TABLE",
+    margin + 22 * v, topY + 1 * v, 4 * v);
+  var modeLabel = state.lang === "id" ? "KLASEMEN" : "STANDINGS";
+  c.font = "800 " + 25 * v + "px " + SANS;
+  var modeW = c.measureText(modeLabel).width + 44 * v, modeH = 46 * v;
+  c.fillStyle = th.accent;
+  roundRect(c, W - margin - modeW, topY - modeH / 2, modeW, modeH, modeH / 2); c.fill();
+  c.textAlign = "center"; c.fillStyle = "#1a1402";
+  c.fillText(modeLabel, W - margin - modeW / 2, topY + 1 * v);
+  c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.5 * v;
+  c.beginPath(); c.moveTo(margin, topY + 42 * v); c.lineTo(W - margin, topY + 42 * v); c.stroke();
+
+  var titleY = topY + (landscape ? 92 : 108) * v;
+  var leaguePx = fitFont(c, league.toUpperCase(), W - margin * 2,
+    (landscape ? 72 : 80) * v, "700", COND);
+  c.font = "700 " + leaguePx + "px " + COND;
+  c.fillStyle = "#ffffff";
+  c.fillText(truncateText(c, league.toUpperCase(), W - margin * 2), W / 2, titleY);
+  c.fillStyle = th.accent;
+  roundRect(c, W / 2 - 34 * v, titleY + leaguePx * 0.62, 68 * v, 5 * v, 3 * v); c.fill();
+  var dateLabel = dateParts(jakartaDateStr(0), state.lang).full;
+  c.font = "700 " + 28 * v + "px " + SANS;
+  c.fillStyle = "rgba(255,255,255,.78)";
+  c.fillText(dateLabel, W / 2, titleY + leaguePx * 0.62 + 40 * v);
+
+  var rowsTop = titleY + leaguePx * 0.62 + 76 * v;
+  var footY = H - (landscape ? 70 : 84) * v;
+  var rowsBottom = footY - 94 * v;
+  var areaH = Math.max(120 * v, rowsBottom - rowsTop);
+
+  if(!rows.length){
+    var boxW = Math.min(W - margin * 2, 780 * v), boxH = 230 * v;
+    var boxX = W / 2 - boxW / 2, boxY = rowsTop + areaH / 2 - boxH / 2;
+    c.fillStyle = "rgba(6,18,36,.72)";
+    roundRect(c, boxX, boxY, boxW, boxH, 26 * v); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 1.5 * v;
+    roundRect(c, boxX, boxY, boxW, boxH, 26 * v); c.stroke();
+    c.font = "700 " + 40 * v + "px " + COND;
+    c.fillStyle = "#ffffff";
+    c.fillText(state.standRows === null
+      ? (state.lang === "id" ? "MEMUAT KLASEMEN…" : "LOADING TABLE…")
+      : (state.lang === "id" ? "KLASEMEN BELUM TERSEDIA" : "TABLE NOT AVAILABLE"),
+      W / 2, boxY + boxH / 2 - 34 * v);
+    c.font = "500 " + 26 * v + "px " + SANS;
+    c.fillStyle = "rgba(255,255,255,.72)";
+    var msg = state.lang === "id"
+      ? "Pilih kompetisi di panel kiri, datanya dimuat otomatis."
+      : "Pick a competition, the table loads automatically.";
+    c.fillText(truncateText(c, msg, boxW - 60 * v), W / 2, boxY + boxH / 2 + 30 * v);
+  } else {
+    var tableW = W - margin * 2;
+    var headH = Math.max(40 * v, Math.min(54 * v, areaH * 0.09));
+    var gap = 6 * v;
+    var maxRows = Math.max(4, Math.floor((areaH - headH) / (46 * v + gap)));
+    if(rows.length > maxRows){ hiddenRows = rows.length - maxRows; rows = rows.slice(0, maxRows); }
+    var rowH = Math.min((areaH - headH - gap * rows.length) / rows.length, 92 * v);
+    var totalH = headH + gap + rows.length * (rowH + gap) - gap;
+    var startY = rowsTop + Math.max(0, (areaH - totalH) / 2);
+    /* kolom: Pos | logo+Tim | Main M S K SG | Poin */
+    var colPos = margin + 52 * v;
+    var colPoin = margin + tableW - 62 * v;
+    var statsRight = colPoin - 78 * v;
+    var statW = 74 * v;
+    var colSG = statsRight - statW * 0.5;
+    var colK = colSG - statW, colS = colK - statW, colM = colS - statW, colMain = colM - statW;
+    var logoCx = margin + 128 * v;
+    var nameX = margin + 172 * v;
+    var nameW = Math.max(120 * v, colMain - statW / 2 - nameX - 14 * v);
+
+    /* header tabel */
+    c.save();
+    c.fillStyle = "rgba(6,18,36,.78)";
+    roundRect(c, margin, startY, tableW, headH, 16 * v); c.fill();
+    c.strokeStyle = hexA(th.accent, 0.45); c.lineWidth = 1.5 * v;
+    roundRect(c, margin, startY, tableW, headH, 16 * v); c.stroke();
+    c.restore();
+    var headY = startY + headH / 2 + 1 * v;
+    var headPx = Math.min(27 * v, headH * 0.55);
+    c.font = "800 " + headPx + "px " + SANS;
+    c.fillStyle = th.accent;
+    c.textAlign = "center";
+    c.fillText(state.lang === "id" ? "POS" : "POS", colPos, headY);
+    c.textAlign = "left";
+    c.fillText(state.lang === "id" ? "TIM" : "TEAM", nameX, headY);
+    c.textAlign = "center";
+    var heads = state.lang === "id"
+      ? [[colMain, "MAIN"], [colM, "M"], [colS, "S"], [colK, "K"], [colSG, "SG"], [colPoin, "POIN"]]
+      : [[colMain, "P"], [colM, "W"], [colS, "D"], [colK, "L"], [colSG, "GD"], [colPoin, "PTS"]];
+    heads.forEach(function(hd){ c.fillText(hd[1], hd[0], headY); });
+
+    rows.forEach(function(r, idx){
+      var y = startY + headH + gap + idx * (rowH + gap);
+      var cy = y + rowH / 2;
+      var leader = r.rank === 1;
+      c.save();
+      var rg = c.createLinearGradient(margin, y, margin, y + rowH);
+      rg.addColorStop(0, leader ? "rgba(38,44,18,.88)" : "rgba(13,32,58,.86)");
+      rg.addColorStop(1, "rgba(4,12,26,.90)");
+      c.fillStyle = rg;
+      roundRect(c, margin, y, tableW, rowH, 16 * v); c.fill();
+      c.strokeStyle = leader ? hexA(th.accent, 0.75) : "rgba(255,255,255,.12)";
+      c.lineWidth = 1.5 * v;
+      roundRect(c, margin, y, tableW, rowH, 16 * v); c.stroke();
+      if(leader){
+        c.fillStyle = th.accent;
+        roundRect(c, margin, y + rowH * 0.2, 5 * v, rowH * 0.6, 3 * v); c.fill();
+      }
+      c.restore();
+
+      var numPx = Math.min(40 * v, rowH * 0.62);
+      c.textAlign = "center";
+      c.font = "700 " + numPx + "px " + COND;
+      c.fillStyle = leader ? th.accent : "rgba(255,255,255,.92)";
+      c.fillText(String(r.rank), colPos, cy + 2 * v);
+
+      drawLogo(c, getCompLogo(r.logo), r.name, logoCx, cy,
+        Math.min(rowH * 0.38, 34 * v), th);
+
+      var namePx = fitFont(c, r.name.toUpperCase(), nameW,
+        Math.min(42 * v, rowH * 0.64), "700", COND);
+      c.font = "700 " + namePx + "px " + COND;
+      c.textAlign = "left";
+      c.fillStyle = "#ffffff";
+      c.fillText(truncateText(c, r.name.toUpperCase(), nameW), nameX, cy + 2 * v);
+
+      c.textAlign = "center";
+      c.font = "600 " + Math.min(34 * v, rowH * 0.55) + "px " + SANS;
+      c.fillStyle = "rgba(255,255,255,.86)";
+      c.fillText(String(r.main), colMain, cy + 2 * v);
+      c.fillText(String(r.win), colM, cy + 2 * v);
+      c.fillText(String(r.draw), colS, cy + 2 * v);
+      c.fillText(String(r.lose), colK, cy + 2 * v);
+      c.fillText((r.diff > 0 ? "+" : "") + r.diff, colSG, cy + 2 * v);
+      c.font = "800 " + Math.min(40 * v, rowH * 0.64) + "px " + SANS;
+      c.fillStyle = th.accent;
+      c.fillText(String(r.pts), colPoin, cy + 2 * v);
+    });
+  }
+
+  c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.5 * v;
+  c.beginPath(); c.moveTo(margin, footY - 76 * v); c.lineTo(W - margin, footY - 76 * v); c.stroke();
+  c.font = "600 " + 24 * v + "px " + SANS;
+  c.fillStyle = "rgba(255,255,255,.55)";
+  c.textAlign = "left";
+  c.fillText(hiddenRows > 0
+    ? (state.lang === "id" ? "+" + hiddenRows + " tim lainnya — ukuran Portrait untuk semua" : "+" + hiddenRows + " more teams — use Portrait size")
+    : (state.lang === "id" ? "Klasemen sementara" : "League standings"), margin, footY + 7 * v);
+  c.font = "700 " + 40 * v + "px " + COND;
+  c.fillStyle = th.accent;
+  c.textAlign = "center";
+  drawSpacedText(c, brandCfg().name, W / 2, footY + 6 * v, 6 * v);
+  drawWatermark(c, W, H, th, v, margin, footY);
+  updateFileName(formData());
+}
+function standingsCaptions(){
+  var lang = state.lang;
+  var league = state.standLeague || "Football";
+  var rows = state.standRows || [];
+  var modeLabel = lang === "id" ? "Mode Klasemen" : "Standings Mode";
+  if(!rows.length){
+    var empty = lang === "id"
+      ? "Muat daftar pertandingan, lalu pilih kompetisi di tab Klasemen. Caption akan terisi otomatis di sini."
+      : "Load the match list, then pick a competition in the Standings tab. The caption will appear here.";
+    setCaptionTexts(empty, empty, empty, empty, modeLabel);
+    return;
+  }
+  var dateLabel = dateParts(jakartaDateStr(0), lang).full;
+  var top5 = rows.slice(0, 5).map(function(r){
+    return r.rank + ". " + r.name + " — " + r.pts +
+      (lang === "id" ? " poin" : " pts") + " (" + r.main +
+      (lang === "id" ? " laga" : " played") + ")";
+  });
+  var indo = rows.filter(function(r){
+    return /indonesia|persib|persija|persebaya|arema|borneo|bali united|psm|persik|persita|madura|dewa|bhayangkara|psim|pss|persijap|garudayaksa|adhyaksa/i.test(r.name);
+  }).slice(0, 3);
+  var indoLines = indo.length && /indonesia|liga 1/i.test(league)
+    ? indo.map(function(r){
+        return r.name + " " + (lang === "id" ? "di peringkat " : "are ") +
+          r.rank + (lang === "id" ? " dengan " : " with ") + r.pts +
+          (lang === "id" ? " poin" : " points");
+      }).join(", ") + "."
+    : "";
+  var seed = league + "|klasemen|" + rows[0].name;
+  var title = variantPick(seed, lang === "id"
+    ? ["Klasemen sementara " + league, "Klasemen " + league + " terbaru",
+       "Posisi klasemen " + league]
+    : [league + " standings", "Latest " + league + " table",
+       league + " league table"]);
+  var question = variantPick(seed + "q", lang === "id"
+    ? ["Tim mana yang paling konsisten musim ini?",
+       "Siapa yang akan finis di puncak menurutmu?",
+       "Posisi tim favoritmu sudah aman?"]
+    : ["Which team has been most consistent this season?",
+       "Who will finish top, in your view?",
+       "Is your team safe where they are?"]);
+  var modeTag = lang === "id" ? "#klasemen" : "#standings";
+  var sportTag = brandCfg().tag;
+  var tagsFb = hashtagsFor([modeTag, leagueTag(league), sportTag], 3);
+  var tagsIg = hashtagsFor([modeTag, leagueTag(league), sportTag,
+    "#" + slugTag(rows[0].name)], 5);
+  var tagsX = hashtagsFor([leagueTag(league), modeTag], 2);
+  var tagsYt = hashtagsFor([modeTag, leagueTag(league), sportTag], 3);
+  var head = title + "\n" + dateLabel;
+  var listText = (lang === "id" ? "Lima besar:\n" : "Top five:\n") + top5.join("\n");
+  var fb = head + "\n\n" + listText +
+    (indoLines ? "\n\n" + indoLines : "") +
+    "\n\n" + question + "\n\n" + tagsFb;
+  var ig = head + "\n\n" + listText +
+    (indoLines ? "\n\n" + indoLines : "") +
+    "\n\n" + question +
+    "\n" + (lang === "id"
+      ? "Jadwal, hasil, dan klasemen lainnya ada di " + brandCfg().handle + "."
+      : "More fixtures, results, and tables at " + brandCfg().handle + ".") +
+    "\n\n" + tagsIg;
+  var x = (lang === "id" ? "Klasemen " : "Standings: ") + league + ": " +
+    rows.slice(0, 3).map(function(r){ return r.rank + ". " + r.name + " " + r.pts; }).join(", ") +
+    ". " + question + " " + tagsX;
+  if(x.length > 280) x = x.slice(0, 277).trim() + "…";
+  var yt = title + " | " + dateLabel + "\n\n" + head + "\n\n" + listText +
+    (indoLines ? "\n\n" + indoLines : "") +
+    "\n\n" + question +
+    "\n" + (lang === "id"
+      ? "Ikuti " + brandCfg().title + " untuk jadwal, hasil, dan klasemen berikutnya."
+      : "Follow " + brandCfg().title + " for upcoming fixtures, results, and tables.") +
+    "\n\n" + tagsYt;
+  setCaptionTexts(fb, ig, x, yt, modeLabel);
+}
+
+$("standLeague").addEventListener("change", function(){
+  state.standLeague = this.value;
+  state.standRows = null;
+  loadStandings();
+});
+$("standLimit").addEventListener("change", function(){
+  state.standLimit = this.value;
+  refresh();
+});
+$("standReload").addEventListener("click", function(){
+  standingCache = null; analysisCache = {};
+  loadStandings();
 });
 
 /* ================= INIT ================= */
