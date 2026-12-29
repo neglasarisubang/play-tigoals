@@ -64,11 +64,28 @@ body.mode-kompetisi .single-only,body.mode-klasemen .single-only{display:none}
 .stand-badge{position:relative;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:17px;letter-spacing:.4px;color:#12263f}
 .stand-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
 .stand-badge.id{background:linear-gradient(180deg,#dc2626 0 50%,#ffffff 50% 100%);color:#12263f;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(255,255,255,.65)}
-.stand-icon .stand-icon-label{font-size:10.5px;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.stand-icon .stand-icon-label{font-size:10.5px;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:4px}
 .stand-no-result{display:none;font-size:12.5px;color:#b91c1c;margin:0 0 12px;line-height:1.55}
 .stand-no-result.show{display:block}
 .league-az-note{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.6}
 .league-az-note strong{color:var(--text)}
+/* Bendera negara sebagai GAMBAR (flagcdn), bukan emoji bendera:
+   emoji bendera (regional indicator) tidak tampil di Windows.
+   Badge kode negara di belakang gambar jadi cadangan bila gambar gagal dimuat. */
+.flag{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:16px;flex:0 0 auto;vertical-align:-3px;margin-right:6px;border-radius:3px;overflow:hidden;background:#e2e8f0;border:1px solid rgba(18,38,63,.22);box-shadow:0 1px 2px rgba(18,38,63,.18)}
+.flag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#ffffff}
+.flag-code{font-size:8px;font-weight:900;letter-spacing:.3px;color:#334155;line-height:1}
+.flag-md{width:27px;height:20px;margin-right:0}
+.flag-md .flag-code{font-size:9.5px}
+.flag-lg{width:38px;height:28px;margin-right:0;border-radius:4px}
+.flag-lg .flag-code{font-size:12px}
+.flag-globe{background:#e0f2fe;font-size:13px;border-color:#bae6fd}
+.flag-lg.flag-globe{font-size:19px}
+.selected-flag{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 11px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:11px;font-size:13px;font-weight:800;color:#075985;min-height:46px;line-height:1.35}
+.selected-flag small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.selected-flag.empty{background:#f8fafc;border-color:var(--line);color:var(--muted);font-weight:600}
+.match-item .meta .flag,.comp-check-head .flag{vertical-align:-3px}
+.comp-item .teams .flag{vertical-align:-3px}
 select optgroup{font-weight:800;color:#12263f}
 .comp-check{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .comp-check-head{padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -264,9 +281,10 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
           </div>
           <div class="field"><label for="compSearch">Cari Kompetisi — Negara / Nama Liga</label>
             <input id="compSearch" type="search" autocomplete="off" placeholder="Ketik negara atau liga… mis. Indonesia, Inggris, Premier">
-            <p class="league-az-note" id="compSearchHint">Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.</p></div>
+            <p class="league-az-note" id="compSearchHint">Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong><span class="flag" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span>Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.</p></div>
           <div class="field"><label for="compLeague">Kompetisi (A–Z + Bendera Negara)</label>
             <select id="compLeague"><option value="">Muat daftar pertandingan dulu…</option></select>
+            <div class="selected-flag empty" id="compLeaguePreview" aria-live="polite"><span class="flag flag-lg flag-globe" aria-hidden="true">🌍</span><span>Belum ada kompetisi terpilih<small>Muat daftar pertandingan, bendera negara kompetisi terpilih tampil di sini</small></span></div>
             <p class="stand-no-result" id="compNoResult">Kompetisi tidak ditemukan. Coba nama negara atau liga lain, mis. Indonesia, Inggris, atau Spanyol — atau kosongkan pencarian untuk melihat semua kompetisi A–Z.</p></div>
           <div class="field"><label for="compLimit">Maksimal Laga di Gambar</label>
             <select id="compLimit">
@@ -282,33 +300,34 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
         <div class="klasemen-only" id="standPanel">
           <div class="field stand-search"><label for="standSearch">Cari Kompetisi — Negara / Nama Liga</label>
             <input id="standSearch" type="search" autocomplete="off" placeholder="Ketik negara atau liga… mis. Indonesia, Inggris, Premier">
-            <p class="league-az-note">Pilihan liga urut <strong>A–Z</strong> dengan <strong>bendera negara</strong>. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
+            <p class="league-az-note">Pilihan liga urut <strong>A–Z</strong> dengan <strong>bendera negara</strong>. <strong><span class="flag" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span>Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
           <div class="stand-icons" id="standLeagueIcons" role="group" aria-label="Pilihan liga klasemen urut A-Z dengan bendera negara">
-            <button class="stand-icon active" type="button" data-stand-key="agg:1122" aria-pressed="true" title="🇮🇩 Indonesia: Liga 1">
+            <button class="stand-icon active" type="button" data-stand-key="agg:1122" aria-pressed="true" title="Indonesia: Liga 1">
               <span class="stand-badge id">ID<img src="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/1k2xdqpwxv2x.png" alt="" loading="lazy" onerror="this.remove()"></span>
-              <span class="stand-icon-label">🇮🇩 Indonesia: Liga 1</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:36" aria-pressed="false" title="🇬🇧 Inggris: Liga Primer">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Indonesia: Liga 1</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:36" aria-pressed="false" title="Inggris: Liga Primer">
               <span class="stand-badge" style="color:#3d195b">PL<img src="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/164577482086.png" alt="" loading="lazy" onerror="this.remove()"></span>
-              <span class="stand-icon-label">🇬🇧 Inggris: Liga Primer</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:34" aria-pressed="false" title="🇮🇹 Italia: Serie A">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">ENG</span><img src="https://flagcdn.com/w40/gb-eng.png" srcset="https://flagcdn.com/w80/gb-eng.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Inggris: Liga Primer</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:34" aria-pressed="false" title="Italia: Serie A">
               <span class="stand-badge" style="color:#0f766e">SA</span>
-              <span class="stand-icon-label">🇮🇹 Italia: Serie A</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:25" aria-pressed="false" title="🇯🇵 Jepang: J1 League">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">IT</span><img src="https://flagcdn.com/w40/it.png" srcset="https://flagcdn.com/w80/it.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Italia: Serie A</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:25" aria-pressed="false" title="Jepang: J1 League">
               <span class="stand-badge" style="color:#b91c1c">J1</span>
-              <span class="stand-icon-label">🇯🇵 Jepang: J1 League</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:8" aria-pressed="false" title="🇩🇪 Jerman: Bundesliga">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">JP</span><img src="https://flagcdn.com/w40/jp.png" srcset="https://flagcdn.com/w80/jp.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Jepang: J1 League</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:8" aria-pressed="false" title="Jerman: Bundesliga">
               <span class="stand-badge" style="color:#d20515">BUN</span>
-              <span class="stand-icon-label">🇩🇪 Jerman: Bundesliga</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:11" aria-pressed="false" title="🇫🇷 Prancis: Ligue 1">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">DE</span><img src="https://flagcdn.com/w40/de.png" srcset="https://flagcdn.com/w80/de.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Jerman: Bundesliga</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:11" aria-pressed="false" title="Prancis: Ligue 1">
               <span class="stand-badge" style="color:#1e3a8a">L1</span>
-              <span class="stand-icon-label">🇫🇷 Prancis: Ligue 1</span></button>
-            <button class="stand-icon" type="button" data-stand-key="api:31" aria-pressed="false" title="🇪🇸 Spanyol: La Liga">
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">FR</span><img src="https://flagcdn.com/w40/fr.png" srcset="https://flagcdn.com/w80/fr.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Prancis: Ligue 1</span></span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:31" aria-pressed="false" title="Spanyol: La Liga">
               <span class="stand-badge" style="color:#e4572e">LL</span>
-              <span class="stand-icon-label">🇪🇸 Spanyol: La Liga</span></button>
+              <span class="stand-icon-label"><span class="flag flag-md" aria-hidden="true"><span class="flag-code">ES</span><img src="https://flagcdn.com/w40/es.png" srcset="https://flagcdn.com/w80/es.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Spanyol: La Liga</span></span></button>
           </div>
           <p class="stand-no-result" id="standNoResult">Kompetisi tidak ditemukan. Coba nama negara atau liga lain, mis. Indonesia, Inggris, atau Spanyol — atau kosongkan pencarian untuk melihat semua pilihan A–Z.</p>
           <div class="field"><label for="standLeague">Kompetisi (A–Z + Bendera Negara)</label>
-            <select id="standLeague"><option value="agg:1122" selected>🇮🇩 Indonesia: Liga 1</option></select></div>
+            <select id="standLeague"><option value="agg:1122" selected>[ID] Indonesia: Liga 1</option></select>
+            <div class="selected-flag" id="standLeaguePreview" aria-live="polite"><span class="flag flag-lg" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span><span>Terpilih: Indonesia: Liga 1<small>Bendera negara tampil sebagai gambar di sini dan di ikon liga di atas</small></span></div></div>
           <div class="field"><label for="standLimit">Tim yang Ditampilkan</label>
             <select id="standLimit">
               <option value="0" selected>Semua tim — tabel lengkap</option>
@@ -318,12 +337,13 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
             </select></div>
           <button class="btn btn-ghost" id="standReload" type="button">↻ Muat Ulang Klasemen</button>
           <p class="hint" id="standStatus" role="status" aria-live="polite">Memuat klasemen…</p>
-          <p class="hint"><strong>🇮🇩 Indonesia: Liga 1 ada di urutan pertama</strong> pada barisan ikon liga di atas dan langsung dimuat otomatis saat tab Klasemen dibuka. Daftar kompetisi urut A–Z dengan bendera negara. Kesulitan mencari liga? Ketik negara atau nama liganya di kolom <strong>Cari Kompetisi</strong> (mis. Indonesia, Inggris, Premier), pilihan langsung tersaring, lalu tekan Enter untuk memilih hasil pertama — tidak perlu memuat daftar pertandingan dulu. Liga besar diambil dari API klasemen resmi. Liga 1 dan liga lain dirakit dari data klasemen tiap tim di API pertandingan (laga sepekan terakhir diambil langsung oleh tab ini), peringkatnya diurutkan dari poin, selisih gol, dan gol memasukkan, lalu divalidasi (poin dan selisih gol harus konsisten) — tabel yang tidak konsisten tidak ditampilkan. Untuk tabel lengkap, ukuran Portrait / Story paling lega; ukuran YouTube tampil dua kolom.</p>
+          <p class="hint"><strong><span class="flag" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span>Indonesia: Liga 1 ada di urutan pertama</strong> pada barisan ikon liga di atas dan langsung dimuat otomatis saat tab Klasemen dibuka. Daftar kompetisi urut A–Z dengan bendera negara. Kesulitan mencari liga? Ketik negara atau nama liganya di kolom <strong>Cari Kompetisi</strong> (mis. Indonesia, Inggris, Premier), pilihan langsung tersaring, lalu tekan Enter untuk memilih hasil pertama — tidak perlu memuat daftar pertandingan dulu. Liga besar diambil dari API klasemen resmi. Liga 1 dan liga lain dirakit dari data klasemen tiap tim di API pertandingan (laga sepekan terakhir diambil langsung oleh tab ini), peringkatnya diurutkan dari poin, selisih gol, dan gol memasukkan, lalu divalidasi (poin dan selisih gol harus konsisten) — tabel yang tidak konsisten tidak ditampilkan. Untuk tabel lengkap, ukuran Portrait / Story paling lega; ukuran YouTube tampil dua kolom.</p>
         </div>
         <div class="search-wrap single-only" id="searchWrap">
           <div class="field"><label for="leagueFilter">Kompetisi (A–Z + Bendera Negara)</label>
-            <select id="leagueFilter"><option value="">🌍 Semua kompetisi</option></select>
-            <p class="league-az-note">Kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
+            <select id="leagueFilter"><option value="">Semua kompetisi</option></select>
+            <div class="selected-flag" id="leagueFilterPreview" aria-live="polite"><span class="flag flag-lg flag-globe" aria-hidden="true">🌍</span><span>Terpilih: Semua kompetisi<small>Pilih satu kompetisi, bendera negaranya tampil di sini</small></span></div>
+            <p class="league-az-note">Kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong><span class="flag" aria-hidden="true"><span class="flag-code">ID</span><img src="https://flagcdn.com/w40/id.png" srcset="https://flagcdn.com/w80/id.png 2x" alt="" loading="lazy" onerror="this.remove()"></span>Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
           <label for="searchInput">Cari tim / negara / kompetisi</label>
           <input id="searchInput" type="search" autocomplete="off" placeholder="Ketik tim, negara, atau liga… mis. Persebaya, Indonesia, Inggris">
         </div>
@@ -518,22 +538,22 @@ var COUNTRY_CODES = {
   "bosnia":"BA","bosnia dan herzegovina":"BA","bosnia herzegovina":"BA","bosnia and herzegovina":"BA",
   "bulgaria":"BG","kroasia":"HR","croatia":"HR","siprus":"CY","cyprus":"CY",
   "ceko":"CZ","republik ceko":"CZ","czech republic":"CZ","czechia":"CZ",
-  "denmark":"DK","inggris":"GB","england":"GB","britania raya":"GB","great britain":"GB",
+  "denmark":"DK","inggris":"GB-ENG","england":"GB-ENG","britania raya":"GB","great britain":"GB",
   "united kingdom":"GB","uk":"GB","estonia":"EE","kepulauan faroe":"FO","faroe islands":"FO",
   "finlandia":"FI","finland":"FI","prancis":"FR","france":"FR","georgia":"GE",
   "jerman":"DE","germany":"DE","gibraltar":"GI","yunani":"GR","greece":"GR",
   "hungaria":"HU","hungary":"HU","islandia":"IS","iceland":"IS","irlandia":"IE","ireland":"IE",
-  "irlandia utara":"GB","northern ireland":"GB","italia":"IT","italy":"IT",
-  "kazakhstan":"KZ","kosovo":"🌍","latvia":"LV","liechtenstein":"LI",
+  "irlandia utara":"GB-NIR","northern ireland":"GB-NIR","italia":"IT","italy":"IT",
+  "kazakhstan":"KZ","kosovo":"XK","latvia":"LV","liechtenstein":"LI",
   "lituania":"LT","lithuania":"LT","luksemburg":"LU","luxembourg":"LU","malta":"MT",
   "moldova":"MD","monako":"MC","monaco":"MC","montenegro":"ME",
   "belanda":"NL","netherlands":"NL","holland":"NL",
   "makedonia utara":"MK","north macedonia":"MK","macedonia":"MK",
   "norwegia":"NO","norway":"NO","polandia":"PL","poland":"PL","portugal":"PT",
   "rumania":"RO","romania":"RO","rusia":"RU","russia":"RU","san marino":"SM",
-  "skotlandia":"GB","scotland":"GB","serbia":"RS","slovakia":"SK","slovenia":"SI",
+  "skotlandia":"GB-SCT","scotland":"GB-SCT","serbia":"RS","slovakia":"SK","slovenia":"SI",
   "spanyol":"ES","spain":"ES","swedia":"SE","sweden":"SE","swiss":"CH","switzerland":"CH",
-  "turki":"TR","turkey":"TR","turkiye":"TR","ukraina":"UA","ukraine":"UA","wales":"GB",
+  "turki":"TR","turkey":"TR","turkiye":"TR","ukraina":"UA","ukraine":"UA","wales":"GB-WLS",
   "afghanistan":"AF","australia":"AU","bahrain":"BH","bangladesh":"BD","bhutan":"BT",
   "brunei":"BN","kamboja":"KH","cambodia":"KH","tiongkok":"CN","china":"CN","cina":"CN",
   "taiwan":"TW","hong kong":"HK","india":"IN","iran":"IR","irak":"IQ","iraq":"IQ",
@@ -648,11 +668,29 @@ function normSearch(v){
   return clean(v).toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
-function flagEmoji(code){
-  if(!code) return "🌍";
-  if(code.length !== 2) return code;
-  return String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65,
-                              0x1F1E6 + code.charCodeAt(1) - 65);
+/* Bendera ditampilkan sebagai GAMBAR dari flagcdn.com (w40, retina
+   w80), BUKAN emoji bendera — emoji bendera tidak tampil di
+   Windows/browser Jalur. Di belakang gambar ada badge kode negara
+   (ID, ENG, ES, ...) yang terlihat bila gambar gagal dimuat.
+   Kompetisi internasional/regional memakai ikon globe. */
+function isFlagCode(code){ return /^[A-Z]{2}(-[A-Z]{3})?$/.test(code || ""); }
+function flagCodeLabel(code){
+  if(isFlagCode(code)) return code.split("-").pop();
+  return "INT";
+}
+function flagHtml(leagueOrInfo, sizeClass){
+  var info = (leagueOrInfo && typeof leagueOrInfo === "object" && leagueOrInfo.code)
+    ? leagueOrInfo : leagueInfo(leagueOrInfo);
+  var cls = "flag" + (sizeClass ? " " + sizeClass : "");
+  if(!isFlagCode(info.code))
+    return '<span class="' + cls + ' flag-globe" aria-hidden="true">' +
+      escapeHtml(info.code || "🌍") + "</span>";
+  var lc = info.code.toLowerCase();
+  return '<span class="' + cls + '" aria-hidden="true">' +
+    '<span class="flag-code">' + escapeHtml(flagCodeLabel(info.code)) + "</span>" +
+    '<img src="https://flagcdn.com/w40/' + lc + '.png" ' +
+    'srcset="https://flagcdn.com/w80/' + lc + '.png 2x" alt="" loading="lazy" ' +
+    'onerror="this.remove()"></span>';
 }
 function leagueInfo(league){
   var raw = clean(league) || "Football";
@@ -673,13 +711,42 @@ function leagueInfo(league){
   if(!country) country = "Internasional";
   if(!code) code = "🌍";
   return { raw: raw, country: country, name: name || raw, code: code,
-           flag: flagEmoji(code),
            isIndonesia: code === "ID" || normSearch(country) === "indonesia" };
 }
+function leagueLabelText(league){
+  var info = leagueInfo(league);
+  return info.raw.indexOf(":") !== -1 ? info.raw : info.country + ": " + info.raw;
+}
+/* Label teks polos untuk dropdown native & status: kode negara di
+   depan, mis. "[ID] Indonesia: Liga 1" — tetap jelas walau dropdown
+   native tidak bisa menampilkan gambar bendera. */
 function leagueLabel(league){
   var info = leagueInfo(league);
-  return info.flag + " " + (info.raw.indexOf(":") !== -1
-    ? info.raw : info.country + ": " + info.raw);
+  return "[" + flagCodeLabel(info.code) + "] " + leagueLabelText(league);
+}
+/* Label HTML dengan gambar bendera asli untuk daftar kompetisi,
+   baris pertandingan, ikon klasemen, dan kepala daftar. */
+function leagueLabelHtml(league, sizeClass){
+  return flagHtml(league, sizeClass) + escapeHtml(leagueLabelText(league));
+}
+/* Bendera besar di samping/bawah dropdown untuk kompetisi terpilih,
+   karena opsi dropdown native tidak bisa berisi gambar. */
+function updateSelectedFlag(elId, league, emptyTitle, emptyNote){
+  var el = $(elId);
+  if(!el) return;
+  if(!league){
+    el.className = "selected-flag empty";
+    el.innerHTML = '<span class="flag flag-lg flag-globe" aria-hidden="true">🌍</span>' +
+      "<span>" + escapeHtml(emptyTitle || "Belum ada kompetisi terpilih") +
+      "<small>" + escapeHtml(emptyNote || "") + "</small></span>";
+    return;
+  }
+  var info = leagueInfo(league);
+  el.className = "selected-flag";
+  el.innerHTML = flagHtml(info, "flag-lg") +
+    "<span>Terpilih: " + escapeHtml(leagueLabelText(league)) +
+    "<small>Negara: " + escapeHtml(info.country) + " · kode " +
+    escapeHtml(flagCodeLabel(info.code)) + "</small></span>";
 }
 function leagueNameOf(item){
   return typeof item === "string" ? item : (item.league || item.name || "");
@@ -734,10 +801,10 @@ function groupedLeagueOptionsHtml(items, getValue, getSuffix, selected){
   var rest = items.filter(function(it){ return !leagueInfo(leagueNameOf(it)).isIndonesia; });
   var html = "";
   if(indo.length)
-    html += '<optgroup label="🇮🇩 Indonesia — paling atas, mudah ditemukan">' +
+    html += '<optgroup label="[ID] Indonesia — paling atas, mudah ditemukan">' +
       indo.map(opt).join("") + "</optgroup>";
   if(rest.length)
-    html += '<optgroup label="Kompetisi A–Z (bendera negara)">' +
+    html += '<optgroup label="Kompetisi A–Z (kode + bendera negara di bawah dropdown)">' +
       rest.map(opt).join("") + "</optgroup>";
   return html;
 }
@@ -2933,9 +3000,12 @@ function populateLeagueFilter(modeList){
   var sig = state.mode + "|" + options.map(function(o){
     return o.league + ":" + o.count;
   }).join("|");
+  updateSelectedFlag("leagueFilterPreview", state.leagueFilter,
+    "Terpilih: Semua kompetisi",
+    "Pilih satu kompetisi, bendera negaranya tampil di sini");
   if(sig === state.leagueFilterSig && sel.value === state.leagueFilter) return;
   state.leagueFilterSig = sig;
-  sel.innerHTML = '<option value="">🌍 Semua kompetisi (' + modeList.length + " laga)</option>" +
+  sel.innerHTML = '<option value="">Semua kompetisi (' + modeList.length + " laga)</option>" +
     groupedLeagueOptionsHtml(options,
       function(o){ return o.league; },
       function(o){ return " (" + o.count + " laga)"; },
@@ -2962,12 +3032,12 @@ function renderList(){
   var modeLabel = state.mode === "hasil" ? "HASIL" : "JADWAL";
   var html = '<div class="match-list-head">' +
     modeLabel + " (" + modeList.length + ") · Jadwal (" + jadwal.length + ") · Hasil (" + hasil.length + ")" +
-    (state.leagueFilter ? " · " + escapeHtml(leagueLabel(state.leagueFilter)) : "") +
+    (state.leagueFilter ? " · " + leagueLabelHtml(state.leagueFilter) : "") +
     (q ? " — " + filtered.length + " cocok untuk “" + escapeHtml(q) + "”" : "") +
     " — KLIK UNTUK PAKAI" + (filtered.length > shown.length ? " (menampilkan " + shown.length + " pertama, pakai search untuk mempersempit)" : "") + "</div>";
   if(!shown.length)
     html += '<div class="match-list-head" style="border:0">' +
-      (q || state.leagueFilter ? "Tidak ada pertandingan " + modeLabel.toLowerCase() + " yang cocok. Coba kata kunci / kompetisi lain, pilih 🌍 Semua kompetisi, atau ganti tab Jadwal/Hasil."
+      (q || state.leagueFilter ? "Tidak ada pertandingan " + modeLabel.toLowerCase() + " yang cocok. Coba kata kunci / kompetisi lain, pilih Semua kompetisi, atau ganti tab Jadwal/Hasil."
          : "Belum ada pertandingan " + modeLabel.toLowerCase() + " di daftar ini. Coba ganti tab Jadwal/Hasil atau muat ulang daftar.") +
       "</div>";
   html += '<div class="match-scroll">';
@@ -2979,7 +3049,7 @@ function renderList(){
       ? '<span class="score">' + m.homeScore + " - " + m.awayScore + "</span>" : "";
     html += '<button type="button" class="match-item" data-idx="' + idx + '" data-id="' + escapeHtml(m.id) + '">' +
       '<span class="teams"><span>' + escapeHtml(m.home) + " vs " + escapeHtml(m.away) + badge + "</span>" + score + "</span>" +
-      '<span class="meta">' + escapeHtml(leagueLabel(m.league)) + (m.timeMs ? " · " + fmtListTime(m.timeMs) : "") +
+      '<span class="meta">' + leagueLabelHtml(m.league) + (m.timeMs ? " · " + fmtListTime(m.timeMs) : "") +
       (m.id ? " · ID " + escapeHtml(m.id) : "") + "</span></button>";
   });
   html += "</div>";
@@ -3125,11 +3195,14 @@ function populateCompControls(resetSelection){
       ? "Muat daftar pertandingan dulu, lalu daftar kompetisi tampil urut <strong>A–Z</strong> dengan <strong>bendera negara</strong>."
       : query && options.length
         ? options.length + " kompetisi cocok untuk “" + escapeHtml(query) +
-          "” — tekan Enter untuk memilih <strong>" + escapeHtml(leagueLabel(options[0].league)) +
+          "” — tekan Enter untuk memilih <strong>" + leagueLabelHtml(options[0].league) +
           "</strong>, atau pilih langsung dari daftar A–Z di bawah."
-        : "Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.";
+        : "Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>" + flagHtml("Indonesia: Liga 1") + "Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.";
   }
   if(!allOptions.length){
+    updateSelectedFlag("compLeaguePreview", "",
+      "Belum ada kompetisi terpilih",
+      "Muat daftar pertandingan, bendera negara kompetisi terpilih tampil di sini");
     leagueSel.innerHTML = '<option value="">Muat daftar pertandingan dulu…</option>';
     dateSel.innerHTML = '<option value="">Semua tanggal</option>';
     state.compLeague = "";
@@ -3146,6 +3219,9 @@ function populateCompControls(resetSelection){
     : '<option value="">Tidak ada kompetisi yang cocok…</option>';
   if(options.some(function(o){ return o.league === state.compLeague; }))
     leagueSel.value = state.compLeague;
+  updateSelectedFlag("compLeaguePreview", state.compLeague,
+    "Belum ada kompetisi terpilih",
+    "Pilih kompetisi, bendera negaranya tampil di sini");
 
   var dates = [];
   matchesForMode(state.compType).forEach(function(m){
@@ -3183,7 +3259,7 @@ function renderCompChecklist(){
   }
   var shown = filtered.slice(0, 60);
   var html = '<div class="comp-check-head"><span>' +
-    escapeHtml(leagueLabel(state.compLeague)) + " — " +
+    leagueLabelHtml(state.compLeague) + " — " +
     selected.length + " dari " + filtered.length + " laga tampil di gambar &amp; caption</span>" +
     '<span><button type="button" id="compAll">Pilih awal</button> ' +
     '<button type="button" id="compNone">Kosongkan</button></span></div>' +
@@ -3196,7 +3272,7 @@ function renderCompChecklist(){
         ? " · Skor " + m.homeScore + "-" + m.awayScore : "");
     html += '<label class="comp-item"><input type="checkbox" data-comp-key="' +
       escapeHtml(key) + '"' + (checked ? " checked" : "") + '>' +
-      '<span><span class="teams">' + escapeHtml(m.home) + " vs " + escapeHtml(m.away) +
+      '<span><span class="teams">' + flagHtml(m.league) + escapeHtml(m.home) + " vs " + escapeHtml(m.away) +
       '</span><span class="meta" style="display:block">' + escapeHtml(meta) +
       "</span></span></label>";
   });
@@ -3283,7 +3359,7 @@ var OFFICIAL_STANDINGS = [
 ];
 function standLeagueOptions(){
   var opts = [{ key: "agg:1122", leagueId: "1122", name: "Indonesia: Liga 1",
-    label: "🇮🇩 Indonesia: Liga 1", source: "agg", expectedTeams: 18 }];
+    label: "[ID] Indonesia: Liga 1", source: "agg", expectedTeams: 18 }];
   var officialIds = {};
   OFFICIAL_STANDINGS.forEach(function(o){
     officialIds[o.leagueId] = true;
@@ -3402,6 +3478,10 @@ function populateStandControls(){
     : '<option value="">Tidak ada kompetisi yang cocok…</option>';
   if(dropOpts.some(function(o){ return o.key === state.standKey; }))
     sel.value = state.standKey;
+  var selectedOpt = opts.filter(function(o){ return o.key === state.standKey; })[0];
+  updateSelectedFlag("standLeaguePreview", selectedOpt ? selectedOpt.name : "",
+    "Belum ada kompetisi terpilih",
+    "Pilih kompetisi, bendera negaranya tampil di sini");
   var icons = $("standLeagueIcons");
   if(icons){
     icons.innerHTML = res.shown.map(function(o){
@@ -3409,7 +3489,8 @@ function populateStandControls(){
       return '<button class="stand-icon' + (active ? " active" : "") + '" type="button"' +
         ' data-stand-key="' + escapeHtml(o.key) + '" aria-pressed="' + (active ? "true" : "false") + '"' +
         ' title="' + escapeHtml(leagueLabel(o.name)) + '">' + standBadgeHtml(o) +
-        '<span class="stand-icon-label">' + escapeHtml(leagueLabel(o.name)) + "</span></button>";
+        '<span class="stand-icon-label">' + flagHtml(o.name, "flag-md") +
+        "<span>" + escapeHtml(leagueLabelText(o.name)) + "</span></span></button>";
     }).join("");
   }
   var noRes = $("standNoResult");
