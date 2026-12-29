@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
-<title>Score808 &amp; Tigoals Livescore Image Generator — Jadwal, Hasil &amp; Per Kompetisi</title>
-<meta name="description" content="Generator gambar jadwal, hasil, dan per kompetisi Score808 Sports dan Tigoals Livescore, lengkap dengan pencetak gol, statistik, dan caption rapi aman dari spam untuk media sosial.">
+<title>Score808 &amp; Tigoals Livescore Image Generator — Jadwal, Hasil, Kompetisi &amp; Klasemen</title>
+<meta name="description" content="Generator gambar jadwal, hasil, per kompetisi, dan klasemen Score808 Sports dan Tigoals Livescore, lengkap dengan pencetak gol, statistik, dan caption rapi aman dari spam untuk media sosial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -51,14 +51,25 @@ button:disabled{opacity:.55;cursor:wait}
 
 
 .tab.kompetisi[aria-selected="true"]{background:linear-gradient(135deg,#6d28d9,#0ea5e9);box-shadow:0 10px 26px rgba(109,40,217,.3)}
-.tab.klasemen[aria-selected="true"]{background:linear-gradient(135deg,#047857,#22d3ee);box-shadow:0 10px 26px rgba(16,185,129,.3)}
-.kompetisi-only{display:none}
+.tab.klasemen[aria-selected="true"]{background:linear-gradient(135deg,#047857,#22c55e);box-shadow:0 10px 26px rgba(34,197,94,.3)}
+.kompetisi-only,.klasemen-only{display:none}
 body.mode-kompetisi .kompetisi-only{display:block}
-body.mode-kompetisi .single-only{display:none}
-.klasemen-only{display:none}
 body.mode-klasemen .klasemen-only{display:block}
-body.mode-klasemen .single-only{display:none}
-body.mode-klasemen .kompetisi-only{display:none}
+body.mode-kompetisi .single-only,body.mode-klasemen .single-only{display:none}
+.stand-search{margin-bottom:10px}
+.stand-icons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stand-icon{flex:1 1 72px;max-width:104px;border:1px solid var(--line);background:#ffffff;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--muted);min-height:86px}
+.stand-icon:hover{border-color:#7dd3fc;color:var(--text);background:#f0f9ff}
+.stand-icon.active{background:linear-gradient(160deg,#0ea5e9,#1d4ed8);border-color:#38bdf8;color:#fff;box-shadow:0 10px 24px rgba(14,165,233,.35)}
+.stand-badge{position:relative;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;font-family:"Barlow Condensed",Archivo,sans-serif;font-weight:700;font-size:17px;letter-spacing:.4px;color:#12263f}
+.stand-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+.stand-badge.id{background:linear-gradient(180deg,#dc2626 0 50%,#ffffff 50% 100%);color:#12263f;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(255,255,255,.65)}
+.stand-icon .stand-icon-label{font-size:10.5px;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.stand-no-result{display:none;font-size:12.5px;color:#b91c1c;margin:0 0 12px;line-height:1.55}
+.stand-no-result.show{display:block}
+.league-az-note{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.6}
+.league-az-note strong{color:var(--text)}
+select optgroup{font-weight:800;color:#12263f}
 .comp-check{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .comp-check-head{padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}
 .comp-check-head button{border:1px solid var(--line);background:#ffffff;color:#1d4ed8;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;min-height:32px}
@@ -186,10 +197,10 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
   .preview-col{position:static;order:-1}
 }
 @media(max-width:680px){
-  .tabs{grid-template-columns:1fr 1fr}
   .wrap{width:calc(100% - 22px);padding-top:16px}
   .caption-grid{grid-template-columns:1fr}
-  .tab{font-size:16px;flex-direction:column;gap:1px;padding:10px 2px}
+  .tab{font-size:14.5px;flex-direction:column;gap:1px;padding:10px 1px}
+  .tab small{display:none}
   .download-row{grid-template-columns:1fr}
   .btn-download{width:100%;justify-content:center}
   .grid3{grid-template-columns:1fr 1fr}
@@ -203,7 +214,7 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
   <section class="intro">
     <div>
       <h1>Generator <span class="hl">Jadwal</span> &amp; <span class="hl">Hasil</span><br>Pertandingan</h1>
-      <p>Pilih satu pertandingan, atau buat gambar semua laga dalam satu kompetisi. Atur ukuran dan tema, download gambarnya, lalu copy caption-nya yang sudah rapi dan aman dari spam untuk Facebook, Instagram, TikTok, X, dan YouTube.</p>
+      <p>Pilih satu pertandingan, buat gambar semua laga dalam satu kompetisi, atau tabel klasemen sementara. Atur ukuran dan tema, download gambarnya, lalu copy caption-nya yang sudah rapi dan aman dari spam untuk Facebook, Instagram, TikTok, X, dan YouTube.</p>
     </div>
     <span class="brand-pill">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
@@ -251,8 +262,12 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
             <div class="field"><label for="compDate">Tanggal</label>
               <select id="compDate"><option value="">Semua tanggal</option></select></div>
           </div>
-          <div class="field"><label for="compLeague">Kompetisi</label>
-            <select id="compLeague"><option value="">Muat daftar pertandingan dulu…</option></select></div>
+          <div class="field"><label for="compSearch">Cari Kompetisi — Negara / Nama Liga</label>
+            <input id="compSearch" type="search" autocomplete="off" placeholder="Ketik negara atau liga… mis. Indonesia, Inggris, Premier">
+            <p class="league-az-note" id="compSearchHint">Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.</p></div>
+          <div class="field"><label for="compLeague">Kompetisi (A–Z + Bendera Negara)</label>
+            <select id="compLeague"><option value="">Muat daftar pertandingan dulu…</option></select>
+            <p class="stand-no-result" id="compNoResult">Kompetisi tidak ditemukan. Coba nama negara atau liga lain, mis. Indonesia, Inggris, atau Spanyol — atau kosongkan pencarian untuk melihat semua kompetisi A–Z.</p></div>
           <div class="field"><label for="compLimit">Maksimal Laga di Gambar</label>
             <select id="compLimit">
               <option value="4">4 laga — besar &amp; lega</option>
@@ -265,26 +280,55 @@ footer{text-align:center;color:#7c8aa0;font-size:12px;margin-top:28px;letter-spa
           <p class="hint">Centang laga yang mau ditampilkan. Gambar dan caption memakai laga yang sama, urut jam kick-off (jadwal) atau terbaru dulu (hasil). Semua jam WIB.</p>
         </div>
         <div class="klasemen-only" id="standPanel">
-          <div class="field"><label for="standSearch">Cari Nama Liga</label>
-            <input id="standSearch" type="search" autocomplete="off" placeholder="Ketik nama liga… contoh: Indonesia, Inggris, Spanyol"></div>
-          <div class="field"><label for="standLeague">Kompetisi</label>
-            <select id="standLeague"><option value="">Muat daftar pertandingan dulu…</option></select></div>
-          <div class="field"><label for="standLimit">Tim di Gambar</label>
+          <div class="field stand-search"><label for="standSearch">Cari Kompetisi — Negara / Nama Liga</label>
+            <input id="standSearch" type="search" autocomplete="off" placeholder="Ketik negara atau liga… mis. Indonesia, Inggris, Premier">
+            <p class="league-az-note">Pilihan liga urut <strong>A–Z</strong> dengan <strong>bendera negara</strong>. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
+          <div class="stand-icons" id="standLeagueIcons" role="group" aria-label="Pilihan liga klasemen urut A-Z dengan bendera negara">
+            <button class="stand-icon active" type="button" data-stand-key="agg:1122" aria-pressed="true" title="🇮🇩 Indonesia: Liga 1">
+              <span class="stand-badge id">ID<img src="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/1k2xdqpwxv2x.png" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="stand-icon-label">🇮🇩 Indonesia: Liga 1</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:36" aria-pressed="false" title="🇬🇧 Inggris: Liga Primer">
+              <span class="stand-badge" style="color:#3d195b">PL<img src="https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/164577482086.png" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="stand-icon-label">🇬🇧 Inggris: Liga Primer</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:34" aria-pressed="false" title="🇮🇹 Italia: Serie A">
+              <span class="stand-badge" style="color:#0f766e">SA</span>
+              <span class="stand-icon-label">🇮🇹 Italia: Serie A</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:25" aria-pressed="false" title="🇯🇵 Jepang: J1 League">
+              <span class="stand-badge" style="color:#b91c1c">J1</span>
+              <span class="stand-icon-label">🇯🇵 Jepang: J1 League</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:8" aria-pressed="false" title="🇩🇪 Jerman: Bundesliga">
+              <span class="stand-badge" style="color:#d20515">BUN</span>
+              <span class="stand-icon-label">🇩🇪 Jerman: Bundesliga</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:11" aria-pressed="false" title="🇫🇷 Prancis: Ligue 1">
+              <span class="stand-badge" style="color:#1e3a8a">L1</span>
+              <span class="stand-icon-label">🇫🇷 Prancis: Ligue 1</span></button>
+            <button class="stand-icon" type="button" data-stand-key="api:31" aria-pressed="false" title="🇪🇸 Spanyol: La Liga">
+              <span class="stand-badge" style="color:#e4572e">LL</span>
+              <span class="stand-icon-label">🇪🇸 Spanyol: La Liga</span></button>
+          </div>
+          <p class="stand-no-result" id="standNoResult">Kompetisi tidak ditemukan. Coba nama negara atau liga lain, mis. Indonesia, Inggris, atau Spanyol — atau kosongkan pencarian untuk melihat semua pilihan A–Z.</p>
+          <div class="field"><label for="standLeague">Kompetisi (A–Z + Bendera Negara)</label>
+            <select id="standLeague"><option value="agg:1122" selected>🇮🇩 Indonesia: Liga 1</option></select></div>
+          <div class="field"><label for="standLimit">Tim yang Ditampilkan</label>
             <select id="standLimit">
-              <option value="all" selected>Semua tim — portrait/story disarankan</option>
-              <option value="top10">10 teratas</option>
-              <option value="top5">5 teratas</option>
-              <option value="bottom5">5 terbawah</option>
+              <option value="0" selected>Semua tim — tabel lengkap</option>
+              <option value="10">10 teratas — lebih lega</option>
+              <option value="5">5 teratas</option>
+              <option value="-5">5 terbawah</option>
             </select></div>
-          <div class="field"><button class="btn btn-ghost" id="standReload" type="button">📊 Muat Ulang Klasemen</button></div>
-          <p class="hint" id="standStatus" role="status" aria-live="polite">Pilih kompetisi, klasemen dimuat otomatis dari API klasemen resmi; liga yang belum ada di sana memakai agregasi data pertandingan terbaru tiap tim.</p>
+          <button class="btn btn-ghost" id="standReload" type="button">↻ Muat Ulang Klasemen</button>
+          <p class="hint" id="standStatus" role="status" aria-live="polite">Memuat klasemen…</p>
+          <p class="hint"><strong>🇮🇩 Indonesia: Liga 1 ada di urutan pertama</strong> pada barisan ikon liga di atas dan langsung dimuat otomatis saat tab Klasemen dibuka. Daftar kompetisi urut A–Z dengan bendera negara. Kesulitan mencari liga? Ketik negara atau nama liganya di kolom <strong>Cari Kompetisi</strong> (mis. Indonesia, Inggris, Premier), pilihan langsung tersaring, lalu tekan Enter untuk memilih hasil pertama — tidak perlu memuat daftar pertandingan dulu. Liga besar diambil dari API klasemen resmi. Liga 1 dan liga lain dirakit dari data klasemen tiap tim di API pertandingan (laga sepekan terakhir diambil langsung oleh tab ini), peringkatnya diurutkan dari poin, selisih gol, dan gol memasukkan, lalu divalidasi (poin dan selisih gol harus konsisten) — tabel yang tidak konsisten tidak ditampilkan. Untuk tabel lengkap, ukuran Portrait / Story paling lega; ukuran YouTube tampil dua kolom.</p>
         </div>
         <div class="search-wrap single-only" id="searchWrap">
-          <label for="searchInput">Cari tim / kompetisi</label>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="Ketik nama tim atau kompetisi…">
+          <div class="field"><label for="leagueFilter">Kompetisi (A–Z + Bendera Negara)</label>
+            <select id="leagueFilter"><option value="">🌍 Semua kompetisi</option></select>
+            <p class="league-az-note">Kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan.</p></div>
+          <label for="searchInput">Cari tim / negara / kompetisi</label>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Ketik tim, negara, atau liga… mis. Persebaya, Indonesia, Inggris">
         </div>
         <div class="match-list single-only" id="matchList" aria-live="polite"></div>
-        <p class="hint single-only">Daftar mengikuti tab aktif: tab <strong>Jadwal</strong> hanya laga belum mulai (10 hari ke depan), tab <strong>Hasil</strong> hanya laga selesai (3 hari terakhir). Klik pertandingan untuk mengisi form, logo, skor, pencetak gol, statistik, dan data penting lainnya otomatis. Semua kolom di bawah tetap bisa diedit manual.</p>
+        <p class="hint single-only">Daftar mengikuti tab aktif: tab <strong>Jadwal</strong> hanya laga belum mulai (10 hari ke depan), tab <strong>Hasil</strong> hanya laga selesai (3 hari terakhir). Saring dulu lewat <strong>Kompetisi (A–Z + bendera negara)</strong> atau ketik negara/nama liga di kolom cari, lalu klik pertandingan untuk mengisi form, logo, skor, pencetak gol, statistik, dan data penting lainnya otomatis. Semua kolom di bawah tetap bisa diedit manual.</p>
       </section>
 
       <section class="card single-only" aria-label="Data pertandingan">
@@ -457,6 +501,247 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
 
+
+/* ================= BENDERA NEGARA + URUT A-Z =================
+   Nama kompetisi dari API berbentuk "Negara: Nama Liga"
+   (mis. "Indonesia: Liga 1", "Inggris: Liga Primer"). Bendera
+   diambil dari nama negaranya; kompetisi internasional / tanpa
+   negara ditebak dari nama liganya (Liga Champions -> Eropa).
+   Daftar kompetisi di semua tab urut A-Z berdasarkan negara lalu
+   nama liga, dengan Indonesia tetap di paling atas agar mudah
+   ditemukan. Hanya label pilihan yang diberi bendera — nama liga
+   di gambar hasil dan caption tidak berubah. */
+var COUNTRY_CODES = {
+  "indonesia":"ID",
+  "albania":"AL","andorra":"AD","armenia":"AM","austria":"AT","azerbaijan":"AZ",
+  "belarusia":"BY","belarus":"BY","belgia":"BE","belgium":"BE",
+  "bosnia":"BA","bosnia dan herzegovina":"BA","bosnia herzegovina":"BA","bosnia and herzegovina":"BA",
+  "bulgaria":"BG","kroasia":"HR","croatia":"HR","siprus":"CY","cyprus":"CY",
+  "ceko":"CZ","republik ceko":"CZ","czech republic":"CZ","czechia":"CZ",
+  "denmark":"DK","inggris":"GB","england":"GB","britania raya":"GB","great britain":"GB",
+  "united kingdom":"GB","uk":"GB","estonia":"EE","kepulauan faroe":"FO","faroe islands":"FO",
+  "finlandia":"FI","finland":"FI","prancis":"FR","france":"FR","georgia":"GE",
+  "jerman":"DE","germany":"DE","gibraltar":"GI","yunani":"GR","greece":"GR",
+  "hungaria":"HU","hungary":"HU","islandia":"IS","iceland":"IS","irlandia":"IE","ireland":"IE",
+  "irlandia utara":"GB","northern ireland":"GB","italia":"IT","italy":"IT",
+  "kazakhstan":"KZ","kosovo":"🌍","latvia":"LV","liechtenstein":"LI",
+  "lituania":"LT","lithuania":"LT","luksemburg":"LU","luxembourg":"LU","malta":"MT",
+  "moldova":"MD","monako":"MC","monaco":"MC","montenegro":"ME",
+  "belanda":"NL","netherlands":"NL","holland":"NL",
+  "makedonia utara":"MK","north macedonia":"MK","macedonia":"MK",
+  "norwegia":"NO","norway":"NO","polandia":"PL","poland":"PL","portugal":"PT",
+  "rumania":"RO","romania":"RO","rusia":"RU","russia":"RU","san marino":"SM",
+  "skotlandia":"GB","scotland":"GB","serbia":"RS","slovakia":"SK","slovenia":"SI",
+  "spanyol":"ES","spain":"ES","swedia":"SE","sweden":"SE","swiss":"CH","switzerland":"CH",
+  "turki":"TR","turkey":"TR","turkiye":"TR","ukraina":"UA","ukraine":"UA","wales":"GB",
+  "afghanistan":"AF","australia":"AU","bahrain":"BH","bangladesh":"BD","bhutan":"BT",
+  "brunei":"BN","kamboja":"KH","cambodia":"KH","tiongkok":"CN","china":"CN","cina":"CN",
+  "taiwan":"TW","hong kong":"HK","india":"IN","iran":"IR","irak":"IQ","iraq":"IQ",
+  "jepang":"JP","japan":"JP","yordania":"JO","jordan":"JO",
+  "kirgistan":"KG","kyrgyzstan":"KG","korea selatan":"KR","south korea":"KR","korea republic":"KR",
+  "korea utara":"KP","north korea":"KP","kuwait":"KW","laos":"LA","lebanon":"LB",
+  "makau":"MO","macau":"MO","malaysia":"MY","maladewa":"MV","maldives":"MV",
+  "mongolia":"MN","myanmar":"MM","nepal":"NP","selandia baru":"NZ","new zealand":"NZ",
+  "oman":"OM","pakistan":"PK","palestina":"PS","palestine":"PS",
+  "filipina":"PH","philippines":"PH","qatar":"QA","arab saudi":"SA","saudi arabia":"SA","saudi":"SA",
+  "singapura":"SG","singapore":"SG","sri lanka":"LK","suriah":"SY","syria":"SY",
+  "tajikistan":"TJ","thailand":"TH","timor leste":"TL","east timor":"TL",
+  "turkmenistan":"TM","uni emirat arab":"AE","united arab emirates":"AE","uae":"AE",
+  "uzbekistan":"UZ","vietnam":"VN","yaman":"YE","yemen":"YE","fiji":"FJ",
+  "papua nugini":"PG","papua new guinea":"PG","kepulauan solomon":"SB","solomon islands":"SB",
+  "vanuatu":"VU","tahiti":"PF","kaledonia baru":"NC","new caledonia":"NC","guam":"GU",
+  "amerika serikat":"US","united states":"US","usa":"US","amerika":"US",
+  "argentina":"AR","bolivia":"BO","brasil":"BR","brazil":"BR","kanada":"CA","canada":"CA",
+  "chili":"CL","chile":"CL","kolombia":"CO","colombia":"CO","kosta rika":"CR","costa rica":"CR",
+  "kuba":"CU","cuba":"CU","republik dominika":"DO","dominican republic":"DO",
+  "ekuador":"EC","ecuador":"EC","el salvador":"SV","guatemala":"GT","haiti":"HT",
+  "honduras":"HN","jamaika":"JM","jamaica":"JM","meksiko":"MX","mexico":"MX",
+  "nikaragua":"NI","nicaragua":"NI","panama":"PA","paraguay":"PY","peru":"PE",
+  "puerto riko":"PR","puerto rico":"PR","trinidad dan tobago":"TT","trinidad and tobago":"TT",
+  "uruguay":"UY","venezuela":"VE","guyana":"GY","suriname":"SR","belize":"BZ",
+  "bahama":"BS","bahamas":"BS","barbados":"BB","curacao":"CW","aruba":"AW",
+  "martinique":"MQ","guadeloupe":"GP","grenada":"GD","saint lucia":"LC",
+  "antigua dan barbuda":"AG","antigua and barbuda":"AG","dominika":"DM","dominica":"DM",
+  "saint kitts":"KN","montserrat":"MS","kepulauan virgin":"VI","virgin islands":"VI",
+  "bermuda":"BM","kepulauan cayman":"KY","cayman islands":"KY",
+  "aljazair":"DZ","algeria":"DZ","angola":"AO","benin":"BJ","botswana":"BW",
+  "burkina faso":"BF","burundi":"BI","kamerun":"CM","cameroon":"CM",
+  "tanjung verde":"CV","cape verde":"CV","cabo verde":"CV",
+  "republik afrika tengah":"CF","central african republic":"CF","chad":"TD",
+  "komoro":"KM","comoros":"KM","kongo":"CG","congo":"CG","rd kongo":"CD","dr congo":"CD",
+  "pantai gading":"CI","ivory coast":"CI","cote d ivoire":"CI","jibuti":"DJ","djibouti":"DJ",
+  "mesir":"EG","egypt":"EG","guinea ekuatorial":"GQ","equatorial guinea":"GQ",
+  "eritrea":"ER","eswatini":"SZ","swaziland":"SZ","etiopia":"ET","ethiopia":"ET",
+  "gabon":"GA","gambia":"GM","ghana":"GH","guinea":"GN","guinea bissau":"GW",
+  "kenya":"KE","lesotho":"LS","liberia":"LR","libya":"LY","madagaskar":"MG","madagascar":"MG",
+  "malawi":"MW","mali":"ML","mauritania":"MR","mauritius":"MU","maroko":"MA","morocco":"MA",
+  "mozambik":"MZ","mozambique":"MZ","namibia":"NA","niger":"NE","nigeria":"NG",
+  "rwanda":"RW","sao tome":"ST","senegal":"SN","seychelles":"SC","sierra leone":"SL",
+  "somalia":"SO","afrika selatan":"ZA","south africa":"ZA","sudan":"SD",
+  "sudan selatan":"SS","south sudan":"SS","tanzania":"TZ","togo":"TG","tunisia":"TN",
+  "uganda":"UG","zambia":"ZM","zimbabwe":"ZW","reunion":"RE","mayotte":"YT",
+  "eropa":"EU","europe":"EU","uefa":"EU","asia":"🌏","afc":"🌏","asia tenggara":"🌏",
+  "asean":"🌏","aff":"🌏","dunia":"🌍","world":"🌍","fifa":"🌍","internasional":"🌍",
+  "international":"🌍","afrika":"🌍","africa":"🌍","caf":"🌍",
+  "amerika selatan":"🌎","south america":"🌎","conmebol":"🌎",
+  "amerika utara":"🌎","north america":"🌎","concacaf":"🌎","oseania":"🌏","oceania":"🌏","ofc":"🌏"
+};
+/* Nama lain negara (Indonesia <-> Inggris) supaya pencarian bisa
+   memakai dua-duanya, mis. "Inggris" ketemu lewat "England". */
+var COUNTRY_ALIASES = {
+  "inggris":"england","england":"inggris","spanyol":"spain","spain":"spanyol",
+  "italia":"italy","italy":"italia","jerman":"germany","germany":"jerman",
+  "prancis":"france","france":"prancis","belanda":"netherlands holland",
+  "netherlands":"belanda","belgia":"belgium","belgium":"belgia",
+  "skotlandia":"scotland","scotland":"skotlandia","turki":"turkey turkiye",
+  "yunani":"greece","greece":"yunani","kroasia":"croatia","croatia":"kroasia",
+  "polandia":"poland","poland":"polandia","ceko":"czech","swedia":"sweden",
+  "norwegia":"norway","finlandia":"finland","islandia":"iceland",
+  "irlandia":"ireland","swiss":"switzerland","rusia":"russia","ukraina":"ukraine",
+  "rumania":"romania","hungaria":"hungary","jepang":"japan","japan":"jepang",
+  "korea selatan":"south korea korea","south korea":"korea selatan",
+  "tiongkok":"china","china":"tiongkok","arab saudi":"saudi arabia saudi",
+  "uni emirat arab":"uae emirates","irak":"iraq","singapura":"singapore",
+  "filipina":"philippines","kamboja":"cambodia","selandia baru":"new zealand",
+  "amerika serikat":"usa united states america","meksiko":"mexico",
+  "kanada":"canada","brasil":"brazil","chili":"chile","kolombia":"colombia",
+  "ekuador":"ecuador","mesir":"egypt","maroko":"morocco","aljazair":"algeria",
+  "kamerun":"cameroon","pantai gading":"ivory coast","afrika selatan":"south africa",
+  "eropa":"europe uefa","asia":"afc","dunia":"world fifa","afrika":"africa caf",
+  "amerika selatan":"south america conmebol","amerika utara":"north america concacaf",
+  "oseania":"oceania ofc","asia tenggara":"southeast asia asean aff",
+  "internasional":"international"
+};
+/* Petunjuk negara dari nama liga bila formatnya tanpa "Negara:".
+   Urutan penting: kompetisi Asia/Afrika dicek sebelum Eropa. */
+var LEAGUE_COUNTRY_HINTS = [
+  [/afc|asian cup|piala asia|liga champions asia/, "Asia"],
+  [/aff|asean/, "Asia Tenggara"],
+  [/caf|africa cup|piala afrika/, "Afrika"],
+  [/copa libertadores|copa sudamericana|conmebol/, "Amerika Selatan"],
+  [/concacaf|gold cup/, "Amerika Utara"],
+  [/world cup|piala dunia|fifa/, "Dunia"],
+  [/champions league|liga champions|europa league|liga europa|conference league|uefa|euro\b|piala eropa/, "Eropa"],
+  [/bri super league|pegadaian championship|liga 1 indonesia|liga 2 indonesia|piala indonesia/, "Indonesia"],
+  [/premier league|liga primer|fa cup|efl cup|carabao/, "Inggris"],
+  [/la liga|copa del rey/, "Spanyol"],
+  [/serie a|coppa italia/, "Italia"],
+  [/bundesliga|dfb pokal/, "Jerman"],
+  [/ligue 1|ligue 2|coupe de france/, "Prancis"],
+  [/eredivisie|knvb/, "Belanda"],
+  [/primeira liga|liga portugal|taca de portugal/, "Portugal"],
+  [/j1 league|j2 league|j league|emperor cup/, "Jepang"],
+  [/k league/, "Korea Selatan"],
+  [/chinese super league/, "Tiongkok"],
+  [/saudi pro league|roshn|king cup saudi/, "Arab Saudi"],
+  [/major league soccer|\bmls\b|us open cup/, "Amerika Serikat"],
+  [/liga mx/, "Meksiko"],
+  [/brasileirao|copa do brasil/, "Brasil"],
+  [/liga profesional argentina/, "Argentina"],
+  [/a league|australia cup/, "Australia"],
+  [/indian super league/, "India"],
+  [/thai league/, "Thailand"],
+  [/v league/, "Vietnam"],
+  [/malaysia super league/, "Malaysia"]
+];
+function normSearch(v){
+  return clean(v).toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function flagEmoji(code){
+  if(!code) return "🌍";
+  if(code.length !== 2) return code;
+  return String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65,
+                              0x1F1E6 + code.charCodeAt(1) - 65);
+}
+function leagueInfo(league){
+  var raw = clean(league) || "Football";
+  var parts = raw.split(":");
+  var country = "", name = raw;
+  if(parts.length > 1){ country = clean(parts[0]); name = clean(parts.slice(1).join(":")); }
+  var code = COUNTRY_CODES[normSearch(country)];
+  if(!code){
+    var hay = normSearch(raw);
+    for(var i = 0; i < LEAGUE_COUNTRY_HINTS.length; i++){
+      if(LEAGUE_COUNTRY_HINTS[i][0].test(hay)){
+        country = LEAGUE_COUNTRY_HINTS[i][1];
+        code = COUNTRY_CODES[normSearch(country)];
+        break;
+      }
+    }
+  }
+  if(!country) country = "Internasional";
+  if(!code) code = "🌍";
+  return { raw: raw, country: country, name: name || raw, code: code,
+           flag: flagEmoji(code),
+           isIndonesia: code === "ID" || normSearch(country) === "indonesia" };
+}
+function leagueLabel(league){
+  var info = leagueInfo(league);
+  return info.flag + " " + (info.raw.indexOf(":") !== -1
+    ? info.raw : info.country + ": " + info.raw);
+}
+function leagueNameOf(item){
+  return typeof item === "string" ? item : (item.league || item.name || "");
+}
+/* Urut A-Z: negara dulu, lalu nama liga. Indonesia selalu paling
+   atas (pilihan cepat), sisanya murni A-Z. */
+function compareLeagueAZ(a, b){
+  var ia = leagueInfo(leagueNameOf(a)), ib = leagueInfo(leagueNameOf(b));
+  if(ia.isIndonesia !== ib.isIndonesia) return ia.isIndonesia ? -1 : 1;
+  var ka = normSearch(ia.country + " " + ia.name);
+  var kb = normSearch(ib.country + " " + ib.name);
+  return ka < kb ? -1 : (ka > kb ? 1 : 0);
+}
+/* Nama lain liga terkenal, supaya "Premier" menemukan Liga Primer,
+   "Champions" menemukan Liga Champions, dan seterusnya. */
+function leagueAliasText(info){
+  var n = normSearch(info.name), out = [];
+  if(n.indexOf("liga primer") !== -1) out.push("premier league epl");
+  if(n.indexOf("liga champions") !== -1) out.push("champions league ucl");
+  if(n.indexOf("liga europa") !== -1) out.push("europa league uel");
+  if(n.indexOf("liga konferensi") !== -1) out.push("conference league uecl");
+  if(n.indexOf("piala dunia") !== -1) out.push("world cup");
+  if(n.indexOf("piala eropa") !== -1) out.push("euro european championship");
+  if(n.indexOf("piala asia") !== -1) out.push("asian cup");
+  if(n.indexOf("piala afrika") !== -1) out.push("africa cup afcon");
+  if(info.isIndonesia && n.indexOf("liga 1") !== -1) out.push("bri super league");
+  if(info.isIndonesia && n.indexOf("liga 2") !== -1) out.push("pegadaian");
+  return out.join(" ");
+}
+function leagueSearchText(league){
+  var info = leagueInfo(league);
+  return normSearch(info.raw + " " + info.country + " " + info.name + " " +
+    (COUNTRY_ALIASES[normSearch(info.country)] || "") + " " + leagueAliasText(info));
+}
+function matchesLeagueQuery(league, query){
+  var q = normSearch(query);
+  if(!q) return true;
+  var hay = leagueSearchText(league);
+  return q.split(" ").every(function(w){ return hay.indexOf(w) !== -1; });
+}
+/* Opsi <select> kompetisi: grup Indonesia di atas, grup A-Z di
+   bawahnya, tiap opsi berlabel bendera + negara + nama liga. */
+function groupedLeagueOptionsHtml(items, getValue, getSuffix, selected){
+  function opt(item){
+    var value = getValue(item);
+    return '<option value="' + escapeHtml(value) + '"' +
+      (String(value) === String(selected) ? " selected" : "") + '>' +
+      escapeHtml(leagueLabel(leagueNameOf(item)) + (getSuffix ? getSuffix(item) : "")) +
+      "</option>";
+  }
+  var indo = items.filter(function(it){ return leagueInfo(leagueNameOf(it)).isIndonesia; });
+  var rest = items.filter(function(it){ return !leagueInfo(leagueNameOf(it)).isIndonesia; });
+  var html = "";
+  if(indo.length)
+    html += '<optgroup label="🇮🇩 Indonesia — paling atas, mudah ditemukan">' +
+      indo.map(opt).join("") + "</optgroup>";
+  if(rest.length)
+    html += '<optgroup label="Kompetisi A–Z (bendera negara)">' +
+      rest.map(opt).join("") + "</optgroup>";
+  return html;
+}
+
 /* ================= STATE ================= */
 var state = {
   mode: "jadwal",            // jadwal | hasil
@@ -480,13 +765,19 @@ var state = {
   detailReq: 0,          // penanda request detail terakhir (anti balapan)
   detailError: "",       // pesan bila detail gagal dimuat (ditampilkan, tidak diam)
   currentMatch: null,    // laga terakhir yang diterapkan dari API
+  leagueFilter: "",      // filter kompetisi tab Jadwal/Hasil ("" = semua)
+  leagueFilterSig: "",   // tanda tangan opsi filter agar tidak dibangun ulang terus
   compType: "jadwal",    // jenis gambar per kompetisi: jadwal | hasil
   compLeague: "",
   compDate: "",
   compLimit: 8,
   compSelected: {},      // key laga -> true/false untuk gambar kompetisi
-  standLeague: "", standLimit: "all", standRows: null, standSource: "", standStatus: "",
-  logoCache: {}          // url logo -> {img, tainted, state} untuk mode kompetisi
+  standKey: "agg:1122",  // kompetisi klasemen terpilih: agg:<leagueId> | api:<leagueId>
+  standLimit: 0,         // 0 = semua tim
+  standData: null,       // {key, leagueName, rows, source, loading, error}
+  standCache: {},        // key -> data klasemen tervalidasi
+  standingApi: null,     // respons standing/list yang sudah dimuat
+  logoCache: {}          // url logo -> {img, tainted, state} untuk mode kompetisi/klasemen
 };
 var THEMES = {
   biru:  { top:"#0a2a5e", mid:"#071a3d", bottom:"#040d21", accent:"#facc15", accent2:"#22d3ee", pill:"rgba(34,211,238,.16)", pillText:"#a5f3fc" },
@@ -761,9 +1052,7 @@ function drawSpacedText(c, text, cx, y, spacing){
   return total;
 }
 function draw(){
-  if(state.mode === "klasemen"){
-    name = "klasemen-" + fileSlug(state.standLeague || d.league) + ".png";
-  } else if(state.mode === "kompetisi"){ drawCompetition(); return; }
+  if(state.mode === "kompetisi"){ drawCompetition(); return; }
   if(state.mode === "klasemen"){ drawStandings(); return; }
   var d = formData(), th = THEMES[state.theme];
   var W = state.w, H = state.h;
@@ -1355,7 +1644,9 @@ function formLetters(form, lang){
 
 function updateFileName(d){
   var name;
-  if(state.mode === "kompetisi"){
+  if(state.mode === "klasemen"){
+    name = "klasemen-" + fileSlug(standLeagueName()) + ".png";
+  } else if(state.mode === "kompetisi"){
     var league = state.compLeague || d.league;
     name = (state.compType === "hasil" ? "hasil" : "jadwal") +
       "-kompetisi-" + fileSlug(league) +
@@ -1520,7 +1811,7 @@ function setCaptionTexts(fb, ig, x, yt, modeLabel){
 }
 function captions(){
   if(state.mode === "kompetisi"){ compCaptions(); return; }
-  if(state.mode === "klasemen"){ standingsCaptions(); return; }
+  if(state.mode === "klasemen"){ standCaptions(); return; }
   var d = formData(), lang = state.lang, mode = state.mode;
   var dp = dateParts(d.date, lang);
   var timeWib = d.time.replace(":", ".") + " WIB";
@@ -1768,7 +2059,7 @@ function compCaptions(){
   setCaptionTexts(fb, ig, x, yt, modeLabel);
 }
 
-function refresh(){ draw(); captions(); updateApiDataSummary(); var ss = $("standStatus"); if(ss && state.standStatus) ss.textContent = state.standStatus; }
+function refresh(){ draw(); captions(); updateApiDataSummary(); }
 
 /* ================= COPY & DOWNLOAD ================= */
 function copyText(value, label){
@@ -1853,11 +2144,10 @@ function setMode(mode){
     return;
   }
   if(mode === "klasemen"){
-    populateStandingsControls();
+    populateStandControls();
     refresh();
-    if(typeof allMatches === "undefined" || !allMatches.length){
-      if(!listLoading) loadList();
-    } else if(!state.standRows && !standingLoading) loadStandings();
+    if((typeof allMatches === "undefined" || !allMatches.length) && !listLoading) loadList();
+    ensureStandings(false);
     return;
   }
   refresh();
@@ -1899,7 +2189,7 @@ $("langSelect").addEventListener("change", function(){
   if(state.analysisRaw && state.analysisMatch)
     state.analysis = parseAnalysisData(state.analysisRaw, state.analysisMatch);
   if(state.mode === "kompetisi") populateCompControls(false);
-  if(state.mode === "klasemen") populateStandingsControls();
+  if(state.mode === "klasemen") populateStandControls();
   refresh();
 });
 
@@ -2429,7 +2719,9 @@ function normalizeMatch(m){
   if(!home || !away) return null;
   return {
     id: String(m.matchId != null ? m.matchId : (m.match_id != null ? m.match_id : "")),
+    leagueId: m.leagueId != null ? String(m.leagueId) : (m.league_id != null ? String(m.league_id) : ""),
     league: clean(m.leagueEn || m.leagueName || m.competition_name) || "Football",
+    leagueLogo: fixLogoUrl(m.leagueLogo || m.leagueLogoUrl || m.competition_logo || ""),
     home: home, away: away,
     homeLogo: fixLogoUrl(m.homeLogoUrl || m.home_logo || m.homeLogo || m.homeTeamLogo || (m.home_team && m.home_team.logo) || ""),
     awayLogo: fixLogoUrl(m.awayLogoUrl || m.away_logo || m.awayLogo || m.awayTeamLogo || (m.away_team && m.away_team.logo) || ""),
@@ -2437,7 +2729,6 @@ function normalizeMatch(m){
     awayScore: m.awayScore != null ? Number(m.awayScore) : null,
     state: m.state != null ? Number(m.state) : 0,
     timeMs: matchTimeMs(m),
-    leagueId: m.leagueId != null ? String(m.leagueId) : "",
     homeId: m.homeId != null ? String(m.homeId) : "",
     awayId: m.awayId != null ? String(m.awayId) : "",
     htA: m.homeHalfScore != null ? Number(m.homeHalfScore) : null,
@@ -2628,27 +2919,55 @@ function matchesForMode(mode){
   });
   return list;
 }
+/* Opsi filter kompetisi tab Jadwal/Hasil: urut A-Z dengan bendera
+   negara, Indonesia di paling atas, lengkap jumlah laganya. */
+function populateLeagueFilter(modeList){
+  var sel = $("leagueFilter");
+  if(!sel) return;
+  var counts = {};
+  modeList.forEach(function(m){ counts[m.league] = (counts[m.league] || 0) + 1; });
+  var options = Object.keys(counts).map(function(league){
+    return { league: league, count: counts[league] };
+  }).sort(compareLeagueAZ);
+  if(state.leagueFilter && !counts[state.leagueFilter]) state.leagueFilter = "";
+  var sig = state.mode + "|" + options.map(function(o){
+    return o.league + ":" + o.count;
+  }).join("|");
+  if(sig === state.leagueFilterSig && sel.value === state.leagueFilter) return;
+  state.leagueFilterSig = sig;
+  sel.innerHTML = '<option value="">🌍 Semua kompetisi (' + modeList.length + " laga)</option>" +
+    groupedLeagueOptionsHtml(options,
+      function(o){ return o.league; },
+      function(o){ return " (" + o.count + " laga)"; },
+      state.leagueFilter);
+  sel.value = state.leagueFilter;
+}
 function renderList(){
   var jadwal = matchesForMode("jadwal"), hasil = matchesForMode("hasil");
   $("tabJadwalCount").textContent = allMatches.length ? "(" + jadwal.length + ")" : "";
   $("tabHasilCount").textContent = allMatches.length ? "(" + hasil.length + ")" : "";
   if(state.mode === "kompetisi" || state.mode === "klasemen") return;
   var modeList = state.mode === "hasil" ? hasil : jadwal;
-  var q = clean($("searchInput").value).toLowerCase();
+  populateLeagueFilter(modeList);
+  var q = clean($("searchInput").value);
+  var qn = normSearch(q);
   var filtered = modeList.filter(function(m){
-    if(!q) return true;
-    return (m.home + " " + m.away + " " + m.league).toLowerCase().indexOf(q) !== -1;
+    if(state.leagueFilter && m.league !== state.leagueFilter) return false;
+    if(!qn) return true;
+    var hay = normSearch(m.home + " " + m.away) + " " + leagueSearchText(m.league);
+    return qn.split(" ").every(function(w){ return hay.indexOf(w) !== -1; });
   });
   var box = $("matchList");
   var shown = filtered.slice(0, 300);
   var modeLabel = state.mode === "hasil" ? "HASIL" : "JADWAL";
   var html = '<div class="match-list-head">' +
     modeLabel + " (" + modeList.length + ") · Jadwal (" + jadwal.length + ") · Hasil (" + hasil.length + ")" +
+    (state.leagueFilter ? " · " + escapeHtml(leagueLabel(state.leagueFilter)) : "") +
     (q ? " — " + filtered.length + " cocok untuk “" + escapeHtml(q) + "”" : "") +
     " — KLIK UNTUK PAKAI" + (filtered.length > shown.length ? " (menampilkan " + shown.length + " pertama, pakai search untuk mempersempit)" : "") + "</div>";
   if(!shown.length)
     html += '<div class="match-list-head" style="border:0">' +
-      (q ? "Tidak ada pertandingan " + modeLabel.toLowerCase() + " yang cocok. Coba kata kunci lain, atau ganti tab Jadwal/Hasil."
+      (q || state.leagueFilter ? "Tidak ada pertandingan " + modeLabel.toLowerCase() + " yang cocok. Coba kata kunci / kompetisi lain, pilih 🌍 Semua kompetisi, atau ganti tab Jadwal/Hasil."
          : "Belum ada pertandingan " + modeLabel.toLowerCase() + " di daftar ini. Coba ganti tab Jadwal/Hasil atau muat ulang daftar.") +
       "</div>";
   html += '<div class="match-scroll">';
@@ -2660,7 +2979,7 @@ function renderList(){
       ? '<span class="score">' + m.homeScore + " - " + m.awayScore + "</span>" : "";
     html += '<button type="button" class="match-item" data-idx="' + idx + '" data-id="' + escapeHtml(m.id) + '">' +
       '<span class="teams"><span>' + escapeHtml(m.home) + " vs " + escapeHtml(m.away) + badge + "</span>" + score + "</span>" +
-      '<span class="meta">' + escapeHtml(m.league) + (m.timeMs ? " · " + fmtListTime(m.timeMs) : "") +
+      '<span class="meta">' + escapeHtml(leagueLabel(m.league)) + (m.timeMs ? " · " + fmtListTime(m.timeMs) : "") +
       (m.id ? " · ID " + escapeHtml(m.id) : "") + "</span></button>";
   });
   html += "</div>";
@@ -2680,6 +2999,10 @@ function markActive(id){
   });
 }
 $("searchInput").addEventListener("input", renderList);
+$("leagueFilter").addEventListener("change", function(){
+  state.leagueFilter = this.value;
+  renderList();
+});
 
 var listLoading = false;
 function loadList(){
@@ -2709,7 +3032,6 @@ function loadList(){
           if(prev.homeScore == null && m.homeScore != null) prev.homeScore = m.homeScore;
           if(prev.awayScore == null && m.awayScore != null) prev.awayScore = m.awayScore;
           if(!prev.timeMs && m.timeMs) prev.timeMs = m.timeMs;
-          if(!prev.leagueId && m.leagueId) prev.leagueId = m.leagueId;
           return;
         }
         seen[key] = m; merged.push(m);
@@ -2722,12 +3044,15 @@ function loadList(){
     btn.textContent = "📋 Muat Ulang Daftar Pertandingan";
     if(!merged.length){
       setStatus("error", "Daftar pertandingan kosong / API tidak terjangkau dari browser ini. Cek koneksi, matikan VPN & ad-blocker untuk halaman ini, lalu coba lagi — form manual di bawah tetap bisa dipakai.");
+      /* Klasemen tidak ikut digagalkan: tab itu mengambil sendiri
+         laga liganya, termasuk Indonesia: Liga 1. */
+      if(state.mode === "klasemen"){ populateStandControls(); ensureStandings(false); refresh(); }
       return;
     }
     $("searchWrap").classList.add("show");
     renderList();
     if(state.mode === "kompetisi"){ populateCompControls(true); refresh(); }
-    if(state.mode === "klasemen"){ populateStandingsControls(); loadStandings(); }
+    if(state.mode === "klasemen"){ populateStandControls(); ensureStandings(false); refresh(); }
     setStatus("ok", "✅ Daftar dimuat: Jadwal (" + matchesForMode("jadwal").length +
       ") laga belum mulai 10 hari ke depan · Hasil (" + matchesForMode("hasil").length +
       ") laga selesai. Daftar mengikuti tab aktif — cari tim/kompetisi di kolom search, lalu klik laganya.");
@@ -2762,20 +3087,23 @@ $("detailBtn").addEventListener("click", function(){
 
 
 /* ================= KONTROL PER KOMPETISI ================= */
-function compLeagueOptions(){
+/* Kompetisi tab Kompetisi: urut A-Z (negara lalu nama liga) dengan
+   bendera, Indonesia di paling atas. Pencarian bisa memakai nama
+   negara (Indonesia/Inggris/England) atau nama liga (Premier). */
+function compSearchQuery(){
+  var el = $("compSearch");
+  return el ? el.value.trim() : "";
+}
+function compLeagueOptions(query){
   var counts = {};
   matchesForMode(state.compType).forEach(function(m){
     counts[m.league] = (counts[m.league] || 0) + 1;
   });
   return Object.keys(counts).map(function(league){
     return { league: league, count: counts[league] };
-  }).sort(function(a, b){
-    var aId = /indonesia|liga 1/i.test(a.league) ? 0 : 1;
-    var bId = /indonesia|liga 1/i.test(b.league) ? 0 : 1;
-    if(aId !== bId) return aId - bId;
-    if(b.count !== a.count) return b.count - a.count;
-    return a.league.localeCompare(b.league);
-  });
+  }).filter(function(o){
+    return matchesLeagueQuery(o.league, query || "");
+  }).sort(compareLeagueAZ);
 }
 function resetCompSelection(){
   state.compSelected = {};
@@ -2786,22 +3114,38 @@ function resetCompSelection(){
 function populateCompControls(resetSelection){
   var leagueSel = $("compLeague"), dateSel = $("compDate");
   if(!leagueSel || !dateSel) return;
-  var options = (typeof allMatches !== "undefined" && allMatches.length)
-    ? compLeagueOptions() : [];
-  if(!options.length){
+  var allOptions = (typeof allMatches !== "undefined" && allMatches.length)
+    ? compLeagueOptions("") : [];
+  var query = compSearchQuery();
+  var options = query ? compLeagueOptions(query) : allOptions;
+  var noRes = $("compNoResult"), hint = $("compSearchHint");
+  if(noRes) noRes.classList.toggle("show", !!(allOptions.length && query && !options.length));
+  if(hint){
+    hint.innerHTML = !allOptions.length
+      ? "Muat daftar pertandingan dulu, lalu daftar kompetisi tampil urut <strong>A–Z</strong> dengan <strong>bendera negara</strong>."
+      : query && options.length
+        ? options.length + " kompetisi cocok untuk “" + escapeHtml(query) +
+          "” — tekan Enter untuk memilih <strong>" + escapeHtml(leagueLabel(options[0].league)) +
+          "</strong>, atau pilih langsung dari daftar A–Z di bawah."
+        : "Daftar kompetisi urut <strong>A–Z</strong> dengan <strong>bendera negara</strong> agar tidak bingung. <strong>🇮🇩 Indonesia di paling atas</strong> agar mudah ditemukan. Tekan Enter untuk memilih hasil pertama.";
+  }
+  if(!allOptions.length){
     leagueSel.innerHTML = '<option value="">Muat daftar pertandingan dulu…</option>';
     dateSel.innerHTML = '<option value="">Semua tanggal</option>';
     state.compLeague = "";
     renderCompChecklist();
     return;
   }
-  if(!options.some(function(o){ return o.league === state.compLeague; }))
-    state.compLeague = options[0].league;
-  leagueSel.innerHTML = options.map(function(o){
-    return '<option value="' + escapeHtml(o.league) + '"' +
-      (o.league === state.compLeague ? " selected" : "") + '>' +
-      escapeHtml(o.league) + (o.count ? " (" + o.count + " laga)" : "") + "</option>";
-  }).join("");
+  if(!allOptions.some(function(o){ return o.league === state.compLeague; }))
+    state.compLeague = allOptions[0].league;
+  leagueSel.innerHTML = options.length
+    ? groupedLeagueOptionsHtml(options,
+        function(o){ return o.league; },
+        function(o){ return " (" + o.count + " laga)"; },
+        state.compLeague)
+    : '<option value="">Tidak ada kompetisi yang cocok…</option>';
+  if(options.some(function(o){ return o.league === state.compLeague; }))
+    leagueSel.value = state.compLeague;
 
   var dates = [];
   matchesForMode(state.compType).forEach(function(m){
@@ -2839,6 +3183,7 @@ function renderCompChecklist(){
   }
   var shown = filtered.slice(0, 60);
   var html = '<div class="comp-check-head"><span>' +
+    escapeHtml(leagueLabel(state.compLeague)) + " — " +
     selected.length + " dari " + filtered.length + " laga tampil di gambar &amp; caption</span>" +
     '<span><button type="button" id="compAll">Pilih awal</button> ' +
     '<button type="button" id="compNone">Kosongkan</button></span></div>' +
@@ -2885,7 +3230,21 @@ $("compType").addEventListener("change", function(){
   refresh();
 });
 $("compLeague").addEventListener("change", function(){
+  if(!this.value) return;
   state.compLeague = this.value;
+  state.compDate = "";
+  populateCompControls(true);
+  refresh();
+});
+$("compSearch").addEventListener("input", function(){
+  populateCompControls(false);
+});
+$("compSearch").addEventListener("keydown", function(e){
+  if(e.key !== "Enter") return;
+  e.preventDefault();
+  var first = compLeagueOptions(compSearchQuery())[0];
+  if(!first) return;
+  state.compLeague = first.league;
   state.compDate = "";
   populateCompControls(true);
   refresh();
@@ -2902,235 +3261,466 @@ $("compLimit").addEventListener("change", function(){
   refresh();
 });
 
-
-/* ================= MODE KLASEMEN =================
-   Sumber utama: standing/list resmi Jalur (parameter d lalu lang).
-   Liga yang belum ada di sana (mis. Liga 1 Indonesia) memakai fallback
-   agregasi: baris klasemen typeId 1 dari analysis pertandingan terbaru
-   tiap tim, divalidasi aritmetikanya. Data tidak valid = tidak digambar. */
-var standingCache = null, standingCacheAt = 0, standingLoading = false;
-var analysisCache = {};
-
-function leagueMatches(league){
-  return (typeof allMatches !== "undefined" ? allMatches : []).filter(function(m){
-    return m.league === league;
+/* ================= KLASEMEN =================
+   Dua jalur data, dua-duanya divalidasi sebelum ditampilkan:
+   1. API klasemen resmi (standing/list) untuk liga besar:
+      Inggris, Spanyol, Italia, Jerman, Prancis, Jepang.
+      API ini hanya berisi teamId + angka, jadi nama/logo tim
+      dipetakan dari data pertandingan.
+   2. Liga lain (termasuk Indonesia: Liga 1 yang belum ada di
+      standing/list): tabel dirakit dari baris klasemen typeId 1
+      pada score/analysis laga-laga liga itu, satu baris per tim.
+   Tabel ditolak (tidak digambar) bila peringkat tidak urut 1..N,
+   poin != 3*M + S, selisih gol tidak cocok, atau jumlah main
+   antar tim terpaut jauh — pengaman dari data basi. */
+var OFFICIAL_STANDINGS = [
+  { leagueId: "36", name: "Inggris: Liga Primer" },
+  { leagueId: "31", name: "Spanyol: La Liga" },
+  { leagueId: "34", name: "Italia: Serie A" },
+  { leagueId: "8",  name: "Jerman: Bundesliga" },
+  { leagueId: "11", name: "Prancis: Ligue 1" },
+  { leagueId: "25", name: "Jepang: J1 League" }
+];
+function standLeagueOptions(){
+  var opts = [{ key: "agg:1122", leagueId: "1122", name: "Indonesia: Liga 1",
+    label: "🇮🇩 Indonesia: Liga 1", source: "agg", expectedTeams: 18 }];
+  var officialIds = {};
+  OFFICIAL_STANDINGS.forEach(function(o){
+    officialIds[o.leagueId] = true;
+    opts.push({ key: "api:" + o.leagueId, leagueId: o.leagueId, name: o.name, source: "api" });
   });
-}
-function leagueIdOf(league){
-  var ms = leagueMatches(league);
-  for(var i = 0; i < ms.length; i++) if(ms[i].leagueId) return String(ms[i].leagueId);
-  return "";
-}
-function teamDirectory(){
-  var dir = {};
-  (typeof allMatches !== "undefined" ? allMatches : []).forEach(function(m){
-    if(m.homeId && !dir[m.homeId]) dir[m.homeId] = { name: m.home, logo: m.homeLogo };
-    if(m.awayId && !dir[m.awayId]) dir[m.awayId] = { name: m.away, logo: m.awayLogo };
-    if(m.homeId && !dir[m.homeId].logo && m.homeLogo) dir[m.homeId].logo = m.homeLogo;
-    if(m.awayId && !dir[m.awayId].logo && m.awayLogo) dir[m.awayId].logo = m.awayLogo;
-  });
-  return dir;
-}
-function validStandingRow(r){
-  if(!r) return false;
-  var main = +r.main, w = +r.win, d = +r.draw, l = +r.lose, pts = +r.pts;
-  return main > 0 && +r.rank > 0 && (w + d + l) === main && pts === 3 * w + d + (+r.addPts || 0);
-}
-function fetchStandingList(){
-  if(standingCache && Date.now() - standingCacheAt < 10 * 60 * 1000)
-    return Promise.resolve(standingCache);
-  return apiFetch(API_BASE + "/standing/list?d=idn.score808pro.st&lang=4", false)
-    .then(function(json){
-      standingCache = (json && json.footballStandings) || [];
-      standingCacheAt = Date.now();
-      return standingCache;
+  if(typeof allMatches !== "undefined" && allMatches.length){
+    var byLeague = {};
+    allMatches.forEach(function(m){
+      if(!m.leagueId || m.leagueId === "1122" || officialIds[m.leagueId]) return;
+      if(!byLeague[m.leagueId]) byLeague[m.leagueId] = { name: m.league, count: 0 };
+      byLeague[m.leagueId].count++;
     });
-}
-function fetchAnalysis(matchId){
-  if(analysisCache[matchId]) return Promise.resolve(analysisCache[matchId]);
-  return apiFetch(API_BASE + "/score/analysis?lang=4&matchId=" + encodeURIComponent(matchId), false)
-    .then(function(json){ analysisCache[matchId] = json; return json; })
-    .catch(function(){ return null; });
-}
-/* Nama/logo tim dari analysis satu laga liga ini (teams[] berisi banyak tim). */
-function enrichDirectory(league, dir){
-  var ms = leagueMatches(league).filter(function(m){ return m.id; });
-  if(!ms.length) return Promise.resolve(dir);
-  ms.sort(function(a, b){ return (b.timeMs || 0) - (a.timeMs || 0); });
-  return fetchAnalysis(ms[0].id).then(function(json){
-    ((json && json.teams) || []).forEach(function(t){
-      var id = String(t.id);
-      if(!dir[id]) dir[id] = { name: clean(t.name), logo: fixLogoUrl(t.logo || "") };
-      else {
-        if(!dir[id].name) dir[id].name = clean(t.name);
-        if(!dir[id].logo) dir[id].logo = fixLogoUrl(t.logo || "");
+    Object.keys(byLeague)
+      .filter(function(id){ return byLeague[id].count >= 2; })
+      .sort(function(a, b){
+        return compareLeagueAZ(byLeague[a].name, byLeague[b].name);
+      })
+      .slice(0, 200)
+      .forEach(function(id){
+        opts.push({ key: "agg:" + id, leagueId: id, name: byLeague[id].name,
+          source: "agg", count: byLeague[id].count });
+      });
+    /* Nama liga resmi mengikuti nama di data pertandingan bila ada. */
+    opts.forEach(function(o){
+      for(var i = 0; i < allMatches.length; i++){
+        if(allMatches[i].leagueId === o.leagueId){ o.name = allMatches[i].league; break; }
       }
-    });
-    return dir;
-  });
-}
-function standingsFromOfficial(league){
-  var lid = leagueIdOf(league);
-  if(!lid) return Promise.resolve(null);
-  return fetchStandingList().then(function(rows){
-    var groups = {};
-    rows.forEach(function(r){
-      if(String(r.leagueId) !== lid) return;
-      var key = r.subLeagueId + "|" + (r.grouping || "");
-      (groups[key] = groups[key] || []).push(r);
-    });
-    var keys = Object.keys(groups);
-    if(!keys.length) return null;
-    keys.sort(function(a, b){ return groups[b].length - groups[a].length; });
-    var group = groups[keys[0]];
-    var mapped = group.map(function(r){
-      return { teamId: String(r.teamId), rank: +r.rank,
-        main: +r.win + +r.draw + +r.lose, win: +r.win, draw: +r.draw,
-        lose: +r.lose, diff: +r.diff, pts: +r.pts, addPts: 0 };
-    });
-    if(mapped.length < 4 || !mapped.every(validStandingRow)) return null;
-    var ranks = mapped.map(function(r){ return r.rank; }).sort(function(a, b){ return a - b; });
-    for(var i = 0; i < ranks.length; i++) if(ranks[i] !== i + 1) return null;
-    mapped.sort(function(a, b){ return a.rank - b.rank; });
-    return { rows: mapped, source: "official" };
-  }).catch(function(){ return null; });
-}
-function standingsFromAggregation(league){
-  var ms = leagueMatches(league).filter(function(m){ return m.id; });
-  var latestByTeam = {};
-  ms.forEach(function(m){
-    [m.homeId, m.awayId].forEach(function(id){
-      if(!id) return;
-      if(!latestByTeam[id] || (m.timeMs || 0) > (latestByTeam[id].timeMs || 0))
-        latestByTeam[id] = m;
-    });
-  });
-  var teamIds = Object.keys(latestByTeam);
-  if(teamIds.length < 4) return Promise.resolve(null);
-  var matchIds = {};
-  teamIds.forEach(function(id){ matchIds[latestByTeam[id].id] = true; });
-  var ids = Object.keys(matchIds);
-  var results = {}, idx = 0;
-  function worker(){
-    if(idx >= ids.length) return Promise.resolve();
-    var id = ids[idx++];
-    return fetchAnalysis(id).then(function(json){
-      results[id] = json;
-      return worker();
     });
   }
-  var workers = [];
-  for(var i = 0; i < Math.min(6, ids.length); i++) workers.push(worker());
-  return Promise.all(workers).then(function(){
-    var rows = [], seenRank = {};
-    teamIds.forEach(function(teamId){
-      var json = results[latestByTeam[teamId].id];
-      var list = (json && json.leagueStandings) || [];
-      var r = null;
-      list.forEach(function(x){
-        if(String(x.teamId) === String(teamId) && x.typeId === 1) r = x;
-      });
-      if(!r) return;
-      var row = { teamId: String(teamId), rank: +r.rank, main: +r.totalCount,
-        win: +r.winCount, draw: +r.drawCount, lose: +r.loseCount,
-        diff: +r.goalDifference, pts: +r.integral, addPts: +r.totalAddScore || 0 };
-      if(validStandingRow(row) && !seenRank[row.rank]){
-        seenRank[row.rank] = true;
-        rows.push(row);
-      }
+  /* Semua pilihan klasemen urut A-Z dengan Indonesia di paling atas. */
+  opts.sort(compareLeagueAZ);
+  return opts;
+}
+function standOption(){
+  var opts = standLeagueOptions();
+  for(var i = 0; i < opts.length; i++) if(opts[i].key === state.standKey) return opts[i];
+  return opts[0];
+}
+function standLeagueName(){
+  if(state.standData && state.standData.key === state.standKey && state.standData.leagueName)
+    return state.standData.leagueName;
+  return standOption().name;
+}
+/* Barisan ikon liga + pencarian nama liga. Indonesia: Liga 1 selalu
+   pilihan pertama (agg:1122) walau belum termuat dari API — daftar
+   ikon tidak diambil dari standing/list yang memang tidak berisi
+   Indonesia. Logo liga dipakai dari data pertandingan bila ada,
+   badge inisial/flag jadi cadangan bila logo gagal dimuat. */
+var STAND_BADGES = {
+  "1122": { text: "ID", cls: " id", alias: "indonesia liga 1 bri super league",
+    logo: "https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/1k2xdqpwxv2x.png" },
+  "36": { text: "PL", color: "#3d195b", alias: "inggris premier league liga primer epl england",
+    logo: "https://cfcdn.aifvfjuf56juh.cfd/zqwin007/Image/league_match/images/164577482086.png" },
+  "31": { text: "LL", color: "#e4572e", alias: "spanyol la liga spain" },
+  "34": { text: "SA", color: "#0f766e", alias: "italia serie a italy" },
+  "8":  { text: "BUN", color: "#d20515", alias: "jerman bundesliga germany" },
+  "11": { text: "L1", color: "#1e3a8a", alias: "prancis ligue 1 france" },
+  "25": { text: "J1", color: "#b91c1c", alias: "jepang j1 league j-league japan" }
+};
+function standLeagueLogo(leagueId){
+  if(typeof allMatches !== "undefined"){
+    for(var i = 0; i < allMatches.length; i++)
+      if(allMatches[i].leagueId === leagueId && allMatches[i].leagueLogo)
+        return allMatches[i].leagueLogo;
+  }
+  var b = STAND_BADGES[leagueId];
+  return b && b.logo ? b.logo : "";
+}
+function standBadgeHtml(opt){
+  var b = STAND_BADGES[opt.leagueId] || {};
+  var text = b.text || String(opt.name).split(":").pop().trim().split(/\s+/)
+    .slice(0, 2).map(function(w){ return w.charAt(0); }).join("").toUpperCase();
+  var logo = standLeagueLogo(opt.leagueId);
+  return '<span class="stand-badge' + (b.cls || "") + '"' +
+    (b.color ? ' style="color:' + b.color + '"' : "") + '>' + escapeHtml(text) +
+    (logo ? '<img src="' + escapeHtml(logo) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+    "</span>";
+}
+function standSearchQuery(){
+  var el = $("standSearch");
+  return el ? el.value.trim().toLowerCase() : "";
+}
+function standFilteredOptions(){
+  var opts = standLeagueOptions();
+  var q = standSearchQuery();
+  if(!q){
+    /* Ikon cepat: Indonesia + liga besar, urut A-Z. Daftar lengkap
+       A-Z berbendera ada di dropdown Kompetisi di bawahnya. */
+    var fav = opts.filter(function(o){
+      return o.key === "agg:1122" || o.source === "api";
+    }).sort(compareLeagueAZ);
+    return { all: opts, shown: fav.slice(0, 7), filtered: null };
+  }
+  var filtered = opts.filter(function(o){
+    if(matchesLeagueQuery(o.name, q)) return true;
+    var b = STAND_BADGES[o.leagueId] || {};
+    var hay = normSearch((b.alias || "") + " " + o.name);
+    return normSearch(q).split(" ").every(function(w){
+      return hay.indexOf(w) !== -1;
     });
-    if(rows.length < 4) return null;
-    rows.sort(function(a, b){ return a.rank - b.rank; });
-    for(var ri = 0; ri < rows.length; ri++)
-      if(rows[ri].rank !== ri + 1) return null;
-    var mains = rows.map(function(r){ return r.main; });
-    if(Math.max.apply(null, mains) - Math.min.apply(null, mains) > 2) return null;
-    rows.sort(function(a, b){ return a.rank - b.rank; });
-    return { rows: rows, source: "aggregation" };
-  });
+  }).sort(compareLeagueAZ);
+  return { all: opts, shown: filtered.slice(0, 14), filtered: filtered };
 }
-function standingsLeagueOptions(){
-  var counts = {};
-  (typeof allMatches !== "undefined" ? allMatches : []).forEach(function(m){
-    counts[m.league] = (counts[m.league] || 0) + 1;
-  });
-  return Object.keys(counts).map(function(league){
-    return { league: league, count: counts[league] };
-  }).sort(function(a, b){
-    var aId = /indonesia|liga 1/i.test(a.league) ? 0 : 1;
-    var bId = /indonesia|liga 1/i.test(b.league) ? 0 : 1;
-    if(aId !== bId) return aId - bId;
-    if(b.count !== a.count) return b.count - a.count;
-    return a.league.localeCompare(b.league);
-  });
-}
-function populateStandingsControls(){
+function populateStandControls(){
   var sel = $("standLeague");
   if(!sel) return;
-  var options = standingsLeagueOptions();
-  if(!options.some(function(o){ return /indonesia/i.test(o.league); }))
-    options.unshift({ league: "Indonesia: Liga 1", count: 0 });
-  var q = (($("standSearch") || {}).value || "").trim().toLowerCase();
-  if(q) options = options.filter(function(o){
-    return o.league.toLowerCase().indexOf(q) !== -1; });
-  if(!options.length){
-    sel.innerHTML = '<option value="">Liga tidak ditemukan, coba kata lain…</option>';
+  var res = standFilteredOptions();
+  var opts = res.all;
+  if(!opts.some(function(o){ return o.key === state.standKey; })) state.standKey = opts[0].key;
+  var dropOpts = res.filtered || opts;
+  sel.innerHTML = dropOpts.length
+    ? groupedLeagueOptionsHtml(dropOpts,
+        function(o){ return o.key; },
+        function(o){ return o.source === "api" ? " — API klasemen" : ""; },
+        state.standKey)
+    : '<option value="">Tidak ada kompetisi yang cocok…</option>';
+  if(dropOpts.some(function(o){ return o.key === state.standKey; }))
+    sel.value = state.standKey;
+  var icons = $("standLeagueIcons");
+  if(icons){
+    icons.innerHTML = res.shown.map(function(o){
+      var active = o.key === state.standKey;
+      return '<button class="stand-icon' + (active ? " active" : "") + '" type="button"' +
+        ' data-stand-key="' + escapeHtml(o.key) + '" aria-pressed="' + (active ? "true" : "false") + '"' +
+        ' title="' + escapeHtml(leagueLabel(o.name)) + '">' + standBadgeHtml(o) +
+        '<span class="stand-icon-label">' + escapeHtml(leagueLabel(o.name)) + "</span></button>";
+    }).join("");
+  }
+  var noRes = $("standNoResult");
+  if(noRes) noRes.classList.toggle("show", !!(res.filtered && !res.filtered.length));
+}
+function selectStandLeague(key){
+  if(!key) return;
+  state.standKey = key;
+  populateStandControls();
+  ensureStandings(false);
+}
+function teamInfoMap(){
+  var map = {};
+  if(typeof allMatches !== "undefined") allMatches.forEach(function(m){
+    if(m.homeId && !map[m.homeId]) map[m.homeId] = { name: m.home, logo: m.homeLogo };
+    if(m.awayId && !map[m.awayId]) map[m.awayId] = { name: m.away, logo: m.awayLogo };
+    if(m.homeId && !map[m.homeId].logo && m.homeLogo) map[m.homeId].logo = m.homeLogo;
+    if(m.awayId && !map[m.awayId].logo && m.awayLogo) map[m.awayId].logo = m.awayLogo;
+  });
+  return map;
+}
+function standDisplayRow(r, info){
+  var t = info[String(r.teamId)] || {};
+  return {
+    rank: r.rank, teamId: String(r.teamId),
+    name: t.name || r.name || ("Tim " + r.teamId),
+    logo: t.logo || r.logo || "",
+    played: r.played, w: r.w, d: r.d, l: r.l, gd: r.gd, pts: r.pts
+  };
+}
+function standRowsShown(){
+  if(!state.standData || !state.standData.rows) return [];
+  var info = teamInfoMap();
+  var rows = state.standData.rows.map(function(r){ return standDisplayRow(r, info); });
+  if(state.standLimit > 0) return rows.slice(0, state.standLimit);
+  if(state.standLimit < 0) return rows.slice(state.standLimit);
+  return rows;
+}
+function validateStandRows(rows, opt){
+  if(!rows || rows.length < 6) return "jumlah tim terlalu sedikit";
+  if(opt && opt.expectedTeams && rows.length < opt.expectedTeams)
+    return "baru " + rows.length + " dari " + opt.expectedTeams + " tim terbaca";
+  var sorted = rows.slice().sort(function(a, b){ return a.rank - b.rank; });
+  var minPlayed = Infinity, maxPlayed = 0;
+  for(var i = 0; i < sorted.length; i++){
+    var r = sorted[i];
+    if(r.rank !== i + 1) return "peringkat tidak lengkap (" + sorted.length + " tim terbaca)";
+    if(!(r.played > 0) || r.w + r.d + r.l !== r.played) return "jumlah main tidak konsisten";
+    if(r.pts !== 3 * r.w + r.d) return "poin tidak konsisten dengan menang/seri";
+    if(!isFinite(r.gd)) return "selisih gol tidak terbaca";
+    minPlayed = Math.min(minPlayed, r.played);
+    maxPlayed = Math.max(maxPlayed, r.played);
+    if(i > 0 && sorted[i - 1].pts < r.pts) return "urutan poin tidak masuk akal";
+  }
+  if(maxPlayed - minPlayed > 4)
+    return "jumlah main antar tim terpaut jauh (" + minPlayed + "–" + maxPlayed + "), data diduga basi";
+  return "";
+}
+function setStandStatus(text){
+  var el = $("standStatus");
+  if(el) el.textContent = text;
+}
+function standReadyStatus(data){
+  return "Klasemen " + leagueLabel(data.leagueName) + ": " + data.rows.length + " tim, " +
+    (data.source === "api" ? "dari API klasemen resmi" : "dirakit dari data klasemen API pertandingan") +
+    ", tervalidasi, dimuat pukul " + jakartaClock(data.fetchedAt) + " WIB.";
+}
+function ensureStandings(force){
+  var opt = standOption();
+  state.standKey = opt.key;
+  if(force){
+    delete state.standCache[opt.key];
+    if(opt.source === "api") state.standingApi = null;
+  }
+  var cached = state.standCache[opt.key];
+  if(cached){
+    state.standData = cached;
+    setStandStatus(standReadyStatus(cached));
+    refresh();
     return;
   }
-  if(!options.some(function(o){ return o.league === state.standLeague; }))
-    state.standLeague = options[0].league;
-  sel.innerHTML = options.map(function(o){
-    return '<option value="' + escapeHtml(o.league) + '"' +
-      (o.league === state.standLeague ? " selected" : "") + '>' +
-      escapeHtml(o.league) + " (" + o.count + " laga)</option>";
-  }).join("");
-}
-function loadStandings(){
-  if(standingLoading || !state.standLeague) return;
-  standingLoading = true;
-  state.standStatus = "Memuat klasemen " + state.standLeague + "…";
-  state.standRows = null; state.standSource = "";
+  /* Klasemen rakitan (termasuk Indonesia: Liga 1) mengambil sendiri
+     laga liganya, jadi tidak menunggu daftar pertandingan termuat
+     dan tidak ikut gagal bila daftar itu gagal/kosong. */
+  state.standInflight = state.standInflight || {};
+  if(state.standInflight[opt.key]){
+    state.standData = { key: opt.key, leagueName: opt.name, rows: null, loading: true,
+      error: "", source: opt.source };
+    setStandStatus("Memuat klasemen " + opt.name + "…");
+    refresh();
+    return;
+  }
+  state.standInflight[opt.key] = true;
+  state.standData = { key: opt.key, leagueName: opt.name, rows: null, loading: true,
+    error: "", source: opt.source };
+  setStandStatus("Memuat klasemen " + opt.name + "…");
   refresh();
-  var league = state.standLeague;
-  standingsFromOfficial(league).then(function(result){
-    if(result) return result;
-    return standingsFromAggregation(league);
-  }).then(function(result){
-    if(league !== state.standLeague){ standingLoading = false; return; }
-    if(!result){
-      standingLoading = false;
-      state.standRows = [];
-      state.standStatus = "Data klasemen " + league + " belum tersedia atau tidak konsisten di API, jadi tabel tidak digambar. Coba kompetisi lain atau muat ulang daftar pertandingan.";
+  var job = opt.source === "api" ? fetchOfficialStandings(opt) : fetchAggregatedStandings(opt);
+  job.then(function(rows){
+    delete state.standInflight[opt.key];
+    var err = validateStandRows(rows, opt);
+    if(err) throw new Error("data klasemen tidak lolos validasi: " + err);
+    rows.sort(function(a, b){ return a.rank - b.rank; });
+    var data = { key: opt.key, leagueName: opt.name, rows: rows, source: opt.source,
+      fetchedAt: Date.now(), loading: false, error: "" };
+    state.standCache[opt.key] = data;
+    if(state.standKey === opt.key){
+      state.standData = data;
+      setStandStatus(standReadyStatus(data));
       refresh();
-      return;
     }
-    return enrichDirectory(league, teamDirectory()).then(function(dir){
-      standingLoading = false;
-      result.rows.forEach(function(r){
-        var t = dir[r.teamId] || {};
-        r.name = t.name || ("Tim " + r.teamId);
-        r.logo = t.logo || "";
-      });
-      state.standRows = result.rows;
-      state.standSource = result.source;
-      state.standStatus = result.source === "official"
-        ? "Sumber: API klasemen resmi (standing/list), " + result.rows.length + " tim."
-        : "Sumber: agregasi data pertandingan terbaru tiap tim (liga ini belum ada di API klasemen resmi), " + result.rows.length + " tim tervalidasi.";
-      refresh();
-    });
-  }).catch(function(){
-    standingLoading = false;
-    state.standRows = [];
-    state.standStatus = "Gagal memuat klasemen dari API. Cek koneksi lalu coba lagi.";
+  }).catch(function(err){
+    if(state.standInflight) delete state.standInflight[opt.key];
+    if(state.standKey !== opt.key) return;
+    state.standData = { key: opt.key, leagueName: opt.name, rows: null, loading: false,
+      source: opt.source,
+      error: "Klasemen " + opt.name + " belum bisa ditampilkan: " + err.message +
+        ". Coba Muat Ulang Klasemen, atau pilih kompetisi lain." };
+    setStandStatus(state.standData.error);
     refresh();
   });
 }
-function standShownRows(){
-  var rows = state.standRows || [];
-  if(state.standLimit === "top5") return rows.slice(0, 5);
-  if(state.standLimit === "top10") return rows.slice(0, 10);
-  if(state.standLimit === "bottom5") return rows.slice(-5);
-  return rows;
+function fetchOfficialStandings(opt){
+  var load = state.standingApi
+    ? Promise.resolve(state.standingApi)
+    : apiFetch(API_BASE + "/standing/list?d=idn.score808pro.st&lang=4", false)
+        .then(function(json){ state.standingApi = json; return json; });
+  return load.then(function(json){
+    var names = {};
+    (Array.isArray(json.footballTeams) ? json.footballTeams : []).forEach(function(t){
+      if(t && t.id != null) names[String(t.id)] = clean(t.name);
+    });
+    var rows = (Array.isArray(json.footballStandings) ? json.footballStandings : [])
+      .filter(function(r){ return String(r.leagueId) === opt.leagueId; })
+      .map(function(r){
+        return {
+          rank: Number(r.rank), teamId: String(r.teamId),
+          name: names[String(r.teamId)] || "", logo: "",
+          played: Number(r.win) + Number(r.draw) + Number(r.lose),
+          w: Number(r.win), d: Number(r.draw), l: Number(r.lose),
+          gd: Number(r.diff), pts: Number(r.pts)
+        };
+      });
+    if(!rows.length) throw new Error("liga ini tidak ada di API klasemen resmi");
+    return rows;
+  });
+}
+/* Laga benih untuk klasemen rakitan. Dulu hanya mengandalkan daftar
+   pertandingan yang sudah termuat (allMatches): bila daftar itu belum
+   dimuat, gagal, atau jendela tanggalnya tidak menutup satu putaran
+   liga, tabel Indonesia: Liga 1 tidak pernah muncul. Sekarang tab
+   Klasemen mengambil sendiri laga liganya dari merge/schedules +
+   score/schedules sepekan ke belakang/depan. */
+function standSeedMatches(opt){
+  var local = (typeof allMatches !== "undefined" ? allMatches : [])
+    .filter(function(m){ return m.leagueId === opt.leagueId; });
+  var teams = {};
+  local.forEach(function(m){ teams[m.homeId] = true; teams[m.awayId] = true; });
+  if(local.length >= 6 && Object.keys(teams).length >= 12)
+    return Promise.resolve(local);
+  var jobs = [];
+  jobs.push(apiFetch(API_BASE + "/merge/schedules?d=idn.tigoals246.com&lang=4", false)
+    .then(function(json){ var out = []; collectMatches(json, out, 0); return out; })
+    .catch(function(){ return []; }));
+  for(var off = -7; off <= 7; off++) jobs.push(fetchDayMatches(off));
+  return Promise.all(jobs).then(function(results){
+    var seen = {}, merged = [];
+    local.concat.apply(local, results).forEach(function(m){
+      if(!m || m.leagueId !== opt.leagueId || !m.id) return;
+      if(seen[m.id]) return;
+      seen[m.id] = true; merged.push(m);
+    });
+    return merged;
+  });
+}
+function fetchAggregatedStandings(opt){
+  return standSeedMatches(opt).then(function(seed){
+    var now = Date.now();
+    var matches = seed.slice()
+      .sort(function(a, b){ return Math.abs(a.timeMs - now) - Math.abs(b.timeMs - now); });
+    if(matches.length < 2)
+      throw new Error("laga " + opt.name + " tidak ditemukan di API sepekan ini untuk merakit tabel");
+    /* Pilih laga yang menutup tim terbanyak yang belum ter-cover. */
+    var covered = {}, picked = [];
+    while(picked.length < 12){
+      var best = null, bestGain = 0;
+      matches.forEach(function(m){
+        if(picked.indexOf(m) !== -1) return;
+        var gain = (covered[m.homeId] ? 0 : 1) + (covered[m.awayId] ? 0 : 1);
+        if(gain > bestGain){ bestGain = gain; best = m; }
+      });
+      if(!best || !bestGain) break;
+      picked.push(best);
+      covered[best.homeId] = true; covered[best.awayId] = true;
+    }
+    var teamInfo = {}, candidates = [], fetched = {}, pool = {};
+    function collect(json){
+      if(!json) return;
+      (Array.isArray(json.teams) ? json.teams : []).forEach(function(t){
+        if(t && t.id != null && !teamInfo[String(t.id)])
+          teamInfo[String(t.id)] = { name: clean(t.name), logo: fixLogoUrl(t.logo || "") };
+      });
+      (Array.isArray(json.leagueStandings) ? json.leagueStandings : [])
+        .forEach(function(r){
+          if(r && r.typeId === 1 && String(r.leagueId) === opt.leagueId)
+            candidates.push(r);
+        });
+      ["homeLastMatches", "awayLastMatches"].forEach(function(k){
+        (Array.isArray(json[k]) ? json[k] : []).forEach(function(m){
+          if(m && String(m.leagueId) === opt.leagueId && m.matchId != null && !fetched[String(m.matchId)])
+            pool[String(m.matchId)] = { id: String(m.matchId),
+              homeId: String(m.homeId), awayId: String(m.awayId),
+              timeMs: matchTimeMs(m) };
+        });
+      });
+    }
+    function fetchBatch(list){
+      return Promise.all(list.map(function(m){
+        fetched[m.id] = true;
+        return apiFetch(API_BASE + "/score/analysis?lang=4&matchId=" + encodeURIComponent(m.id), false)
+          .then(collect).catch(function(){ return null; });
+      }));
+    }
+    /* Bila laga sepekan belum menutup cukup tim, susul lewat laga
+       terakhir tim-tim itu (paling baru dulu). Snapshot lama yang
+       basi tetap ditolak validasi jumlah main di ensureStandings. */
+    function chain(round){
+      var cov = {};
+      candidates.forEach(function(r){ cov[String(r.teamId)] = true; });
+      if(Object.keys(cov).length >= 12 || round >= 2) return Promise.resolve();
+      var picks = [], cov2 = {};
+      Object.keys(cov).forEach(function(id){ cov2[id] = true; });
+      while(picks.length < 6){
+        var best = null, bestGain = 0, bestTime = -1;
+        Object.keys(pool).forEach(function(id){
+          var m = pool[id];
+          if(fetched[m.id] || picks.indexOf(m) !== -1) return;
+          var gain = (cov2[m.homeId] ? 0 : 1) + (cov2[m.awayId] ? 0 : 1);
+          if(gain > bestGain || (gain === bestGain && gain > 0 && m.timeMs > bestTime)){
+            bestGain = gain; bestTime = m.timeMs; best = m;
+          }
+        });
+        if(!best || !bestGain) break;
+        picks.push(best);
+        cov2[best.homeId] = true; cov2[best.awayId] = true;
+      }
+      if(!picks.length) return Promise.resolve();
+      return fetchBatch(picks).then(function(){ return chain(round + 1); });
+    }
+    return fetchBatch(picked).then(function(){ return chain(0); }).then(function(){
+      if(!candidates.length)
+        throw new Error("API pertandingan tidak menyediakan data klasemen untuk liga ini");
+      /* Satu musim + sub-liga yang paling banyak muncul saja. */
+      function modeOf(field){
+        var counts = {}, best = null, bestN = 0;
+        candidates.forEach(function(r){
+          var k = String(r[field]);
+          counts[k] = (counts[k] || 0) + 1;
+          if(counts[k] > bestN){ bestN = counts[k]; best = k; }
+        });
+        return best;
+      }
+      var season = modeOf("season"), sub = modeOf("subLeagueId");
+      var byTeam = {};
+      candidates.forEach(function(r){
+        if(String(r.season) !== season || String(r.subLeagueId) !== sub) return;
+        var id = String(r.teamId);
+        /* Laga lama bisa membawa snapshot klasemen sebelum laga itu:
+           ambil baris dengan jumlah main terbanyak (lalu poin terbanyak). */
+        var prev = byTeam[id];
+        if(prev && (prev.played > Number(r.totalCount) ||
+          (prev.played === Number(r.totalCount) && prev.pts >= Number(r.integral)))) return;
+        var info = teamInfo[id] || {};
+        byTeam[id] = {
+          rank: Number(r.rank), teamId: id,
+          name: info.name || "", logo: info.logo || "",
+          played: Number(r.totalCount),
+          w: Number(r.winCount), d: Number(r.drawCount), l: Number(r.loseCount),
+          gd: Number(r.goalDifference), pts: Number(r.integral),
+          gf: Number(r.getScore), ga: Number(r.loseScore)
+        };
+      });
+      var rows = Object.keys(byTeam).map(function(id){ return byTeam[id]; });
+      rows.forEach(function(r){
+        if(isFinite(r.gf) && isFinite(r.ga) && r.gf - r.ga !== r.gd)
+          throw new Error("selisih gol " + (r.name || r.teamId) + " tidak konsisten");
+      });
+      /* Field rank dari analysis tidak konsisten antar laga (terbukti
+         duplikat di Liga 1), jadi peringkat diurutkan sendiri dari
+         poin, selisih gol, lalu gol memasukkan. */
+      rows.sort(function(a, b){
+        if(b.pts !== a.pts) return b.pts - a.pts;
+        if(b.gd !== a.gd) return b.gd - a.gd;
+        if((b.gf || 0) !== (a.gf || 0)) return (b.gf || 0) - (a.gf || 0);
+        return String(a.name).localeCompare(String(b.name));
+      });
+      rows.forEach(function(r, i){ r.rank = i + 1; });
+      return rows;
+    });
+  });
+}
+/* --- gambar tabel klasemen --- */
+function wrapCanvasText(c, text, maxW){
+  var words = String(text).split(" "), lines = [], cur = "";
+  words.forEach(function(w){
+    var test = cur ? cur + " " + w : w;
+    if(c.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if(cur) lines.push(cur);
+  return lines.slice(0, 4);
 }
 function drawStandings(){
   var th = THEMES[state.theme];
@@ -3140,12 +3730,13 @@ function drawStandings(){
   var landscape = W > H;
   var v = Math.min(W, H) / 1080;
   var c = ctx;
-  var rows = standShownRows();
-  var hiddenRows = 0;
-  var league = state.standLeague || "Football";
+  var rows = standRowsShown();
+  var league = standLeagueName();
+  var data = state.standData;
   c.clearRect(0, 0, W, H);
   c.textAlign = "center"; c.textBaseline = "middle";
   drawBackground(c, W, H, th, v);
+
   var margin = W * (landscape ? 0.05 : 0.065);
   var topY = (landscape ? 58 : 70) * v;
 
@@ -3156,140 +3747,168 @@ function drawStandings(){
   c.fillStyle = "rgba(255,255,255,.92)";
   drawSpacedTextLeft(c, state.lang === "id" ? "KLASEMEN SEMENTARA" : "LEAGUE TABLE",
     margin + 22 * v, topY + 1 * v, 4 * v);
-  var modeLabel = state.lang === "id" ? "KLASEMEN" : "STANDINGS";
+
+  var modeLabel = state.lang === "id" ? "KLASEMEN" : "TABLE";
   c.font = "800 " + 25 * v + "px " + SANS;
   var modeW = c.measureText(modeLabel).width + 44 * v, modeH = 46 * v;
   c.fillStyle = th.accent;
   roundRect(c, W - margin - modeW, topY - modeH / 2, modeW, modeH, modeH / 2); c.fill();
-  c.textAlign = "center"; c.fillStyle = "#1a1402";
+  c.textAlign = "center";
+  c.fillStyle = "#1a1402";
   c.fillText(modeLabel, W - margin - modeW / 2, topY + 1 * v);
+
   c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1.5 * v;
   c.beginPath(); c.moveTo(margin, topY + 42 * v); c.lineTo(W - margin, topY + 42 * v); c.stroke();
 
   var titleY = topY + (landscape ? 92 : 108) * v;
-  var leaguePx = fitFont(c, league.toUpperCase(), W - margin * 2,
-    (landscape ? 72 : 80) * v, "700", COND);
+  var leaguePx = fitFont(c, league.toUpperCase(), W - margin * 2, (landscape ? 72 : 80) * v, "700", COND);
   c.font = "700 " + leaguePx + "px " + COND;
   c.fillStyle = "#ffffff";
   c.fillText(truncateText(c, league.toUpperCase(), W - margin * 2), W / 2, titleY);
   c.fillStyle = th.accent;
   roundRect(c, W / 2 - 34 * v, titleY + leaguePx * 0.62, 68 * v, 5 * v, 3 * v); c.fill();
-  var dateLabel = dateParts(jakartaDateStr(0), state.lang).full;
-  c.font = "700 " + 28 * v + "px " + SANS;
-  c.fillStyle = "rgba(255,255,255,.78)";
-  c.fillText(dateLabel, W / 2, titleY + leaguePx * 0.62 + 40 * v);
 
-  var rowsTop = titleY + leaguePx * 0.62 + 76 * v;
+  var dateLabel = dateParts(jakartaKey(Date.now()), state.lang).full;
+  var subText = (state.lang === "id" ? "Klasemen sementara" : "League table") +
+    (rows.length ? "  •  " + rows.length + (state.lang === "id" ? " tim" : " teams") : "") +
+    (dateLabel ? "  •  " + dateLabel : "");
+  var subY = titleY + leaguePx * 0.62 + 40 * v;
+  c.font = "700 " + 28 * v + "px " + SANS;
+  var subShown = truncateText(c, subText, W - margin * 2 - 60 * v);
+  var pillW = c.measureText(subShown).width + 60 * v, pillH = 54 * v;
+  c.fillStyle = "rgba(6,18,36,.62)";
+  roundRect(c, W / 2 - pillW / 2, subY - pillH / 2, pillW, pillH, pillH / 2); c.fill();
+  c.strokeStyle = hexA(th.accent, 0.42); c.lineWidth = 1.5 * v;
+  roundRect(c, W / 2 - pillW / 2, subY - pillH / 2, pillW, pillH, pillH / 2); c.stroke();
+  c.fillStyle = "rgba(255,255,255,.94)";
+  c.fillText(subShown, W / 2, subY + 1 * v);
+
+  var tableTop = subY + 48 * v;
   var footY = H - (landscape ? 70 : 84) * v;
-  var rowsBottom = footY - 94 * v;
-  var areaH = Math.max(120 * v, rowsBottom - rowsTop);
+  var tableBottom = footY - 94 * v;
+  var areaH = Math.max(140 * v, tableBottom - tableTop);
+  var tableW = W - margin * 2;
 
   if(!rows.length){
-    var boxW = Math.min(W - margin * 2, 780 * v), boxH = 230 * v;
-    var boxX = W / 2 - boxW / 2, boxY = rowsTop + areaH / 2 - boxH / 2;
+    var boxW = Math.min(tableW, 820 * v), boxH = 240 * v;
+    var boxX = W / 2 - boxW / 2, boxY = tableTop + areaH / 2 - boxH / 2;
     c.fillStyle = "rgba(6,18,36,.72)";
     roundRect(c, boxX, boxY, boxW, boxH, 26 * v); c.fill();
     c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 1.5 * v;
     roundRect(c, boxX, boxY, boxW, boxH, 26 * v); c.stroke();
     c.font = "700 " + 40 * v + "px " + COND;
     c.fillStyle = "#ffffff";
-    c.fillText(state.standRows === null
+    c.fillText(data && data.loading
       ? (state.lang === "id" ? "MEMUAT KLASEMEN…" : "LOADING TABLE…")
-      : (state.lang === "id" ? "KLASEMEN BELUM TERSEDIA" : "TABLE NOT AVAILABLE"),
-      W / 2, boxY + boxH / 2 - 34 * v);
-    c.font = "500 " + 26 * v + "px " + SANS;
-    c.fillStyle = "rgba(255,255,255,.72)";
-    var msg = state.lang === "id"
-      ? "Pilih kompetisi di panel kiri, datanya dimuat otomatis."
-      : "Pick a competition, the table loads automatically.";
-    c.fillText(truncateText(c, msg, boxW - 60 * v), W / 2, boxY + boxH / 2 + 30 * v);
+      : (state.lang === "id" ? "KLASEMEN BELUM TERSEDIA" : "TABLE UNAVAILABLE"),
+      W / 2, boxY + 58 * v);
+    c.font = "500 " + 25 * v + "px " + SANS;
+    c.fillStyle = "rgba(255,255,255,.75)";
+    var msg = data && data.error ? data.error
+      : (state.lang === "id"
+          ? "Pilih kompetisi di panel kiri untuk membuat gambar klasemen."
+          : "Pick a competition to build the table image.");
+    wrapCanvasText(c, msg, boxW - 70 * v).forEach(function(line, i){
+      c.fillText(line, W / 2, boxY + 112 * v + i * 34 * v);
+    });
   } else {
-    var tableW = W - margin * 2;
-    var headH = Math.max(40 * v, Math.min(54 * v, areaH * 0.09));
-    var gap = 6 * v;
-    var maxRows = Math.max(4, Math.floor((areaH - headH) / (46 * v + gap)));
-    if(rows.length > maxRows){ hiddenRows = rows.length - maxRows; rows = rows.slice(0, maxRows); }
-    var rowH = Math.min((areaH - headH - gap * rows.length) / rows.length, 92 * v);
-    var totalH = headH + gap + rows.length * (rowH + gap) - gap;
-    var startY = rowsTop + Math.max(0, (areaH - totalH) / 2);
-    /* kolom: Pos | logo+Tim | Main M S K SG | Poin */
-    var colPos = margin + 52 * v;
-    var colPoin = margin + tableW - 62 * v;
-    var statsRight = colPoin - 78 * v;
-    var statW = 74 * v;
-    var colSG = statsRight - statW * 0.5;
-    var colK = colSG - statW, colS = colK - statW, colM = colS - statW, colMain = colM - statW;
-    var logoCx = margin + 128 * v;
-    var nameX = margin + 172 * v;
-    var nameW = Math.max(120 * v, colMain - statW / 2 - nameX - 14 * v);
+    var twoCol = landscape && rows.length > 10;
+    var perCol = twoCol ? Math.ceil(rows.length / 2) : rows.length;
+    var colGap = 26 * v;
+    var colW = twoCol ? (tableW - colGap) / 2 : tableW;
+    var headerH = 44 * v;
+    var rowH = Math.min((areaH - headerH) / perCol, 86 * v);
+    var totalH = headerH + rowH * perCol;
+    var startY = tableTop + Math.max(0, (areaH - totalH) / 2);
+    var cols = twoCol ? [rows.slice(0, perCol), rows.slice(perCol)] : [rows];
+    var labels = state.lang === "id"
+      ? ["#", "TIM", "Main", "M", "S", "K", "SG", "Poin"]
+      : ["#", "TEAM", "P", "W", "D", "L", "GD", "Pts"];
 
-    /* header tabel */
-    c.save();
-    c.fillStyle = "rgba(6,18,36,.78)";
-    roundRect(c, margin, startY, tableW, headH, 16 * v); c.fill();
-    c.strokeStyle = hexA(th.accent, 0.45); c.lineWidth = 1.5 * v;
-    roundRect(c, margin, startY, tableW, headH, 16 * v); c.stroke();
-    c.restore();
-    var headY = startY + headH / 2 + 1 * v;
-    var headPx = Math.min(27 * v, headH * 0.55);
-    c.font = "800 " + headPx + "px " + SANS;
-    c.fillStyle = th.accent;
-    c.textAlign = "center";
-    c.fillText(state.lang === "id" ? "POS" : "POS", colPos, headY);
-    c.textAlign = "left";
-    c.fillText(state.lang === "id" ? "TIM" : "TEAM", nameX, headY);
-    c.textAlign = "center";
-    var heads = state.lang === "id"
-      ? [[colMain, "MAIN"], [colM, "M"], [colS, "S"], [colK, "K"], [colSG, "SG"], [colPoin, "POIN"]]
-      : [[colMain, "P"], [colM, "W"], [colS, "D"], [colK, "L"], [colSG, "GD"], [colPoin, "PTS"]];
-    heads.forEach(function(hd){ c.fillText(hd[1], hd[0], headY); });
+    cols.forEach(function(colRows, ci){
+      var x0 = margin + ci * (colW + colGap);
+      var u = Math.min(v, colW / 940);
+      var pad = 16 * u;
+      var statW = 64 * u;
+      var statsX = x0 + colW - pad - statW * 6;
+      var rankX = x0 + pad + 24 * u;
+      var logoX = x0 + pad + 82 * u;
+      var nameX = x0 + pad + 118 * u;
+      var nameW = Math.max(80 * u, statsX - nameX - 12 * u);
 
-    rows.forEach(function(r, idx){
-      var y = startY + headH + gap + idx * (rowH + gap);
-      var cy = y + rowH / 2;
-      var leader = r.rank === 1;
+      /* panel tabel */
       c.save();
-      var rg = c.createLinearGradient(margin, y, margin, y + rowH);
-      rg.addColorStop(0, leader ? "rgba(38,44,18,.88)" : "rgba(13,32,58,.86)");
-      rg.addColorStop(1, "rgba(4,12,26,.90)");
-      c.fillStyle = rg;
-      roundRect(c, margin, y, tableW, rowH, 16 * v); c.fill();
-      c.strokeStyle = leader ? hexA(th.accent, 0.75) : "rgba(255,255,255,.12)";
-      c.lineWidth = 1.5 * v;
-      roundRect(c, margin, y, tableW, rowH, 16 * v); c.stroke();
-      if(leader){
-        c.fillStyle = th.accent;
-        roundRect(c, margin, y + rowH * 0.2, 5 * v, rowH * 0.6, 3 * v); c.fill();
-      }
+      c.shadowColor = "rgba(0,0,0,.32)"; c.shadowBlur = 20 * v; c.shadowOffsetY = 7 * v;
+      var pg = c.createLinearGradient(x0, startY, x0, startY + totalH);
+      pg.addColorStop(0, "rgba(13,32,58,.88)");
+      pg.addColorStop(1, "rgba(4,12,26,.92)");
+      c.fillStyle = pg;
+      roundRect(c, x0, startY, colW, totalH, 22 * v); c.fill();
+      c.shadowBlur = 0; c.shadowOffsetY = 0;
+      c.strokeStyle = "rgba(255,255,255,.13)"; c.lineWidth = 1.5 * v;
+      roundRect(c, x0, startY, colW, totalH, 22 * v); c.stroke();
       c.restore();
 
-      var numPx = Math.min(40 * v, rowH * 0.62);
+      /* header kolom */
+      var hy = startY + headerH / 2;
+      c.font = "800 " + Math.min(23 * u, headerH * 0.52) + "px " + SANS;
+      c.fillStyle = hexA(th.accent, 0.95);
       c.textAlign = "center";
-      c.font = "700 " + numPx + "px " + COND;
-      c.fillStyle = leader ? th.accent : "rgba(255,255,255,.92)";
-      c.fillText(String(r.rank), colPos, cy + 2 * v);
-
-      drawLogo(c, getCompLogo(r.logo), r.name, logoCx, cy,
-        Math.min(rowH * 0.38, 34 * v), th);
-
-      var namePx = fitFont(c, r.name.toUpperCase(), nameW,
-        Math.min(42 * v, rowH * 0.64), "700", COND);
-      c.font = "700 " + namePx + "px " + COND;
+      c.fillText(labels[0], rankX, hy + 1 * u);
       c.textAlign = "left";
-      c.fillStyle = "#ffffff";
-      c.fillText(truncateText(c, r.name.toUpperCase(), nameW), nameX, cy + 2 * v);
-
+      c.fillText(labels[1], nameX, hy + 1 * u);
       c.textAlign = "center";
-      c.font = "600 " + Math.min(34 * v, rowH * 0.55) + "px " + SANS;
-      c.fillStyle = "rgba(255,255,255,.86)";
-      c.fillText(String(r.main), colMain, cy + 2 * v);
-      c.fillText(String(r.win), colM, cy + 2 * v);
-      c.fillText(String(r.draw), colS, cy + 2 * v);
-      c.fillText(String(r.lose), colK, cy + 2 * v);
-      c.fillText((r.diff > 0 ? "+" : "") + r.diff, colSG, cy + 2 * v);
-      c.font = "800 " + Math.min(40 * v, rowH * 0.64) + "px " + SANS;
-      c.fillStyle = th.accent;
-      c.fillText(String(r.pts), colPoin, cy + 2 * v);
+      for(var s = 0; s < 6; s++)
+        c.fillText(labels[2 + s], statsX + statW * s + statW / 2, hy + 1 * u);
+      c.strokeStyle = hexA(th.accent, 0.35); c.lineWidth = 1.5 * v;
+      c.beginPath();
+      c.moveTo(x0 + pad, startY + headerH); c.lineTo(x0 + colW - pad, startY + headerH);
+      c.stroke();
+
+      colRows.forEach(function(r, i){
+        var y = startY + headerH + i * rowH;
+        var cy = y + rowH / 2;
+        if(r.rank === 1){
+          c.fillStyle = hexA(th.accent, 0.13);
+          roundRect(c, x0 + 6 * v, y + 3 * v, colW - 12 * v, rowH - 6 * v, 14 * v); c.fill();
+          c.fillStyle = th.accent;
+          roundRect(c, x0, y + rowH * 0.2, 5 * v, rowH * 0.6, 3 * v); c.fill();
+        } else if(i % 2 === 1){
+          c.fillStyle = "rgba(255,255,255,.035)";
+          c.fillRect(x0 + 6 * v, y, colW - 12 * v, rowH);
+        }
+        if(i > 0){
+          c.strokeStyle = "rgba(255,255,255,.06)"; c.lineWidth = 1 * v;
+          c.beginPath();
+          c.moveTo(x0 + pad, y); c.lineTo(x0 + colW - pad, y);
+          c.stroke();
+        }
+        var numPx = Math.min(30 * u, rowH * 0.58);
+        c.textAlign = "center";
+        c.font = "800 " + numPx + "px " + SANS;
+        c.fillStyle = r.rank === 1 ? th.accent : "rgba(255,255,255,.85)";
+        c.fillText(String(r.rank), rankX, cy + 1 * u);
+
+        drawLogo(c, getCompLogo(r.logo), r.name, logoX, cy,
+          Math.min(rowH * 0.38, 30 * u), th);
+
+        var namePx = Math.min(36 * u, rowH * 0.62);
+        var px = fitFont(c, r.name.toUpperCase(), nameW, namePx, "700", COND);
+        c.font = "700 " + px + "px " + COND;
+        c.textAlign = "left";
+        c.fillStyle = r.rank === 1 ? "#ffffff" : "rgba(255,255,255,.94)";
+        c.fillText(truncateText(c, r.name.toUpperCase(), nameW), nameX, cy + 2 * u);
+
+        var vals = [r.played, r.w, r.d, r.l,
+          (r.gd > 0 ? "+" + r.gd : String(r.gd)), r.pts];
+        c.textAlign = "center";
+        vals.forEach(function(val, s){
+          var isPts = s === 5;
+          c.font = (isPts ? "800 " : "600 ") + numPx + "px " + SANS;
+          c.fillStyle = isPts ? th.accent : "rgba(255,255,255,.82)";
+          c.fillText(String(val), statsX + statW * s + statW / 2, cy + 1 * u);
+        });
+      });
     });
   }
 
@@ -3298,9 +3917,8 @@ function drawStandings(){
   c.font = "600 " + 24 * v + "px " + SANS;
   c.fillStyle = "rgba(255,255,255,.55)";
   c.textAlign = "left";
-  c.fillText(hiddenRows > 0
-    ? (state.lang === "id" ? "+" + hiddenRows + " tim lainnya — ukuran Portrait untuk semua" : "+" + hiddenRows + " more teams — use Portrait size")
-    : (state.lang === "id" ? "Klasemen sementara" : "League standings"), margin, footY + 7 * v);
+  c.fillText(state.lang === "id" ? "Main · M · S · K · SG · Poin" : "P · W · D · L · GD · Pts",
+    margin, footY + 7 * v);
   c.font = "700 " + 40 * v + "px " + COND;
   c.fillStyle = th.accent;
   c.textAlign = "center";
@@ -3308,47 +3926,37 @@ function drawStandings(){
   drawWatermark(c, W, H, th, v, margin, footY);
   updateFileName(formData());
 }
-function standingsCaptions(){
+
+/* --- caption klasemen --- */
+function standCaptions(){
   var lang = state.lang;
-  var league = state.standLeague || "Football";
-  var rows = state.standRows || [];
+  var league = standLeagueName();
+  var rows = standRowsShown();
   var modeLabel = lang === "id" ? "Mode Klasemen" : "Standings Mode";
   if(!rows.length){
-    var empty = lang === "id"
-      ? "Muat daftar pertandingan, lalu pilih kompetisi di tab Klasemen. Caption akan terisi otomatis di sini."
-      : "Load the match list, then pick a competition in the Standings tab. The caption will appear here.";
+    var empty = state.standData && state.standData.loading
+      ? (lang === "id" ? "Memuat klasemen " + league + "… Caption akan terisi otomatis di sini."
+                      : "Loading the " + league + " table… The caption will appear here.")
+      : (lang === "id" ? "Klasemen " + league + " belum tersedia. Pilih kompetisi lain atau muat ulang klasemennya."
+                      : "The " + league + " table is not available yet. Pick another competition or reload.");
     setCaptionTexts(empty, empty, empty, empty, modeLabel);
     return;
   }
-  var dateLabel = dateParts(jakartaDateStr(0), lang).full;
-  var top5 = rows.slice(0, 5).map(function(r){
-    return r.rank + ". " + r.name + " — " + r.pts +
-      (lang === "id" ? " poin" : " pts") + " (" + r.main +
-      (lang === "id" ? " laga" : " played") + ")";
-  });
-  var indo = rows.filter(function(r){
-    return /indonesia|persib|persija|persebaya|arema|borneo|bali united|psm|persik|persita|madura|dewa|bhayangkara|psim|pss|persijap|garudayaksa|adhyaksa/i.test(r.name);
-  }).slice(0, 3);
-  var indoLines = indo.length && /indonesia|liga 1/i.test(league)
-    ? indo.map(function(r){
-        return r.name + " " + (lang === "id" ? "di peringkat " : "are ") +
-          r.rank + (lang === "id" ? " dengan " : " with ") + r.pts +
-          (lang === "id" ? " poin" : " points");
-      }).join(", ") + "."
-    : "";
-  var seed = league + "|klasemen|" + rows[0].name;
+  var dateLabel = dateParts(jakartaKey(Date.now()), lang).full;
+  var seed = league + "|" + rows[0].name + "|" + rows[0].pts;
   var title = variantPick(seed, lang === "id"
-    ? ["Klasemen sementara " + league, "Klasemen " + league + " terbaru",
-       "Posisi klasemen " + league]
-    : [league + " standings", "Latest " + league + " table",
-       league + " league table"]);
+    ? ["Klasemen sementara " + league, "Klasemen " + league + " terbaru", "Posisi klasemen " + league]
+    : [league + " standings", league + " league table", "Latest " + league + " standings"]);
+  if(state.standLimit < 0) title += lang === "id" ? " — 5 terbawah" : " — bottom 5";
+  else if(state.standLimit > 0) title += lang === "id"
+    ? " — " + state.standLimit + " teratas" : " — top " + state.standLimit;
   var question = variantPick(seed + "q", lang === "id"
-    ? ["Tim mana yang paling konsisten musim ini?",
-       "Siapa yang akan finis di puncak menurutmu?",
-       "Posisi tim favoritmu sudah aman?"]
-    : ["Which team has been most consistent this season?",
-       "Who will finish top, in your view?",
-       "Is your team safe where they are?"]);
+    ? ["Tim mana yang akan finis sebagai juara menurutmu?",
+       "Ada tim favoritmu di papan atas?",
+       "Siapa yang paling berpeluang naik peringkat pekan depan?"]
+    : ["Who will finish as champions?",
+       "Is your team in the top spots?",
+       "Who is most likely to climb next week?"]);
   var modeTag = lang === "id" ? "#klasemen" : "#standings";
   var sportTag = brandCfg().tag;
   var tagsFb = hashtagsFor([modeTag, leagueTag(league), sportTag], 3);
@@ -3356,52 +3964,72 @@ function standingsCaptions(){
     "#" + slugTag(rows[0].name)], 5);
   var tagsX = hashtagsFor([leagueTag(league), modeTag], 2);
   var tagsYt = hashtagsFor([modeTag, leagueTag(league), sportTag], 3);
-  var head = title + "\n" + dateLabel;
-  var listText = (lang === "id" ? "Lima besar:\n" : "Top five:\n") + top5.join("\n");
-  var fb = head + "\n\n" + listText +
-    (indoLines ? "\n\n" + indoLines : "") +
-    "\n\n" + question + "\n\n" + tagsFb;
-  var ig = head + "\n\n" + listText +
-    (indoLines ? "\n\n" + indoLines : "") +
-    "\n\n" + question +
+  var head = title + (dateLabel ? "\n" + dateLabel : "");
+  var fullLines = rows.map(function(r){
+    return lang === "id"
+      ? r.rank + ". " + r.name + " — " + r.pts + " poin (main " + r.played +
+        ", M" + r.w + " S" + r.d + " K" + r.l + ", SG " + (r.gd > 0 ? "+" + r.gd : r.gd) + ")"
+      : r.rank + ". " + r.name + " — " + r.pts + " pts (P" + r.played +
+        ", W" + r.w + " D" + r.d + " L" + r.l + ", GD " + (r.gd > 0 ? "+" + r.gd : r.gd) + ")";
+  });
+  var shortLines = rows.map(function(r){
+    return r.rank + ". " + r.name + " — " + r.pts + (lang === "id" ? " poin" : " pts");
+  });
+  var leader = rows[0].rank === 1
+    ? (lang === "id"
+        ? rows[0].name + " memimpin dengan " + rows[0].pts + " poin."
+        : rows[0].name + " lead the table with " + rows[0].pts + " points.")
+    : (lang === "id"
+        ? rows[rows.length - 1].name + " di posisi terbawah dengan " +
+          rows[rows.length - 1].pts + " poin."
+        : rows[rows.length - 1].name + " sit bottom with " +
+          rows[rows.length - 1].pts + " points.");
+
+  var fb = head + "\n\n" + fullLines.join("\n") + "\n\n" + question + "\n\n" + tagsFb;
+  var ig = head + "\n" + leader + "\n\n" + shortLines.join("\n") + "\n\n" + question +
     "\n" + (lang === "id"
-      ? "Jadwal, hasil, dan klasemen lainnya ada di " + brandCfg().handle + "."
-      : "More fixtures, results, and tables at " + brandCfg().handle + ".") +
+      ? "Jadwal, hasil, dan klasemen pertandingan lainnya ada di " + brandCfg().handle + "."
+      : "More fixtures, results, and standings at " + brandCfg().handle + ".") +
     "\n\n" + tagsIg;
-  var x = (lang === "id" ? "Klasemen " : "Standings: ") + league + ": " +
-    rows.slice(0, 3).map(function(r){ return r.rank + ". " + r.name + " " + r.pts; }).join(", ") +
-    ". " + question + " " + tagsX;
+  var top3 = (state.standLimit < 0 ? rows : rows.slice(0, 3)).map(function(r){
+    return r.rank + ". " + r.name + " " + r.pts;
+  }).join(", ");
+  var x = title + ": " + top3 + (lang === "id" ? " poin. " : " pts. ") + question + " " + tagsX;
   if(x.length > 280) x = x.slice(0, 277).trim() + "…";
-  var yt = title + " | " + dateLabel + "\n\n" + head + "\n\n" + listText +
-    (indoLines ? "\n\n" + indoLines : "") +
-    "\n\n" + question +
+  var yt = title + " | " + rows.length + (lang === "id" ? " tim" : " teams") +
+    (dateLabel ? " | " + dateLabel : "") + "\n\n" + head + "\n" + leader +
+    "\n\n" + fullLines.join("\n") + "\n\n" + question +
     "\n" + (lang === "id"
       ? "Ikuti " + brandCfg().title + " untuk jadwal, hasil, dan klasemen berikutnya."
-      : "Follow " + brandCfg().title + " for upcoming fixtures, results, and tables.") +
+      : "Follow " + brandCfg().title + " for upcoming fixtures, results, and standings.") +
     "\n\n" + tagsYt;
   setCaptionTexts(fb, ig, x, yt, modeLabel);
 }
 
+$("standLeague").addEventListener("change", function(){
+  selectStandLeague(this.value);
+});
+$("standLeagueIcons").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-stand-key]") : null;
+  if(btn) selectStandLeague(btn.getAttribute("data-stand-key"));
+});
 $("standSearch").addEventListener("input", function(){
-  populateStandingsControls();
+  populateStandControls();
 });
 $("standSearch").addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
-  var sel = $("standLeague");
-  if(sel && sel.value){ state.standLeague = sel.value; state.standRows = null; loadStandings(); }
-});
-$("standLeague").addEventListener("change", function(){
-  state.standLeague = this.value;
-  state.standRows = null;
-  loadStandings();
+  e.preventDefault();
+  var res = standFilteredOptions();
+  var first = res.filtered && res.filtered.length ? res.filtered[0] : res.shown[0];
+  if(first) selectStandLeague(first.key);
 });
 $("standLimit").addEventListener("change", function(){
-  state.standLimit = this.value;
+  state.standLimit = parseInt(this.value, 10) || 0;
   refresh();
 });
 $("standReload").addEventListener("click", function(){
-  standingCache = null; analysisCache = {};
-  loadStandings();
+  ensureStandings(true);
+  toast("Memuat ulang klasemen…");
 });
 
 /* ================= INIT ================= */
