@@ -898,7 +898,43 @@
 
 }
 
-  </style>
+  
+/* =========================================
+   COLATV MATCH LIST - INDEPENDENT MODULE
+========================================= */
+.china-panel{width:100%;max-width:1100px;margin:12px auto 0;padding:14px;background:#0b1018;border:1px solid rgba(255,255,255,.08);border-radius:11px;}
+.china-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.china-panel-title{font-size:14px;font-weight:800;color:#fff;}
+.china-panel-caption{font-size:11px;color:#7f899a;margin-top:4px;}
+#player-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+#player-buttons:empty{display:none;}
+.china-server-empty{font-size:11px;color:#8992a3;padding:8px 0;}
+.china-tv-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:76px;height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:7px;background:#182233;color:#fff;text-decoration:none;font-size:11px;font-weight:800;}
+.china-tv-button:hover,.china-tv-button.active{background:#155eaa;border-color:#3187e5;}
+.china-refresh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#8992a3;font-size:11px;}
+.china-refresh button,.china-error button{border:1px solid rgba(255,255,255,.12);border-radius:7px;background:#172235;color:#fff;padding:7px 11px;font-size:11px;cursor:pointer;}
+.china-day-section+.china-day-section{margin-top:14px;}
+.china-day-heading{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#121b29;border-radius:7px;color:#dbeafe;font-size:12px;font-weight:800;}
+.china-day-matches{margin-top:8px;}
+.china-match-group+.china-match-group{margin-top:10px;}
+.china-league{display:flex;align-items:center;gap:7px;padding:7px 9px;color:#9eabc0;font-size:11px;font-weight:700;}
+.china-league img{width:17px;height:17px;object-fit:contain;}
+.china-league-time{margin-left:auto;color:#748198;font-weight:500;}
+.china-match-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border:1px solid rgba(255,255,255,.06);border-radius:8px;background:#0e1520;cursor:pointer;transition:.18s ease;}
+.china-match-card+.china-match-card{margin-top:6px;}
+.china-match-card:hover,.china-match-card.selected{border-color:#287bd0;background:#111f31;}
+.china-teams{display:grid;gap:7px;min-width:0;}
+.china-team{display:flex;align-items:center;gap:8px;min-width:0;color:#e8edf5;font-size:12px;font-weight:650;}
+.china-team img{width:23px;height:23px;object-fit:contain;flex:0 0 23px;}
+.china-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.china-result{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:48px;}
+.china-score{font-size:14px;font-weight:900;color:#fff;white-space:nowrap;}
+.china-status{font-size:10px;font-weight:800;color:#94a3b8;}
+.china-status.live{color:#ff526f;}
+.china-loading,.china-empty,.china-error{padding:18px 10px;text-align:center;color:#8992a3;font-size:12px;line-height:1.6;}
+@media(max-width:600px){.china-panel{margin-top:9px;padding:10px;border-radius:8px;}.china-panel-title{font-size:13px;}.china-match-card{padding:9px;}.china-team{font-size:11px;}.china-team img{width:21px;height:21px;flex-basis:21px;}}
+
+</style>
   <style>
 /* =================================
    STICKY CONTAINER
@@ -2087,6 +2123,66 @@
   box-shadow:0 8px 25px rgba(0,0,0,.3);
 }
 
+
+/* =========================================
+   SCORE808 PLAYER UI REFINEMENT
+========================================= */
+.player-wrap{max-width:1140px;padding:18px 18px 110px;}
+.player{border:1px solid rgba(148,163,184,.16);border-radius:15px;}
+.channel-bar{margin:12px auto 0;max-width:1100px;}
+.player-actions{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  position:sticky;
+  bottom:0;
+  z-index:100;
+  width:100%;
+  max-width:1100px;
+  margin:14px auto 0;
+  padding:10px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:13px;
+  background:rgba(8,13,22,.94);
+  box-shadow:0 -8px 30px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.2);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.player-action{height:44px;border-radius:9px;font-size:11px;letter-spacing:.1px;}
+.player-action.facebook-action{background:#172b4d;border-color:#244b80;}
+.player-action.facebook-action svg{color:#69a7ff;}
+.player-action.server-action{background:#172233;border-color:#2a3a50;}
+.player-action.telegram-action{background:#102b3b;border-color:#1d526e;}
+.player-action.whatsapp-action{background:#102c24;border-color:#205b42;}
+.player-info{max-width:1100px;margin:14px auto 0;}
+.china-panel{margin-top:16px;}
+#player-buttons{padding:10px;margin:0 0 12px;border:1px solid rgba(96,165,250,.16);border-radius:10px;background:rgba(15,28,45,.72);}
+#player-buttons:empty{display:none;}
+.china-tv-button{min-width:82px;height:38px;border-radius:8px;background:#17263a;border-color:#2a405c;cursor:pointer;}
+.china-tv-button.active{background:linear-gradient(135deg,#1767bd,#124b91);border-color:#4a9bf0;box-shadow:0 4px 14px rgba(37,99,235,.22);}
+.china-tv-button span{display:inline!important;visibility:visible!important;opacity:1!important;color:#fff;font-weight:800;}
+.channel-bar{background:linear-gradient(135deg,#111c2b,#0b111b);border-color:rgba(148,163,184,.18);}
+.subscribe-btn{background:linear-gradient(135deg,#ff1744,#d90032);border-radius:9px;}
+@media(max-width:700px){
+ .player-wrap{padding:9px 9px 100px;}
+ .player-actions{position:sticky;bottom:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;border-radius:11px;}
+ .player-action{height:40px;gap:4px;padding:0 4px;font-size:9px;flex-direction:column;}
+ .player-action svg{width:16px;height:16px;flex-basis:16px;}
+ .channel-bar{margin-top:9px;}
+ .china-panel{margin-top:12px;}
+}
+@media(max-width:380px){
+ .player-actions{gap:4px;padding:6px;}
+ .player-action{font-size:8.5px;}
+}
+
+
+/* SHARE ACTION */
+.player-action.share-action{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #315b8d;background:linear-gradient(135deg,#174b7b,#123354);color:#fff;cursor:pointer;font:inherit;}
+.player-action.share-action svg{width:19px;height:19px;flex:0 0 19px;}
+.player-action.share-action span{display:inline!important;visibility:visible!important;opacity:1!important;}
+@media(max-width:700px){.player-action.share-action{gap:3px;padding:0 2px;font-size:8.5px;}}
 </style>
   <script>(function(s){s.dataset.zone='12511379',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
@@ -2147,83 +2243,100 @@
       </div>
 
     </div>
-<!-- PRO CHANNEL BAR -->
-<div class="channel-bar">
 
-  <!-- LEFT : CHANNEL -->
-  <div class="channel-left">
-
-    <div class="channel-avatar">
-      <img
-        src="https://cdn.jsdelivr.net/gh/score808pages/football808@main/image/livescore%20808.png"
-        alt="Score808"
+    <!-- PRO CHANNEL BAR -->
+    <div class="channel-bar">
+    
+      <!-- LEFT : CHANNEL -->
+      <div class="channel-left">
+    
+        <div class="channel-avatar">
+          <img
+            src="https://cdn.jsdelivr.net/gh/score808pages/football808@main/image/livescore%20808.png"
+            alt="Score808"
+          >
+        </div>
+    
+        <div class="channel-details">
+    
+          <div class="channel-name">
+            Football Pro
+    
+            <svg
+              class="verified-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M12 2l2.1 2.1 3-.3.9 2.9 2.7 1.4-1.1 2.8 1.1 2.8-2.7 1.4-.9 2.9-3-.3L12 22l-2.1-2.1-3 .3-.9-2.9-2.7-1.4 1.1-2.8-1.1-2.8 2.7-1.4.9-2.9 3 .3L12 2z"
+              />
+    
+              <path
+                fill="#fff"
+                d="M10.5 15.7L7.4 12.6l1.3-1.3 1.8 1.8 4.8-4.8 1.3 1.3z"
+              />
+            </svg>
+          </div>
+    
+          <div class="channel-meta">
+            Live Football • Highlights • Schedule
+          </div>
+    
+        </div>
+    
+      </div>
+    
+    
+      <!-- RIGHT : SUBSCRIBE -->
+    <a
+      href="https://www.youtube.com/@CandilProStudio"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="subscribe-btn"
+      aria-label="Subscribe Score808 di YouTube"
+    >
+      <svg
+        class="youtube-icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
       >
+        <rect
+          x="2"
+          y="5"
+          width="20"
+          height="14"
+          rx="4"
+          fill="currentColor"
+        />
+    
+        <path
+          d="M10 9l5 3-5 3V9z"
+          fill="#ff0033"
+        />
+      </svg>
+    
+      <span>Subscribe</span>
+    </a>
+    
     </div>
 
-    <div class="channel-details">
-
-      <div class="channel-name">
-        Score808
-
-        <svg
-          class="verified-icon"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            fill="currentColor"
-            d="M12 2l2.1 2.1 3-.3.9 2.9 2.7 1.4-1.1 2.8 1.1 2.8-2.7 1.4-.9 2.9-3-.3L12 22l-2.1-2.1-3 .3-.9-2.9-2.7-1.4 1.1-2.8-1.1-2.8 2.7-1.4.9-2.9 3 .3L12 2z"
-          />
-
-          <path
-            fill="#fff"
-            d="M10.5 15.7L7.4 12.6l1.3-1.3 1.8 1.8 4.8-4.8 1.3 1.3z"
-          />
-        </svg>
+    <!-- COLATV MATCH LIST: independent from the main player script -->
+    <section class="china-panel" aria-label="Daftar pertandingan Colatv">
+      <div class="china-panel-heading">
+        <div>
+          <div class="china-panel-title">Jadwal dan Pertandingan Lainnya</div>
+          <div class="china-panel-caption">Pilih pertandingan, lalu pilih TV untuk memutar siaran lainnya di player utama.</div>
+        </div>
       </div>
-
-      <div class="channel-meta">
-        Live Football • Highlights • Schedule
+      <div id="player-buttons" aria-live="polite"></div>
+      <div id="china-matches">
+        <div class="china-loading">Memuat pertandingan...</div>
       </div>
-
-    </div>
-
-  </div>
+    </section>
 
 
-  <!-- RIGHT : SUBSCRIBE -->
-<a
-  href="https://www.youtube.com/@CandilProStudio"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="subscribe-btn"
-  aria-label="Subscribe Score808 di YouTube"
->
-  <svg
-    class="youtube-icon"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <rect
-      x="2"
-      y="5"
-      width="20"
-      height="14"
-      rx="4"
-      fill="currentColor"
-    />
-
-    <path
-      d="M10 9l5 3-5 3V9z"
-      fill="#ff0033"
-    />
-  </svg>
-
-  <span>Subscribe</span>
-</a>
-
-</div>
 
 <!-- PRO CHANNEL BAR -->
 <!-- PLAYER ACTIONS -->
@@ -2250,7 +2363,7 @@
 
 
 <!-- SERVER LAINNYA -->
-<a
+<!--<a
   href="https://idn.score808.my.id/"
   rel="noopener noreferrer"
   class="player-action server-action"
@@ -2283,9 +2396,9 @@
     />
   </svg>
 
-  <span>Server Lainnya</span>
+  <span>Highlights</span>
 </a>
-
+-->
 
   <!-- TELEGRAM -->
   <a
@@ -2319,8 +2432,16 @@
       />
     </svg>
 
-    <span>WhatsApp Channel</span>
+    <span>WhatsApp</span>
   </a>
+
+  <!-- SHARE / AJAK BERBAGI -->
+  <button type="button" class="player-action share-action" id="sharePlayer" aria-label="Bagikan Score808 kepada teman">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 8a3 3 0 1 0-2.9-3.8L8.7 7.9a3 3 0 1 0 0 8.2l6.4 3.7A3 3 0 1 0 16.2 18l-6.4-3.7a3 3 0 0 0 0-4.6l6.4-3.7A3 3 0 0 0 18 8Z" fill="currentColor"/>
+    </svg>
+    <span>Bagikan</span>
+  </button>
 
 </div>
     <div class="player-info">
@@ -2708,6 +2829,11 @@ window.videoStory = function () {
 
       const playerUrl = params.get('url');
 
+      iframe.addEventListener('load', () => {
+        loading.style.display = 'none';
+        error.style.display = 'none';
+      });
+
       if (!playerUrl) {
 
         loading.style.display = 'none';
@@ -2718,7 +2844,7 @@ window.videoStory = function () {
 
       try {
 
-        const decodedUrl = decodeURIComponent(playerUrl);
+        const decodedUrl = playerUrl;
 
         if (
           !decodedUrl.startsWith('http://') &&
@@ -2741,6 +2867,962 @@ window.videoStory = function () {
       }
 
     })();
+  </script>
+
+  <!-- COLATV API MATCH MODULE -->
+  <script>
+
+(function () {
+  'use strict';
+
+  /* =====================================
+     CONFIGURATION
+  ===================================== */
+
+  const API_URL =
+    'https://api.colatv88xd.cc/api/matches?date=';
+
+  const REFRESH_INTERVAL = 60000;
+
+  const PLAYER_WRAPPER =
+    'https://play.tigoals.my.id/?url+';
+
+  const EXTERNAL_PLAYER_WRAPPER =
+    'https://play.tigoals.my.id/v1?url=';
+
+  const TRACKER_BASE_URL =
+    'https://widgets-livetracker.nami.com/id/football';
+
+  const TRACKER_PROFILE = 'g9rzlugz3uxie81';
+
+  const POSTER_IMAGE =
+    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXZtZi0_3WuPLAJYIccfp6zTb3AIAwzSy0kcpeoGg62Z-C3m63KoRlnxsgBEvJoNf2ngUG1jWonFXQ9ui3ED9VMtSj_Utkw5hl2pJhjrmEUD8527M1BIrFrYZ2uMtsZNYe22CXvE4sy9By3pyJ-Z5V7ib2GqRniwvm2XbN1fypkORUaRNhXMPGqRYoF2w/s1600/wwwscore808myid.png';
+
+  const container =
+    document.getElementById('china-matches');
+
+  const player =
+    document.getElementById('streamPlayer');
+
+  const playerButtons =
+    document.getElementById('player-buttons');
+
+  if (!container || !player || !playerButtons) {
+    console.warn('[China Channel] Elemen China tidak ditemukan.');
+    return;
+  }
+
+  let matchList = [];
+  let selectedMatchId = null;
+  let isLoading = false;
+  let refreshTimer = null;
+
+  /* =====================================
+     HTML ESCAPE
+  ===================================== */
+
+  function escapeHTML(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  /* =====================================
+     WIB DATE
+  ===================================== */
+
+  function getWIBDate() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+
+    const values = {};
+
+    parts.forEach(function (part) {
+      values[part.type] = part.value;
+    });
+
+    return (
+      values.year + '-' +
+      values.month + '-' +
+      values.day
+    );
+  }
+
+  /* =====================================
+     TIMESTAMP
+  ===================================== */
+
+  function getTimestamp(value) {
+    let timestamp = Number(value);
+
+    if (!Number.isFinite(timestamp) || !timestamp) {
+      const parsed = new Date(value);
+
+      return isNaN(parsed.getTime())
+        ? 0
+        : parsed.getTime();
+    }
+
+    if (timestamp < 100000000000) {
+      timestamp *= 1000;
+    }
+
+    return timestamp;
+  }
+
+  /* =====================================
+     MATCH TIME
+  ===================================== */
+
+  function getMatchTime(value) {
+    const timestamp = getTimestamp(value);
+
+    if (!timestamp) return '--:--';
+
+    return new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(new Date(timestamp));
+  }
+
+    /* =====================================
+     MATCH DATE - WIB
+  ===================================== */
+
+  function getMatchDate(value) {
+    const timestamp = getTimestamp(value);
+
+    if (!timestamp) {
+      return {
+        key: 'unknown',
+        label: 'Tanggal tidak diketahui'
+      };
+    }
+
+    const date = new Date(timestamp);
+
+    const key = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(date);
+
+    const label = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    }).format(date);
+
+    return {
+      key: key,
+      label: label
+    };
+  }
+
+  /* =====================================
+     SCORE
+  ===================================== */
+
+  function getScore(value) {
+    if (Array.isArray(value)) {
+      return value.length ? value[0] : '';
+    }
+
+    return value ?? '';
+  }
+
+  /* =====================================
+     MATCH STATUS
+  ===================================== */
+
+  function getStatus(match) {
+    const statusText = String(
+      match.match_status || ''
+    ).toLowerCase();
+
+    const statusCode = Number(match.matchStatus);
+
+    if (
+      statusText.includes('live') ||
+      Number(match.liveStatus) === 2 ||
+      statusCode === 2
+    ) {
+      return {
+        label: 'LIVE',
+        live: true,
+        finished: false
+      };
+    }
+
+    if (
+      /finished|complete|ended|full.?time|ft/.test(statusText) ||
+      [3, 8, 9].includes(statusCode)
+    ) {
+      return {
+        label: 'FT',
+        live: false,
+        finished: true
+      };
+    }
+
+    if (
+      /half.?time|ht/.test(statusText) ||
+      statusCode === 4
+    ) {
+      return {
+        label: 'HT',
+        live: true,
+        finished: false
+      };
+    }
+
+    return {
+      label: getMatchTime(match.matchTime),
+      live: false,
+      finished: false
+    };
+  }
+
+  /* =====================================
+     DISPLAY SCORE
+  ===================================== */
+
+  function getDisplayScore(match) {
+    const status = getStatus(match);
+
+    const home = getScore(match.homeScore);
+    const away = getScore(match.awayScore);
+
+    if (!status.live && !status.finished) {
+      return 'VS';
+    }
+
+    if (home === '' || away === '') {
+      return 'VS';
+    }
+
+    return (
+      escapeHTML(home) +
+      ' - ' +
+      escapeHTML(away)
+    );
+  }
+
+  /* =====================================
+     BASE64 URL ENCODING
+  ===================================== */
+
+  function encodeBase64Url(url) {
+    const bytes = new TextEncoder().encode(url);
+
+    let binary = '';
+
+    bytes.forEach(function (byte) {
+      binary += String.fromCharCode(byte);
+    });
+
+    return btoa(binary);
+  }
+
+  /* =====================================
+     GET MATCH SERVERS
+  ===================================== */
+
+  function getMatchServers(match) {
+    const anchors = Array.isArray(
+      match.anchorAppointmentVoList
+    )
+      ? match.anchorAppointmentVoList
+      : [];
+
+    const servers = [];
+    const seen = new Set();
+
+    function addServer(url) {
+      if (!url || typeof url !== 'string') return;
+
+      const cleanURL = url.trim();
+
+      try {
+        const parsed = new URL(cleanURL);
+
+        if (parsed.protocol !== 'https:') return;
+        if (seen.has(cleanURL)) return;
+
+        seen.add(cleanURL);
+        servers.push(cleanURL);
+
+      } catch (error) {
+        console.warn(
+          '[China Channel] URL server tidak valid.'
+        );
+      }
+    }
+
+    anchors.forEach(function (anchor) {
+      if (!anchor) return;
+
+      addServer(anchor.playStreamAddress2);
+
+      if (Array.isArray(anchor.servers)) {
+        anchor.servers.forEach(addServer);
+      }
+
+      addServer(anchor.playStreamAddress);
+    });
+
+    return servers;
+  }
+
+  /* =====================================
+     MAKE STREAM LINK
+     ALL TV USE SAME PLAYER + COVER
+  ===================================== */
+
+  function makeStreamLink(streamUrl) {
+    if (!streamUrl) return '';
+
+    try {
+      const convertedUrl = streamUrl
+        .replace(
+          'tv.heyangstream.com',
+          'play.hystreamer.com'
+        )
+        .replace(
+          'bf.jalaplay.net',
+          'bf.jabflive.com'
+        );
+
+      const playerUrl =
+        'https://jlbfpc.jlbfyh.com/index.php?url=' +
+        encodeURIComponent(convertedUrl) +
+
+        '&cover=' +
+        encodeURIComponent(POSTER_IMAGE) +
+
+        '&version=1' +
+        '&muted_btn=1' +
+        '&livetype=1' +
+        '&lang=id' +
+        '&web_fullscreen_tips=2' +
+        '&replay_download_tips=10' +
+        '&muted=1';
+
+      // Muat langsung melalui player utama, tanpa wrapper /v1.
+      return PLAYER_WRAPPER + encodeBase64Url(playerUrl);
+
+    } catch (error) {
+      console.error(
+        '[China Channel] Stream error:',
+        error
+      );
+
+      return '';
+    }
+  }
+
+  /* =====================================
+     GET TRACKER URL
+  ===================================== */
+
+  function getTrackerUrl(match) {
+    const animationSource =
+      match.animationUrl ||
+      match.animation_url ||
+      '';
+
+    let animationId = '';
+
+    if (animationSource) {
+      try {
+        const parsed = new URL(animationSource);
+
+        const hashQuery = parsed.hash.split('?')[1];
+
+        if (hashQuery) {
+          animationId =
+            new URLSearchParams(hashQuery).get('id') || '';
+        }
+
+        if (!animationId) {
+          animationId =
+            parsed.searchParams.get('id') || '';
+        }
+
+      } catch (error) {
+        console.warn(
+          '[China Channel] Animation URL tidak valid.'
+        );
+      }
+    }
+
+    if (!animationId) {
+      animationId = match.matchId || '';
+    }
+
+    if (!animationId) return '';
+
+    const params = new URLSearchParams({
+      profile: TRACKER_PROFILE,
+      trend: '0',
+      id: animationId,
+      timezone: ' 7:00'
+    });
+
+    return TRACKER_BASE_URL + '?' + params.toString();
+  }
+
+  /* =====================================
+     RENDER TV BUTTONS
+     TV 1 = API SERVER 1
+     TV 2 = videoUrl
+     TV 3+ = API SERVER BERIKUTNYA
+  ===================================== */
+
+  function renderServers(match) {
+    if (!playerButtons) return;
+
+    const servers = getMatchServers(match);
+
+    const videoUrl =
+      match.videoUrl ||
+      match.video_url ||
+      '';
+
+    const orderedServers = [];
+
+    // TV 1: server pertama dari API.
+    if (servers.length) {
+      orderedServers.push(servers[0]);
+    }
+
+    // TV 2: videoUrl dari data pertandingan.
+    if (videoUrl && !orderedServers.includes(videoUrl.trim())) {
+      orderedServers.push(videoUrl.trim());
+    }
+
+    // TV 3 dan seterusnya: server API lainnya.
+    servers.slice(1).forEach(function (url) {
+      if (!orderedServers.includes(url)) {
+        orderedServers.push(url);
+      }
+    });
+
+    if (!orderedServers.length) {
+      playerButtons.innerHTML = `
+        <div class="china-server-empty">
+          Streaming belum tersedia untuk pertandingan ini.
+        </div>
+      `;
+
+      return;
+    }
+
+    playerButtons.innerHTML = orderedServers.map(
+      function (url, index) {
+
+        const finalURL = makeStreamLink(url);
+
+        if (!finalURL) return '';
+
+        return `
+          <button
+            type="button"
+            class="china-tv-button ${index === 0 ? 'active' : ''}"
+            data-stream-url="${escapeHTML(finalURL)}"
+            data-server-index="${index}"
+            aria-label="Putar TV ${index + 1} di player"
+          >
+            <span>TV ${index + 1}</span>
+          </button>
+        `;
+      }
+    ).join('');
+
+    playerButtons.querySelectorAll('.china-tv-button')
+      .forEach(function (button) {
+
+        button.addEventListener('click', function () {
+          const streamUrl = button.getAttribute('data-stream-url');
+          if (!streamUrl) return;
+
+          playerButtons.querySelectorAll('.china-tv-button')
+            .forEach(function (item) {
+              item.classList.remove('active');
+            });
+
+          button.classList.add('active');
+
+          // TV diputar langsung pada iframe utama.
+          const loading = document.getElementById('loading');
+          const error = document.getElementById('error');
+          if (error) error.style.display = 'none';
+          if (loading) loading.style.display = 'flex';
+
+          player.src = streamUrl;
+          player.dataset.currentSource = 'tv';
+
+          player.scrollIntoView({behavior:'smooth',block:'start'});
+        });
+
+      });
+  }
+
+  /* =====================================
+     SELECT MATCH
+  ===================================== */
+
+  function selectMatch(match) {
+    if (!match) return;
+
+    selectedMatchId = String(match.matchId);
+
+    // Render tombol TV.
+    renderServers(match);
+
+    // Load Live Tracker ke player utama.
+    const trackerUrl = getTrackerUrl(match);
+
+    if (trackerUrl) {
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      if (error) error.style.display = 'none';
+      if (loading) loading.style.display = 'flex';
+      player.src = PLAYER_WRAPPER + encodeBase64Url(trackerUrl);
+      player.dataset.currentSource = 'tracker';
+    }
+
+    // Highlight pertandingan.
+    container.querySelectorAll('.china-match-card')
+      .forEach(function (card) {
+
+        card.classList.toggle(
+          'selected',
+          card.dataset.matchId === selectedMatchId
+        );
+
+      });
+
+    // Scroll ke player utama.
+    const mainPlayer =
+      document.querySelector('.player');
+
+    if (mainPlayer) {
+      mainPlayer.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }
+
+  /* =====================================
+     RENDER MATCHES
+     GROUP BY DATE > LEAGUE > TIME
+  ===================================== */
+
+  function renderMatches(matches) {
+    if (!Array.isArray(matches) || !matches.length) {
+      container.innerHTML = `
+        <div class="china-empty">
+          Tidak ada pertandingan China pada tanggal ini.
+        </div>
+      `;
+      return;
+    }
+
+    // Urutkan pertandingan berdasarkan tanggal dan jam WIB.
+    const sorted = [...matches].sort(function (a, b) {
+      return (
+        getTimestamp(a.matchTime) -
+        getTimestamp(b.matchTime)
+      );
+    });
+
+    // Struktur pengelompokan:
+    // Tanggal > Liga > Jam.
+    const days = new Map();
+
+    sorted.forEach(function (match) {
+      const date = getMatchDate(match.matchTime);
+
+      const league =
+        match.competitionName || 'China Football';
+
+      const time = getMatchTime(match.matchTime);
+
+      // Buat grup tanggal.
+      if (!days.has(date.key)) {
+        days.set(date.key, {
+          label: date.label,
+          leagues: new Map()
+        });
+      }
+
+      const day = days.get(date.key);
+
+      // Kunci liga dan jam.
+      const groupKey = league + '|' + time;
+
+      if (!day.leagues.has(groupKey)) {
+        day.leagues.set(groupKey, {
+          league: league,
+          time: time,
+          logo: match.competitionLogo || '',
+          matches: []
+        });
+      }
+
+      day.leagues.get(groupKey).matches.push(match);
+    });
+
+    let html = `
+      <div class="china-refresh">
+        <span>${sorted.length} pertandingan ditemukan</span>
+
+        <button type="button" id="china-refresh-button">
+          ↻ Refresh
+        </button>
+      </div>
+    `;
+
+    // Render berdasarkan tanggal.
+    days.forEach(function (day) {
+      html += `
+        <section class="china-day-section">
+
+          <div class="china-day-heading">
+            <span class="china-day-icon">▦</span>
+            <span>${escapeHTML(day.label)}</span>
+          </div>
+
+          <div class="china-day-matches">
+      `;
+
+      // Render liga dan jam dalam tanggal tersebut.
+      day.leagues.forEach(function (group) {
+        html += `
+          <div class="china-match-group">
+
+            <div class="china-league">
+
+              ${
+                group.logo
+                  ? `<img
+                       src="${escapeHTML(group.logo)}"
+                       alt=""
+                       loading="lazy">`
+                  : ''
+              }
+
+              <span>${escapeHTML(group.league)}</span>
+
+              <span class="china-league-time">
+                ${escapeHTML(group.time)} WIB
+              </span>
+
+            </div>
+        `;
+
+        group.matches.forEach(function (match) {
+          const id = String(match.matchId);
+
+          const status = getStatus(match);
+
+          const homeName =
+            match.homeTeamName || 'Home';
+
+          const awayName =
+            match.awayTeamName || 'Away';
+
+          html += `
+            <div
+              class="china-match-card ${
+                id === selectedMatchId ? 'selected' : ''
+              }"
+              data-match-id="${escapeHTML(id)}"
+              role="button"
+              tabindex="0"
+              aria-label="${escapeHTML(homeName)} vs ${escapeHTML(awayName)}"
+            >
+
+              <div class="china-teams">
+
+                <div class="china-team">
+
+                  ${
+                    match.homeTeamLogo
+                      ? `<img
+                           src="${escapeHTML(match.homeTeamLogo)}"
+                           alt=""
+                           loading="lazy">`
+                      : ''
+                  }
+
+                  <span>${escapeHTML(homeName)}</span>
+
+                </div>
+
+                <div class="china-team">
+
+                  ${
+                    match.awayTeamLogo
+                      ? `<img
+                           src="${escapeHTML(match.awayTeamLogo)}"
+                           alt=""
+                           loading="lazy">`
+                      : ''
+                  }
+
+                  <span>${escapeHTML(awayName)}</span>
+
+                </div>
+
+              </div>
+
+              <div class="china-result">
+
+                <span class="china-score">
+                  ${getDisplayScore(match)}
+                </span>
+
+                <span class="china-status ${
+                  status.live ? 'live' : ''
+                }">
+                  ${escapeHTML(status.label)}
+                </span>
+
+              </div>
+
+            </div>
+          `;
+        });
+
+        html += '</div>';
+      });
+
+      html += `
+          </div>
+        </section>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    document.getElementById('china-refresh-button')
+      ?.addEventListener('click', loadMatches);
+  }
+  /* =====================================
+     CLICK MATCH CARD
+  ===================================== */
+
+  container.addEventListener('click', function (event) {
+
+    const card = event.target.closest(
+      '.china-match-card'
+    );
+
+    if (!card) return;
+
+    const match = matchList.find(function (item) {
+      return String(item.matchId) === card.dataset.matchId;
+    });
+
+    if (match) {
+      selectMatch(match);
+    }
+
+  });
+
+  container.addEventListener('keydown', function (event) {
+
+    if (
+      event.key !== 'Enter' &&
+      event.key !== ' '
+    ) {
+      return;
+    }
+
+    const card = event.target.closest(
+      '.china-match-card'
+    );
+
+    if (!card) return;
+
+    event.preventDefault();
+
+    const match = matchList.find(function (item) {
+      return String(item.matchId) === card.dataset.matchId;
+    });
+
+    if (match) {
+      selectMatch(match);
+    }
+
+  });
+
+  /* =====================================
+     LOAD MATCH API
+  ===================================== */
+
+  async function loadMatches() {
+    if (isLoading) return;
+
+    isLoading = true;
+
+    if (!matchList.length) {
+      container.innerHTML = `
+        <div class="china-loading">
+          Memuat pertandingan China...
+        </div>
+      `;
+    }
+
+    try {
+
+      const response = await fetch(
+        API_URL + encodeURIComponent(getWIBDate()),
+        {
+          method: 'GET',
+          cache: 'no-store'
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+      }
+
+      const result = await response.json();
+
+      if (result.code !== '0000') {
+        throw new Error('API code: ' + result.code);
+      }
+
+      if (
+        !result.data ||
+        typeof result.data !== 'object'
+      ) {
+        throw new Error(
+          'Data pertandingan tidak ditemukan.'
+        );
+      }
+
+      matchList = Object.values(result.data)
+        .filter(function (match) {
+          return match && match.matchId;
+        });
+
+      console.log(
+        '[China Channel] Match loaded:',
+        matchList.length
+      );
+
+      renderMatches(matchList);
+
+    } catch (error) {
+
+      console.error(
+        '[China Channel] API Error:',
+        error
+      );
+
+      if (!matchList.length) {
+
+        container.innerHTML = `
+          <div class="china-error">
+
+            Gagal memuat pertandingan China.
+
+            <br>
+            Periksa API, koneksi, atau CORS.
+
+            <br><br>
+
+            <button
+              type="button"
+              id="china-retry"
+              style="padding:8px 14px;background:#2563eb;color:white;border:0;border-radius:6px;cursor:pointer"
+            >
+              Coba Lagi
+            </button>
+
+          </div>
+        `;
+
+        document.getElementById('china-retry')
+          ?.addEventListener('click', loadMatches);
+      }
+
+    } finally {
+      isLoading = false;
+    }
+  }
+
+  /* =====================================
+     AUTO REFRESH
+  ===================================== */
+
+  loadMatches();
+
+  refreshTimer = setInterval(
+    loadMatches,
+    REFRESH_INTERVAL
+  );
+
+  /* =====================================
+     SHARE PLAYER PAGE
+  ===================================== */
+
+  const shareButton = document.getElementById('sharePlayer');
+  if (shareButton) {
+    shareButton.addEventListener('click', async function () {
+      const shareData = {
+        title: 'Score808 - Live Football Streaming',
+        text: 'Nonton dan cek jadwal pertandingan sepak bola di Score808. Yuk, bagikan ke teman agar bisa ikut menyaksikan!',
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareData.text + ' ' + shareData.url);
+          shareButton.querySelector('span').textContent = 'Tersalin!';
+          setTimeout(function () { shareButton.querySelector('span').textContent = 'Bagikan'; }, 1800);
+        } else {
+          window.prompt('Salin tautan Score808 untuk dibagikan:', shareData.url);
+        }
+      } catch (error) {
+        if (error && error.name !== 'AbortError') console.warn('[Share] Tidak dapat membagikan:', error);
+      }
+    });
+  }
+
+  /* =====================================
+     CLEANUP
+  ===================================== */
+
+  window.addEventListener('beforeunload', function () {
+
+    if (refreshTimer) {
+      clearInterval(refreshTimer);
+    }
+
+  });
+
+})();
+
   </script>
 
 </body>
