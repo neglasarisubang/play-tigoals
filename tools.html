@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tools Candil — Navigasi Karya</title>
+<meta name="description" content="Halaman navigasi semua karya Candil: tools video, gambar, artikel & SEO, website Tigoals, Score808, Candil Pro Studio, dan jadwal bola hari ini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#14231c;--mut:#5c6b62;--line:#e3e9e3;--bg:#f7f8f6;--card:#fff;
+  --green:#0c6b3f;--green2:#0a4d2c;--gold:#b8860b;
+  --video:#c81e1e;--gambar:#b8860b;--artikel:#0c6b3f;--website:#1d4ed8;--lainnya:#7b2ff7;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Barlow,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 16px 44px}
+
+/* Kepala halaman */
+.head{margin:4px 2px 18px}
+.head h1{margin:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(32px,6vw,46px);
+  font-weight:800;line-height:1.02;letter-spacing:.01em;color:var(--green2)}
+.head h1 em{font-style:normal;color:var(--gold)}
+.head p{margin:8px 0 0;color:var(--mut);font-size:15.5px;line-height:1.5;max-width:620px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stats span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+  font-size:13px;font-weight:700;color:var(--mut)}
+.stats b{color:var(--green2)}
+
+/* Cari + filter (lengket di atas) */
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.94);backdrop-filter:blur(8px);
+  padding:12px 0 10px;margin:0 -4px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mut);pointer-events:none}
+.search input{width:100%;min-height:50px;padding:12px 44px 12px 44px;border:1.5px solid #d5ded5;border-radius:14px;
+  background:#fff;color:var(--ink);font-size:16px;box-shadow:0 1px 2px rgba(20,35,28,.05)}
+.search input:focus{outline:2px solid #9fd3b6;border-color:var(--green)}
+.search input::placeholder{color:#93a198}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;
+  background:#eef3ee;color:var(--mut);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.clear.show{display:flex}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chips button{min-height:40px;border:1.5px solid #d7e2d7;background:#fff;color:var(--mut);border-radius:999px;
+  padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer}
+.chips button .n{font-weight:600;opacity:.65;font-size:12.5px;margin-left:4px}
+.chips button:hover{border-color:#9fd3b6;color:var(--green2)}
+.chips button.active{background:var(--green2);border-color:var(--green2);color:#fff}
+.count{margin:12px 2px 0;font-size:13.5px;color:var(--mut);font-weight:600}
+
+/* Kartu */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;
+  box-shadow:0 1px 2px rgba(20,35,28,.05);transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:#9fd3b6;box-shadow:0 8px 22px rgba(10,77,44,.10);transform:translateY(-2px)}
+a.card:focus-visible,button:focus-visible{outline:3px solid #9fd3b6;outline-offset:2px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ico{width:48px;height:48px;flex:0 0 48px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.ico svg{width:25px;height:25px}
+.cat-video .ico{background:#fdecec;color:var(--video)}
+.cat-gambar .ico{background:#fbf3dd;color:var(--gambar)}
+.cat-artikel .ico{background:#e6f3ea;color:var(--artikel)}
+.cat-website .ico{background:#e8effc;color:var(--website)}
+.cat-lainnya .ico{background:#f1eafd;color:var(--lainnya)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.badge.utama{background:var(--green);color:#fff}
+.badge.space{background:#eef3ee;color:var(--mut);border:1px solid var(--line)}
+.catlabel{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.cat-video .catlabel{color:var(--video)}
+.cat-gambar .catlabel{color:var(--gambar)}
+.cat-artikel .catlabel{color:var(--artikel)}
+.cat-website .catlabel{color:var(--website)}
+.cat-lainnya .catlabel{color:var(--lainnya)}
+.card h2{margin:2px 0 0;font-size:19px;font-weight:800;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5;flex:1}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid #eef1ee;padding-top:12px;margin-top:2px}
+.domain{font-size:13px;font-weight:700;color:var(--green2);word-break:break-all;line-height:1.35}
+.open{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:var(--green);color:#fff;
+  font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 14px;min-height:38px}
+a.card:hover .open{background:var(--green2)}
+.how{font-size:13px;color:var(--mut);line-height:1.45}
+.how b{color:var(--ink)}
+.copy{flex:0 0 auto;border:1.5px solid #d7e2d7;background:#f4f8f4;color:var(--green2);
+  font-size:13.5px;font-weight:800;border-radius:10px;padding:9px 14px;min-height:38px;cursor:pointer}
+.copy:hover{background:#e6f3ea}
+.copy.done{background:var(--green);border-color:var(--green);color:#fff}
+
+.empty{display:none;text-align:center;background:#fff;border:1.5px dashed #cfd8cf;border-radius:16px;
+  padding:38px 20px;margin-top:14px}
+.empty.show{display:block}
+.empty h2{margin:0 0 6px;font-size:19px}
+.empty p{margin:0 0 16px;color:var(--mut);font-size:14.5px}
+.empty button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 20px;
+  font-weight:800;min-height:44px;cursor:pointer}
+
+/* Jadwal bola hari ini */
+.jadwal{margin-top:38px}
+.jadwal-head h2{margin:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+  font-size:clamp(27px,4.5vw,36px);font-weight:800;line-height:1.05;color:var(--green2)}
+.jadwal-head h2 em{font-style:normal;color:var(--gold)}
+.jadwal-date{margin-top:5px;color:var(--mut);font-size:14.5px;font-weight:600}
+.jadwal-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.jadwal-search{position:relative;flex:1 1 230px}
+.jadwal-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--mut);pointer-events:none}
+.jadwal-search input{width:100%;min-height:48px;padding:11px 14px 11px 41px;border:1.5px solid #d5ded5;border-radius:13px;
+  background:#fff;color:var(--ink);font-size:16px;box-shadow:0 1px 2px rgba(20,35,28,.05)}
+.jadwal-search input:focus{outline:2px solid #9fd3b6;border-color:var(--green)}
+.jadwal-search input::placeholder{color:#93a198}
+.jadwal-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.refresh{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;border:0;
+  border-radius:13px;padding:11px 17px;min-height:48px;font-size:14.5px;font-weight:800;cursor:pointer}
+.refresh:hover{background:var(--green2)}
+.refresh:disabled{opacity:.65;cursor:wait}
+.refresh svg{width:17px;height:17px}
+.refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jadwal-meta{margin:11px 2px 0;font-size:13.5px;color:var(--mut);font-weight:600}
+.jadwal-meta b{color:var(--green2)}
+.jadwal-meta .live-n{color:#c81e1e}
+.league{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,35,28,.05)}
+.league-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;background:#f0f5f0;border-bottom:1px solid var(--line)}
+.league-head b{font-size:14.5px;color:var(--green2);line-height:1.3}
+.league-head span{flex:0 0 auto;font-size:12px;color:var(--mut);font-weight:700}
+.match{display:grid;grid-template-columns:74px 1fr 64px 1fr;align-items:center;gap:10px;
+  padding:11px 16px;border-bottom:1px solid #eef1ee}
+.match:last-child{border-bottom:0}
+.m-time{text-align:center;line-height:1.25}
+.m-time b{display:block;font-size:15.5px;font-variant-numeric:tabular-nums}
+.m-time small{display:block;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.04em;margin-top:1px}
+.m-home{text-align:right;font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.m-away{text-align:left;font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.m-score{text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;
+  background:#f0f5f0;border-radius:9px;padding:6px 2px;white-space:nowrap}
+.m-score.vs{color:var(--mut);font-size:12px;letter-spacing:.07em}
+.match.is-live .m-score{background:#fdecec;color:#c81e1e}
+.match.is-live .m-home,.match.is-live .m-away{font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.live{background:#c81e1e;color:#fff}
+.pill.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.pill.ft{background:#e8ede8;color:var(--mut)}
+.pill.tunda{background:#fbf3dd;color:#8a6508}
+.jadwal-state{display:none;text-align:center;background:#fff;border:1.5px dashed #cfd8cf;border-radius:16px;
+  padding:34px 20px;margin-top:12px}
+.jadwal-state.show{display:block}
+.jadwal-state h3{margin:0 0 6px;font-size:18px}
+.jadwal-state p{margin:0 auto 16px;color:var(--mut);font-size:14.5px;line-height:1.55;max-width:440px}
+.jadwal-state .row-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.jadwal-state button,.jadwal-state a{background:var(--green);color:#fff;border:0;border-radius:10px;
+  padding:11px 20px;font-weight:800;min-height:44px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;font-size:14.5px}
+.jadwal-state a{background:#eef3ee;color:var(--green2);border:1.5px solid #d7e2d7}
+
+.foot-note{margin:26px 2px 0;color:var(--mut);font-size:13px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:#14231c;color:#fff;font-size:14px;font-weight:700;
+  padding:11px 18px;border-radius:999px;opacity:0;visibility:hidden;transition:.22s;z-index:50;
+  max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .wrap{padding:16px 12px 40px}
+  .grid{grid-template-columns:1fr;gap:11px}
+  .card{padding:16px}
+  .chips button{padding:8px 13px;font-size:13.5px}
+  .match{grid-template-columns:66px 1fr 56px 1fr;padding:10px 12px;gap:7px}
+  .m-home,.m-away{font-size:13.5px}
+  .m-score{font-size:15px}
+  .league-head{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <h1>Mau buka yang mana, <em>Candil?</em></h1>
+    <p>Semua karya dalam satu tempat — tools video, gambar, artikel &amp; SEO, sampai website. Ketik untuk mencari, atau saring per kategori. Jadwal bola hari ini ada di bawah.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="q" placeholder="Cari karya… contoh: thumbnail, artikel, livescore" aria-label="Cari karya" autocomplete="off">
+      <button class="clear" id="clear" type="button" aria-label="Hapus pencarian">✕</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <main class="grid" id="grid"></main>
+
+  <div class="empty" id="empty">
+    <h2>Tidak ketemu</h2>
+    <p>Tidak ada karya yang cocok dengan pencarian dan filter itu.</p>
+    <button id="reset" type="button">Tampilkan semua karya</button>
+  </div>
+
+  <section class="jadwal" id="jadwal" aria-label="Jadwal bola hari ini">
+    <div class="jadwal-head">
+      <h2>Jadwal Bola <em>Hari Ini</em></h2>
+      <div class="jadwal-date" id="jadwalDate">Memuat tanggal…</div>
+    </div>
+    <div class="jadwal-tools">
+      <div class="jadwal-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="jadwalQ" placeholder="Cari kompetisi atau tim…" aria-label="Cari kompetisi atau tim" autocomplete="off">
+      </div>
+      <button class="refresh" id="jadwalRefresh" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>
+        Refresh
+      </button>
+    </div>
+    <div class="chips" id="jadwalChips" role="group" aria-label="Filter status pertandingan"></div>
+    <p class="jadwal-meta" id="jadwalMeta" aria-live="polite">Menghubungi API pertandingan…</p>
+    <div id="jadwalList"></div>
+    <div class="jadwal-state" id="jadwalState"></div>
+  </section>
+
+  <p class="foot-note">Kartu bertanda <b>Space Muse</b> belum punya alamat publik — buka dari daftar Space di Muse dengan nama persis seperti di kartunya. Tombol <b>Salin nama</b> membantu mencarinya.</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+var ICONS = {
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>',
+  gambar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/></svg>',
+  artikel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  website:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg>',
+  lainnya:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>'
+};
+var CATS = [
+  {id:'semua',   label:'Semua'},
+  {id:'video',   label:'Video'},
+  {id:'gambar',  label:'Gambar'},
+  {id:'artikel', label:'Artikel & SEO'},
+  {id:'website', label:'Website'},
+  {id:'lainnya', label:'Lainnya'}
+];
+var CAT_LABEL = {video:'Video',gambar:'Gambar',artikel:'Artikel & SEO',website:'Website',lainnya:'Lainnya'};
+
+/* url kosong = Space Muse tanpa alamat publik, jangan dikarang */
+var ITEMS = [
+  {name:'Karyawan Konten Bola', cat:'video', utama:true,
+   desc:'Video + gambar pertandingan dalam satu website, paket upload siap pakai.',
+   url:'https://karyawan.score808.eu.org/', domain:'karyawan.score808.eu.org'},
+  {name:'Thumbnail Generator Bola', cat:'gambar',
+   desc:'36 template scoreboard + mode Highlights, PNG/JPG 1280×720 & 1920×1080.',
+   url:'https://play.tigoals.my.id/thumbnailyoutubecandil', domain:'play.tigoals.my.id/thumbnailyoutubecandil'},
+  {name:'Candil Image Generator', cat:'gambar',
+   desc:'Gambar jadwal, hasil, per kompetisi & klasemen, lengkap dengan caption.',
+   url:'https://play.tigoals.my.id/gambar-generator.html', domain:'play.tigoals.my.id/gambar-generator.html'},
+  {name:'Candil Artikel Generator', cat:'artikel',
+   desc:'Artikel Blogspot siap copas — English global & Indonesia, schema lengkap.',
+   url:'https://play.tigoals.my.id/artikel-generator.html', domain:'play.tigoals.my.id/artikel-generator.html'},
+  {name:'Keyword Tigoals', cat:'artikel',
+   desc:'Tools keyword SEO brand Tigoals untuk judul, tags, dan kata kunci konten.',
+   url:'https://play.tigoals.my.id/keywoard-tigoals.html', domain:'play.tigoals.my.id/keywoard-tigoals.html'},
+  {name:'Keyword Candil', cat:'artikel',
+   desc:'Tools keyword SEO brand Candil untuk judul, tags, dan kata kunci konten.',
+   url:'https://play.tigoals.my.id/keywoard-candil.html', domain:'play.tigoals.my.id/keywoard-candil.html'},
+  {name:'Football SEO Studio', cat:'artikel',
+   desc:'Judul, deskripsi, tags SEO, dan naskah voice over siap baca.',
+   url:'', space:'Football SEO Studio'},
+  {name:'Tools Jadwal Live YouTube', cat:'video',
+   desc:'Antrean produksi & jadwal Premiere, Copy Jam 20 menit sebelum kick-off.',
+   url:'', space:'Tools Jadwal Live YouTube'},
+  {name:'Tigoals', cat:'website',
+   desc:'Website utama — livescore, jadwal, hasil, dan artikel pertandingan.',
+   url:'https://tigoals.candil.eu.org/', domain:'tigoals.candil.eu.org'},
+  {name:'Tigoals Livescore', cat:'website',
+   desc:'Livescore bahasa Inggris plus artikel terbaru dari Tigoals.',
+   url:'https://livescore.candil.eu.org/', domain:'livescore.candil.eu.org'},
+  {name:'Score808', cat:'website',
+   desc:'Livescore global bahasa Inggris — menit live, bendera, jadwal & hasil.',
+   url:'https://skor.score808.eu.org/', domain:'skor.score808.eu.org'},
+  {name:'YouTube Candil Pro Studio', cat:'website',
+   desc:'Channel YouTube untuk video pertandingan Candil Pro Studio.',
+   url:'https://www.youtube.com/channel/UC9ys_plQC5pZYPDDQJgYRDg', domain:'youtube.com/@CandilProStudio'},
+  {name:'Tools Affiliator Konsisten Karakter', cat:'lainnya',
+   desc:'Konten affiliator dengan karakter konsisten dari foto sendiri.',
+   url:'', space:'Tools Affiliator Konsisten Karakter'}
+];
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+var activeCat = 'semua';
+
+/* ringkasan di kepala */
+(function(){
+  var links = ITEMS.filter(function(i){ return i.url; }).length;
+  var spaces = ITEMS.length - links;
+  $('stats').innerHTML =
+    '<span><b>' + ITEMS.length + '</b> karya</span>' +
+    '<span><b>' + links + '</b> bisa langsung dibuka</span>' +
+    '<span><b>' + spaces + '</b> Space Muse</span>';
+})();
+
+/* chip filter */
+function renderChips(){
+  $('chips').innerHTML = CATS.map(function(c){
+    var n = c.id === 'semua' ? ITEMS.length
+      : ITEMS.filter(function(i){ return i.cat === c.id; }).length;
+    return '<button type="button" data-cat="' + c.id + '"' +
+      (c.id === activeCat ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') +
+      '>' + esc(c.label) + '<span class="n">' + n + '</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('chips').children, function(b){
+    b.onclick = function(){ activeCat = b.dataset.cat; renderChips(); render(); };
+  });
+}
+
+function matches(item, q){
+  if (activeCat !== 'semua' && item.cat !== activeCat) return false;
+  if (!q) return true;
+  var hay = (item.name + ' ' + item.desc + ' ' + CAT_LABEL[item.cat] + ' ' +
+    (item.domain || '') + ' ' + (item.space || '')).toLowerCase();
+  return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+}
+
+function cardHTML(item){
+  var head =
+    '<div class="top"><div class="ico">' + ICONS[item.cat] + '</div>' +
+    (item.utama ? '<span class="badge utama">Utama</span>'
+      : (!item.url ? '<span class="badge space">Space Muse</span>' : '')) +
+    '</div>' +
+    '<div><div class="catlabel">' + esc(CAT_LABEL[item.cat]) + '</div>' +
+    '<h2>' + esc(item.name) + '</h2></div>' +
+    '<p>' + esc(item.desc) + '</p>';
+  if (item.url) {
+    return '<a class="card cat-' + item.cat + '" href="' + esc(item.url) +
+      '" target="_blank" rel="noopener noreferrer">' + head +
+      '<div class="foot"><span class="domain">' + esc(item.domain) + '</span>' +
+      '<span class="open">Buka ↗</span></div></a>';
+  }
+  return '<article class="card cat-' + item.cat + '">' + head +
+    '<div class="foot"><span class="how">Buka di Muse: cari Space <b>“' + esc(item.space) + '”</b></span>' +
+    '<button class="copy" type="button" data-copy="' + esc(item.space) + '">Salin nama</button></div></article>';
+}
+
+function render(){
+  var q = $('q').value.trim().toLowerCase();
+  var list = ITEMS.filter(function(i){ return matches(i, q); });
+  $('grid').innerHTML = list.map(cardHTML).join('');
+  $('empty').className = 'empty' + (list.length ? '' : ' show');
+  $('grid').style.display = list.length ? '' : 'none';
+  $('count').textContent = list.length === ITEMS.length
+    ? 'Menampilkan semua ' + ITEMS.length + ' karya'
+    : 'Menampilkan ' + list.length + ' dari ' + ITEMS.length + ' karya';
+  $('clear').className = 'clear' + ($('q').value ? ' show' : '');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(b){
+    b.onclick = function(){ copyName(b); };
+  });
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2400);
+}
+function copyName(btn){
+  var name = btn.dataset.copy;
+  function done(){
+    btn.textContent = 'Tersalin ✓';
+    btn.classList.add('done');
+    toast('Nama Space tersalin: ' + name);
+    setTimeout(function(){ btn.textContent = 'Salin nama'; btn.classList.remove('done'); }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(name).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = name;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ toast('Salin manual: ' + name); }
+    ta.remove();
+  }
+}
+
+$('q').addEventListener('input', render);
+$('clear').onclick = function(){ $('q').value = ''; render(); $('q').focus(); };
+$('reset').onclick = function(){
+  $('q').value = ''; activeCat = 'semua'; renderChips(); render();
+};
+
+renderChips();
+render();
+
+/* ===== Jadwal Bola Hari Ini — API score/schedules ===== */
+(function(){
+  var API = 'https://dapiab.aifvfjuf56juh.cfd/api/score/schedules';
+  var HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var FILTERS = [
+    {id:'semua', label:'Semua'},
+    {id:'live', label:'Live'},
+    {id:'jadwal', label:'Belum main'},
+    {id:'selesai', label:'Selesai'}
+  ];
+  var all = [], activeFilter = 'semua', loading = false, loadedOnce = false;
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function wib(ts){ return new Date(ts + 7*3600e3); }
+  function wibToday(){ return new Date(Date.now() + 7*3600e3).toISOString().slice(0,10); }
+  function jam(ts){ var d = wib(ts); return pad(d.getUTCHours()) + '.' + pad(d.getUTCMinutes()); }
+  function tanggalLengkap(ts){
+    var d = wib(ts);
+    return HARI[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + BULAN[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function score(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+  function statusOf(m){
+    if (m.state > 0) return 'live';
+    if (m.state === -1) return 'selesai';
+    if (m.state === 0) return 'jadwal';
+    return 'tunda';
+  }
+
+  /* MessagePack decoder (respons API schedules) */
+  function msgpack(buf){
+    var b = new Uint8Array(buf), dv = new DataView(buf), p = 0, dec = new TextDecoder();
+    function str(n){ var s = dec.decode(b.subarray(p, p+n)); p += n; return s; }
+    function val(){
+      var t = b[p++], i, o, a, n, k;
+      if (t < 0x80) return t;
+      if (t >= 0xe0) return t - 256;
+      if (t < 0x90){ o = {}; for (i = 0; i < (t & 15); i++){ k = val(); o[k] = val(); } return o; }
+      if (t < 0xa0){ a = []; for (i = 0; i < (t & 15); i++) a.push(val()); return a; }
+      if (t < 0xc0) return str(t & 31);
+      switch(t){
+        case 0xc0: return null; case 0xc2: return false; case 0xc3: return true;
+        case 0xca: { var v = dv.getFloat32(p); p += 4; return v; }
+        case 0xcb: { var v2 = dv.getFloat64(p); p += 8; return v2; }
+        case 0xcc: return b[p++];
+        case 0xcd: { var v3 = dv.getUint16(p); p += 2; return v3; }
+        case 0xce: { var v4 = dv.getUint32(p); p += 4; return v4; }
+        case 0xcf: { var v5 = Number(dv.getBigUint64(p)); p += 8; return v5; }
+        case 0xd0: { var v6 = dv.getInt8(p); p += 1; return v6; }
+        case 0xd1: { var v7 = dv.getInt16(p); p += 2; return v7; }
+        case 0xd2: { var v8 = dv.getInt32(p); p += 4; return v8; }
+        case 0xd3: { var v9 = Number(dv.getBigInt64(p)); p += 8; return v9; }
+        case 0xd9: return str(b[p++]);
+        case 0xda: n = dv.getUint16(p); p += 2; return str(n);
+        case 0xdb: n = dv.getUint32(p); p += 4; return str(n);
+        case 0xdc: n = dv.getUint16(p); p += 2; a = []; for (i = 0; i < n; i++) a.push(val()); return a;
+        case 0xdd: n = dv.getUint32(p); p += 4; a = []; for (i = 0; i < n; i++) a.push(val()); return a;
+        case 0xde: n = dv.getUint16(p); p += 2; o = {}; for (i = 0; i < n; i++){ k = val(); o[k] = val(); } return o;
+        case 0xdf: n = dv.getUint32(p); p += 4; o = {}; for (i = 0; i < n; i++){ k = val(); o[k] = val(); } return o;
+        case 0xc4: n = b[p++]; p += n; return null;
+        case 0xc5: n = dv.getUint16(p); p += 2 + n; return null;
+        case 0xc6: n = dv.getUint32(p); p += 4 + n; return null;
+        default:
+          if (t >= 0xd4 && t <= 0xd8){ p += [1,2,4,8,16][t - 0xd4] + 1; return null; }
+          throw new Error('MessagePack tidak dikenal: ' + t);
+      }
+    }
+    return val();
+  }
+
+  function renderChipsJadwal(){
+    $('jadwalChips').innerHTML = FILTERS.map(function(f){
+      var n = f.id === 'semua' ? all.length
+        : all.filter(function(m){ return statusOf(m) === f.id; }).length;
+      return '<button type="button" data-filter="' + f.id + '"' +
+        (f.id === activeFilter ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') +
+        '>' + f.label + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('jadwalChips').children, function(b){
+      b.onclick = function(){ activeFilter = b.dataset.filter; renderChipsJadwal(); renderJadwal(); };
+    });
+  }
+
+  function matchRow(m){
+    var st = statusOf(m);
+    var timeCell, scoreCell;
+    if (st === 'live'){
+      timeCell = '<span class="pill live"><i></i>LIVE</span><small>' + jam(m.matchTime_t) + ' WIB</small>';
+      scoreCell = '<div class="m-score">' + score(m.homeScore) + ' - ' + score(m.awayScore) + '</div>';
+    } else if (st === 'selesai'){
+      timeCell = '<span class="pill ft">SELESAI</span><small>' + jam(m.matchTime_t) + ' WIB</small>';
+      scoreCell = '<div class="m-score">' + score(m.homeScore) + ' - ' + score(m.awayScore) + '</div>';
+    } else if (st === 'tunda'){
+      timeCell = '<span class="pill tunda">DITUNDA</span><small>' + jam(m.matchTime_t) + ' WIB</small>';
+      scoreCell = '<div class="m-score vs">VS</div>';
+    } else {
+      timeCell = '<b>' + jam(m.matchTime_t) + '</b><small>WIB</small>';
+      scoreCell = '<div class="m-score vs">VS</div>';
+    }
+    return '<div class="match' + (st === 'live' ? ' is-live' : '') + '">' +
+      '<div class="m-time">' + timeCell + '</div>' +
+      '<div class="m-home">' + esc(m.homeName || '-') + '</div>' +
+      scoreCell +
+      '<div class="m-away">' + esc(m.awayName || '-') + '</div></div>';
+  }
+
+  function renderJadwal(){
+    var q = $('jadwalQ').value.trim().toLowerCase();
+    var list = all.filter(function(m){
+      if (activeFilter !== 'semua' && statusOf(m) !== activeFilter) return false;
+      if (!q) return true;
+      var hay = ((m.leagueEn || '') + ' ' + (m.homeName || '') + ' ' + (m.awayName || '')).toLowerCase();
+      return q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+    });
+    /* urut kick-off, lalu kelompokkan per kompetisi */
+    list.sort(function(a, b){ return a.matchTime_t - b.matchTime_t; });
+    var groups = [], byLeague = {};
+    list.forEach(function(m){
+      var key = m.leagueEn || 'Kompetisi lain';
+      if (!byLeague[key]){ byLeague[key] = {name: key, matches: []}; groups.push(byLeague[key]); }
+      byLeague[key].matches.push(m);
+    });
+    $('jadwalList').innerHTML = groups.map(function(g){
+      return '<div class="league"><div class="league-head"><b>' + esc(g.name) + '</b>' +
+        '<span>' + g.matches.length + ' laga</span></div>' +
+        g.matches.map(matchRow).join('') + '</div>';
+    }).join('');
+
+    var state = $('jadwalState');
+    if (!list.length && loadedOnce){
+      state.innerHTML = '<h3>Tidak ada pertandingan cocok</h3>' +
+        '<p>Coba kata kunci lain, atau tampilkan semua status pertandingan hari ini.</p>' +
+        '<div class="row-btns"><button type="button" id="jadwalReset">Tampilkan semua</button></div>';
+      state.className = 'jadwal-state show';
+      $('jadwalReset').onclick = function(){
+        $('jadwalQ').value = ''; activeFilter = 'semua'; renderChipsJadwal(); renderJadwal();
+      };
+    } else {
+      state.className = 'jadwal-state';
+      state.innerHTML = '';
+    }
+  }
+
+  function setMeta(){
+    var live = all.filter(function(m){ return statusOf(m) === 'live'; }).length;
+    $('jadwalMeta').innerHTML =
+      '<b>' + all.length + '</b> pertandingan hari ini' +
+      (live ? ' • <span class="live-n"><b>' + live + ' live</b></span>' : '') +
+      ' • diperbarui ' + jam(Date.now()) + ' WIB';
+  }
+
+  function showError(){
+    if (all.length){ /* data lama tetap tampil, cukup beri tahu */
+      $('jadwalMeta').innerHTML = 'Gagal memperbarui — menampilkan data terakhir pukul ' + jam(Date.now()) + ' WIB. Tekan Refresh untuk mencoba lagi.';
+      return;
+    }
+    $('jadwalMeta').textContent = '';
+    var state = $('jadwalState');
+    state.innerHTML = '<h3>Jadwal belum bisa dimuat</h3>' +
+      '<p>API pertandingan tidak terhubung dari halaman ini. Coba lagi, atau buka jadwal lengkapnya di Score808.</p>' +
+      '<div class="row-btns"><button type="button" id="jadwalRetry">Coba lagi</button>' +
+      '<a href="https://skor.score808.eu.org/" target="_blank" rel="noopener noreferrer">Buka Score808 ↗</a></div>';
+    state.className = 'jadwal-state show';
+    $('jadwalRetry').onclick = loadJadwal;
+  }
+
+  function loadJadwal(){
+    if (loading) return;
+    loading = true;
+    var btn = $('jadwalRefresh');
+    btn.disabled = true; btn.classList.add('spin');
+    $('jadwalDate').textContent = tanggalLengkap(Date.now()) + ' • jam kick-off WIB';
+    /* urutan parameter wajib: date pertama, lalu lang, timezone */
+    fetch(API + '?date=' + wibToday() + '&lang=4&timezone=7&_t=' + Date.now())
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(function(buf){
+        var data = msgpack(buf);
+        all = (data && data.matchList ? data.matchList : [])
+          .filter(function(m){ return m && m.matchTime_t; });
+        loadedOnce = true;
+        renderChipsJadwal();
+        renderJadwal();
+        setMeta();
+      })
+      .catch(function(){ showError(); })
+      .then(function(){
+        loading = false;
+        btn.disabled = false; btn.classList.remove('spin');
+      });
+  }
+
+  $('jadwalQ').addEventListener('input', renderJadwal);
+  $('jadwalRefresh').onclick = loadJadwal;
+  renderChipsJadwal();
+  loadJadwal();
+  setInterval(function(){ if (!document.hidden) loadJadwal(); }, 60000);
+})();
+</script>
+</body>
+</html>
