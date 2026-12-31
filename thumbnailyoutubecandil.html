@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Thumbnail Generator Bola — Candil Pro</title>
-<meta name="description" content="Generator thumbnail pertandingan sepak bola 1280x720 dengan banyak template scoreboard broadcast profesional, custom background, dan branding Candil Pro.">
+<meta name="description" content="Generator thumbnail pertandingan sepak bola 1280x720 dengan 36 template scoreboard broadcast profesional termasuk posisi logo kiri bertumpuk dan logo berjejer di bawah, mode Jadwal, Live, Hasil, dan Highlights, custom background, dan branding Candil Pro di kiri bawah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,6 +62,7 @@ main{min-width:0}
 .tpl:hover{border-color:#9fd3b6}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chips button{border:1px solid #d7e2d7;background:#f4f8f4;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--green2)}
+.chips button.active{background:var(--green2);color:#fff;border-color:var(--green2)}
 .sliderRow{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin-top:8px}
 .sliderRow label{font-size:13px;font-weight:600;color:var(--mut)}
 .sliderRow output{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
@@ -120,6 +121,7 @@ input[type=color]{width:52px;height:38px;padding:2px;border:1px solid #cfd8cf;bo
           <option value="jadwal" selected>Jadwal (VS)</option>
           <option value="live">Live (skor)</option>
           <option value="hasil">Hasil (skor akhir)</option>
+          <option value="highlights">Highlights (skor akhir besar)</option>
         </select></div>
       <div><label class="f" for="brand">Brand</label>
         <select id="brand">
@@ -142,6 +144,7 @@ input[type=color]{width:52px;height:38px;padding:2px;border:1px solid #cfd8cf;bo
       <label><input type="checkbox" id="showBrand" checked>Brand</label>
       <label><input type="checkbox" id="upperNames" checked>Huruf besar</label>
     </div>
+    <p class="note" style="margin:8px 0 0">Brand tampil di <b>kiri bawah</b> thumbnail, semua template termasuk Highlights.</p>
     <div class="row">
       <div><label class="f" for="logoHomeFile">Logo tuan rumah (upload)</label><input type="file" id="logoHomeFile" accept="image/*"></div>
       <div><label class="f" for="logoAwayFile">Logo tamu (upload)</label><input type="file" id="logoAwayFile" accept="image/*"></div>
@@ -194,9 +197,16 @@ input[type=color]{width:52px;height:38px;padding:2px;border:1px solid #cfd8cf;bo
   </section>
 
   <section class="card">
-    <h2><span class="n">4</span>Template Scoreboard (20)</h2>
+    <h2><span class="n">4</span>Template Scoreboard (36)</h2>
+    <div class="chips" id="tplFilter" style="margin:0 0 10px">
+      <button type="button" data-filter="all" class="active">Semua (36)</button>
+      <button type="button" data-filter="baru">Baru (8)</button>
+      <button type="button" data-filter="kiri">Logo Kiri (4)</button>
+      <button type="button" data-filter="bawah">Logo Bawah (4)</button>
+      <button type="button" data-filter="hl">Cocok Highlights</button>
+    </div>
     <div class="tplGrid" id="tplGrid"></div>
-    <p class="note" style="margin-top:10px">8 template posisi baru: scorebug kiri bawah, panel kanan vertikal, diagonal split, kartu tengah melayang, bar atas + skor bawah, logo raksasa hook tengah, lower-third broadcast, dan poster matchday. Template adalah gaya visual terinspirasi siaran televisi sepak bola, bukan template resmi dan tanpa logo resmi liga. Nama kompetisi mengikuti data pertandingan yang dipilih.</p>
+    <p class="note" style="margin-top:10px">8 template posisi logo baru: <b>logo kiri bertumpuk</b> (Logo Kiri Bertumpuk, Logo Kiri Baris Skor, Logo Kiri Diagonal, Logo Kiri Kartu) dengan nama, skor, dan hook di kanan; dan <b>logo berjejer di bawah</b> (Logo Bawah Berjejer, Logo Bawah Strip TV, Logo Bawah Dua Panel, Logo Bawah Poster) dengan hook dan skor besar di atas. Semua jalan di mode Jadwal, Live, Hasil, dan <b>Highlights</b> (badge HIGHLIGHTS, skor akhir besar, hook highlights, nama file SEO highlights), brand tetap kiri bawah tanpa tabrakan, watermark kanan bawah. Template adalah gaya visual terinspirasi siaran televisi sepak bola, bukan template resmi dan tanpa logo resmi liga.</p>
   </section>
 </main>
 
@@ -251,14 +261,30 @@ var TEMPLATES=[
 {id:'neon', name:'Neon Night', desc:'Glow cyan-magenta', bg:'navy', accent:'#00e5ff', accent2:'#ff2ea6', panel:'rgba(5,8,28,.86)', panel2:'rgba(10,16,44,.95)', text:'#ffffff', darkText:'#ffffff', sub:'#a8ecff', shape:'round', layout:'center', badge:'BIG MATCH', glow:true},
 {id:'gold', name:'Gold Premium', desc:'Hitam-emas mewah', bg:'gold', accent:'#d4af37', accent2:'#fff0b3', panel:'rgba(14,11,4,.90)', panel2:'rgba(255,248,220,.97)', text:'#fff7dd', darkText:'#241a02', sub:'#e8d193', shape:'pill', layout:'center', badge:'PREMIUM MATCH'},
 {id:'candil', name:'Candil Pro Studio', desc:'Krem, hijau, emas — brand utama', bg:'pitch', accent:'#c99a2c', accent2:'#0c6b3f', panel:'rgba(8,42,26,.90)', panel2:'rgba(255,251,238,.97)', text:'#ffffff', darkText:'#0a2e1c', sub:'#cfe8d6', shape:'round', layout:'center', badge:'MATCHDAY'},
-{id:'bug', name:'Scorebug TV Kiri Bawah', desc:'Baru • scoreboard ramping kiri bawah ala siaran TV', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'bug', badge:'MATCHDAY'},
-{id:'side', name:'Panel Kanan Vertikal', desc:'Baru • panel info vertikal di kanan, hook besar di kiri', bg:'navy', accent:'#f5c518', accent2:'#2f7bff', panel:'rgba(4,18,48,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#041c4d', sub:'#bcd4ff', shape:'sharp', layout:'side', badge:'MATCHDAY'},
-{id:'diagonal', name:'Diagonal Split', desc:'Baru • dua tim dipisah garis diagonal tegas', bg:'stadium', accent:'#0c6b3f', accent2:'#c81e1e', panel:'rgba(10,14,22,.92)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#10131a', sub:'#d5dde8', shape:'diag', layout:'diagonal', badge:'BIG MATCH'},
-{id:'card', name:'Kartu Tengah Melayang', desc:'Baru • kartu broadcast melayang di tengah', bg:'stadium', accent:'#c99a2c', accent2:'#0c6b3f', panel:'rgba(10,26,20,.92)', panel2:'rgba(255,251,238,.98)', text:'#ffffff', darkText:'#0a2e1c', sub:'#cfe8d6', shape:'round', layout:'card', badge:'MATCHDAY'},
-{id:'topbar', name:'Bar Atas + Skor Bawah', desc:'Baru • bar kompetisi di atas, skor di bawah', bg:'purple', accent:'#00c2ff', accent2:'#7b2ff7', panel:'rgba(20,8,52,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#1c0b3d', sub:'#cfc2ff', shape:'sharp', layout:'topbar', badge:'MATCHDAY'},
-{id:'versus', name:'Logo Raksasa + Hook Tengah', desc:'Baru • logo sangat besar, hook di tengah', bg:'pitch', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(8,32,20,.92)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0a2418', sub:'#cfe8d6', shape:'round', layout:'versus', badge:'BIG MATCH'},
-{id:'lower', name:'Lower-Third Broadcast', desc:'Baru • judul besar kiri + strip bawah ala berita TV', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'lower', badge:'MATCHDAY'},
-{id:'poster', name:'Poster Matchday', desc:'Baru • poster editorial, nama raksasa bertumpuk', bg:'navy', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(5,14,36,.92)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#061a4a', sub:'#b9cdf5', shape:'sharp', layout:'poster', badge:'MATCHDAY'}
+{id:'bug', name:'Scorebug TV Kiri Bawah', desc:'scoreboard ramping kiri bawah ala siaran TV', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'bug', badge:'MATCHDAY'},
+{id:'side', name:'Panel Kanan Vertikal', desc:'panel info vertikal di kanan, hook besar di kiri', bg:'navy', accent:'#f5c518', accent2:'#2f7bff', panel:'rgba(4,18,48,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#041c4d', sub:'#bcd4ff', shape:'sharp', layout:'side', badge:'MATCHDAY'},
+{id:'diagonal', name:'Diagonal Split', desc:'dua tim dipisah garis diagonal tegas', bg:'stadium', accent:'#0c6b3f', accent2:'#c81e1e', panel:'rgba(10,14,22,.92)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#10131a', sub:'#d5dde8', shape:'diag', layout:'diagonal', badge:'BIG MATCH'},
+{id:'card', name:'Kartu Tengah Melayang', desc:'kartu broadcast melayang di tengah', bg:'stadium', accent:'#c99a2c', accent2:'#0c6b3f', panel:'rgba(10,26,20,.92)', panel2:'rgba(255,251,238,.98)', text:'#ffffff', darkText:'#0a2e1c', sub:'#cfe8d6', shape:'round', layout:'card', badge:'MATCHDAY'},
+{id:'topbar', name:'Bar Atas + Skor Bawah', desc:'bar kompetisi di atas, skor di bawah', bg:'purple', accent:'#00c2ff', accent2:'#7b2ff7', panel:'rgba(20,8,52,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#1c0b3d', sub:'#cfc2ff', shape:'sharp', layout:'topbar', badge:'MATCHDAY'},
+{id:'versus', name:'Logo Raksasa + Hook Tengah', desc:'logo sangat besar, hook di tengah', bg:'pitch', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(8,32,20,.92)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0a2418', sub:'#cfe8d6', shape:'round', layout:'versus', badge:'BIG MATCH'},
+{id:'lower', name:'Lower-Third Broadcast', desc:'judul besar kiri + strip bawah ala berita TV', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.97)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'lower', badge:'MATCHDAY'},
+{id:'poster', name:'Poster Matchday', desc:'Poster editorial, nama raksasa bertumpuk', bg:'navy', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(5,14,36,.92)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#061a4a', sub:'#b9cdf5', shape:'sharp', layout:'poster', badge:'MATCHDAY'},
+{id:'replay', name:'Highlights Replay', desc:'Baru • tombol play besar di tengah, khusus cuplikan', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(10,12,20,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'round', layout:'replay', badge:'MATCHDAY'},
+{id:'rows', name:'Baris Skor Broadcast', desc:'Baru • dua baris tim + skor besar kanan ala hasil TV', bg:'navy', accent:'#f5c518', accent2:'#2f7bff', panel:'rgba(4,18,48,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#041c4d', sub:'#bcd4ff', shape:'sharp', layout:'rows', badge:'MATCHDAY'},
+{id:'halves', name:'Split Vertikal Dua Warna', desc:'Baru • layar terbagi dua warna, satu tim tiap sisi', bg:'pitch', accent:'#0c6b3f', accent2:'#c81e1e', panel:'rgba(8,20,16,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0a2418', sub:'#cfe8d6', shape:'round', layout:'halves', badge:'BIG MATCH'},
+{id:'frame', name:'Bingkai Broadcast', desc:'Baru • bingkai siaran + sudut tegas, hitam emas', bg:'gold', accent:'#d4af37', accent2:'#fff0b3', panel:'rgba(14,11,4,.92)', panel2:'rgba(255,248,220,.98)', text:'#fff7dd', darkText:'#241a02', sub:'#e8d193', shape:'sharp', layout:'frame', badge:'MATCHDAY'},
+{id:'circle', name:'Lingkaran Skor Tengah', desc:'Baru • skor dalam lingkaran besar di tengah', bg:'purple', accent:'#00c2ff', accent2:'#7b2ff7', panel:'rgba(20,8,52,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#1c0b3d', sub:'#cfc2ff', shape:'round', layout:'circle', badge:'MATCHDAY'},
+{id:'ticker', name:'Ticker Bawah TV', desc:'Baru • strip info bawah ala berita olahraga TV', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.96)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'ticker', badge:'MATCHDAY'},
+{id:'headline', name:'Headline Atas Raksasa', desc:'Baru • hook raksasa di atas, logo + skor di bawah', bg:'navy', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(5,14,36,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#061a4a', sub:'#b9cdf5', shape:'sharp', layout:'headline', badge:'BIG MATCH'},
+{id:'ribbon', name:'Pita Diagonal', desc:'pita miring melintasi layar berisi hook', bg:'red', accent:'#ff4b33', accent2:'#ffd21f', panel:'rgba(16,10,24,.92)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#16101f', sub:'#ffc9bd', shape:'diag', layout:'ribbon', badge:'MATCHDAY'},
+{id:'leftstack', name:'Logo Kiri Bertumpuk', desc:'Baru • logo atas-bawah di panel kiri, hook + skor besar kanan', bg:'navy', accent:'#f5c518', accent2:'#2f7bff', panel:'rgba(4,18,48,.96)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#041c4d', sub:'#bcd4ff', shape:'sharp', layout:'leftstack', badge:'MATCHDAY'},
+{id:'leftrows', name:'Logo Kiri Baris Skor', desc:'Baru • logo kiri bertumpuk, nama + skor besar tiap baris', bg:'stadium', accent:'#e11d2e', accent2:'#f5c518', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'sharp', layout:'leftrows', badge:'MATCHDAY'},
+{id:'leftdiag', name:'Logo Kiri Diagonal', desc:'Baru • panel diagonal kiri isi logo bertumpuk, nama + skor kanan', bg:'pitch', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(8,32,20,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0a2418', sub:'#cfe8d6', shape:'diag', layout:'leftdiag', badge:'BIG MATCH'},
+{id:'leftcard', name:'Logo Kiri Kartu', desc:'Baru • kartu kiri isi logo bertumpuk, hook + skor kanan', bg:'purple', accent:'#00c2ff', accent2:'#7b2ff7', panel:'rgba(20,8,52,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#1c0b3d', sub:'#cfc2ff', shape:'round', layout:'leftcard', badge:'MATCHDAY'},
+{id:'bottomlogos', name:'Logo Bawah Berjejer', desc:'Baru • hook + skor besar di atas, logo kiri-kanan di bawah', bg:'stadium', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(8,12,20,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0b1220', sub:'#c7d2e0', shape:'round', layout:'bottomlogos', badge:'MATCHDAY'},
+{id:'bottombar', name:'Logo Bawah Strip TV', desc:'Baru • strip bawah logo kiri-kanan + skor tengah, hook besar atas', bg:'navy', accent:'#4da3ff', accent2:'#f5c518', panel:'rgba(4,18,48,.96)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#041c4d', sub:'#bcd4ff', shape:'sharp', layout:'bottombar', badge:'MATCHDAY'},
+{id:'bottomsplit', name:'Logo Bawah Dua Panel', desc:'Baru • dua panel bawah kiri-kanan, hook + skor besar di atas', bg:'pitch', accent:'#f5c518', accent2:'#e11d2e', panel:'rgba(8,32,20,.94)', panel2:'rgba(255,255,255,.98)', text:'#ffffff', darkText:'#0a2418', sub:'#cfe8d6', shape:'round', layout:'bottomsplit', badge:'BIG MATCH'},
+{id:'bottomposter', name:'Logo Bawah Poster', desc:'Baru • logo sudut bawah kiri-kanan, headline + skor di atas', bg:'gold', accent:'#d4af37', accent2:'#fff0b3', panel:'rgba(14,11,4,.92)', panel2:'rgba(255,248,220,.98)', text:'#fff7dd', darkText:'#241a02', sub:'#e8d193', shape:'sharp', layout:'bottomposter', badge:'MATCHDAY'}
 ];
 var tplById={};TEMPLATES.forEach(function(t){tplById[t.id]=t;});
 
@@ -439,10 +465,33 @@ function drawNameLeft(x,px,cy,name,maxW,tpl,s,base,color){
  x.fillText(name,px,cy);
  x.restore();return size;
 }
+function drawNameRight(x,px,cy,name,maxW,tpl,s,base,color){
+ x.save();x.textAlign='right';x.textBaseline='middle';
+ x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=10*s;x.shadowOffsetY=3*s;
+ x.fillStyle=color||tpl.text;
+ var size=fitFont(x,name,maxW,(base||72)*s,'800',COND);
+ x.font='800 '+size+'px '+COND;
+ x.fillText(name,px,cy);
+ x.restore();return size;
+}
+function drawBigCenter(x,cx,cy,text,maxW,tpl,s,base,color){
+ x.save();x.textAlign='center';x.textBaseline='middle';
+ x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=14*s;x.shadowOffsetY=5*s;
+ x.fillStyle=color||tpl.text;
+ var size=fitFont(x,text,maxW,base*s,'800',COND);
+ x.font='800 '+size+'px '+COND;
+ x.fillText(text,cx,cy);
+ x.restore();return size;
+}
+function modeHook(d){
+ return (d.hook||(d.mode==='highlights'?'HIGHLIGHTS':(d.mode==='live'?'LIVE NOW':(d.mode==='hasil'?'FULL TIME':'BIG MATCH')))).toUpperCase();
+}
+function scoreLabel(d){return d.mode==='jadwal'?'VS':(d.hs+' - '+d.as);}
 function centerBadge(x,cx,cy,d,tpl,accent,s,scale){
  scale=scale||1;
+ var hl=d.mode==='highlights';
  var label=d.mode==='jadwal'?'VS':(d.hs+' - '+d.as);
- var w=(d.mode==='jadwal'?170:230)*s*scale,h=118*s*scale;
+ var w=(d.mode==='jadwal'?170:(hl?272:230))*s*scale,h=(hl?150:118)*s*scale;
  x.save();
  x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=20*s;x.shadowOffsetY=8*s;
  panelPath(x,cx-w/2,cy-h/2,w,h,tpl.shape,s);
@@ -455,9 +504,14 @@ function centerBadge(x,cx,cy,d,tpl,accent,s,scale){
  x.fillStyle=tpl.accent2;x.fillRect(cx-w/2,cy+h/2-7*s*scale,w,7*s*scale);
  x.restore();
  x.fillStyle=tpl.text;x.textAlign='center';x.textBaseline='middle';
- var fs=fitFont(x,label,w-36*s,(d.mode==='jadwal'?84:78)*s*scale,'800',COND);
+ if(hl){
+  x.fillStyle=accent;x.font='800 '+(23*s*scale)+'px '+COND;
+  x.fillText('FULL TIME',cx,cy-h/2+34*s*scale);
+  x.fillStyle=tpl.text;
+ }
+ var fs=fitFont(x,label,w-36*s,(d.mode==='jadwal'?84:(hl?96:78))*s*scale,'800',COND);
  x.font='800 '+fs+'px '+COND;
- x.fillText(label,cx,cy+8*s*scale);
+ x.fillText(label,cx,cy+(hl?24:8)*s*scale);
  x.restore();
 }
 function pillText(x,cx,cy,text,bg,fg,s,fs,weight,padX){
@@ -486,27 +540,16 @@ function draw(x,W,H,tplId){
  x.fillStyle=tpl.accent2;x.fillRect(0,8*s,W*.32,4*s);
 
  var L=tpl.layout;
- var customHead=(L==='topbar'||L==='poster');
- /* brand kiri atas */
- if(d.showBrand&&!customHead){
-  x.save();x.font='800 '+(27*s)+'px '+COND;
-  var bw=x.measureText(d.brand).width+52*s;
-  panelPath(x,34*s,30*s,bw,48*s,tpl.shape,s);
-  x.fillStyle=tpl.panel;x.fill();
-  x.lineWidth=2.5*s;x.strokeStyle=accent;x.stroke();
-  x.fillStyle=accent;x.beginPath();x.arc(58*s,54*s,7*s,0,7);x.fill();
-  x.fillStyle=tpl.text;x.textAlign='left';x.textBaseline='middle';
-  x.fillText(d.brand,74*s,56*s);
-  x.restore();
- }
+ var customHead=(L==='topbar'||L==='poster'||L==='frame');
+ /* brand digambar terakhir di kiri bawah (drawBrand), semua template */
  /* badge kanan atas */
- var badge=d.mode==='live'?'● LIVE':(d.mode==='hasil'?'FULL TIME':tpl.badge);
+ var badge=d.mode==='live'?'● LIVE':(d.mode==='highlights'?'► HIGHLIGHTS':(d.mode==='hasil'?'FULL TIME':tpl.badge));
  if(!customHead&&L!=='side'){
  x.save();x.font='800 '+(25*s)+'px '+COND;
  var gw=x.measureText(badge).width+48*s;
  panelPath(x,W-34*s-gw,30*s,gw,48*s,tpl.shape,s);
- x.fillStyle=d.mode==='live'?'#c81e1e':accent;x.fill();
- x.fillStyle=d.mode==='live'?'#ffffff':(tpl.light?'#ffffff':tpl.darkText);
+ x.fillStyle=(d.mode==='live'||d.mode==='highlights')?'#c81e1e':accent;x.fill();
+ x.fillStyle=(d.mode==='live'||d.mode==='highlights')?'#ffffff':(tpl.light?'#ffffff':tpl.darkText);
  if(tpl.id==='neon'||tpl.id==='premier')x.fillStyle='#0b1220';
  x.textAlign='center';x.textBaseline='middle';
  x.fillText(badge,W-34*s-gw/2,56*s);
@@ -514,7 +557,7 @@ function draw(x,W,H,tplId){
  }
 
  /* kompetisi */
- if(d.showLeague&&d.league&&['topbar','poster','side','lower','card'].indexOf(L)<0){
+ if(d.showLeague&&d.league&&['topbar','poster','side','lower','card','frame','headline','leftstack','leftrows','leftdiag','leftcard','bottomlogos','bottombar','bottomsplit','bottomposter'].indexOf(L)<0){
   var lg=d.league.toUpperCase();
   x.save();x.textAlign='center';x.textBaseline='middle';
   x.shadowColor=tpl.light?'rgba(255,255,255,.7)':'rgba(0,0,0,.7)';x.shadowBlur=10*s;
@@ -527,7 +570,7 @@ function draw(x,W,H,tplId){
   x.fillStyle=accent;x.fillRect(W/2-70*s,86*s,140*s,4*s);
  }
 
- var dateText=d.ts?(fmtDate(d.ts)+'  •  '+fmtJam(d.ts)):'';
+ var dateText=d.ts?(d.mode==='highlights'?fmtDate(d.ts):(fmtDate(d.ts)+'  •  '+fmtJam(d.ts))):'';
  if(L==='bug'){
   /* logo tengah, scorebug ramping kiri bawah ala siaran TV */
   drawLogo(x,W*.27,H*.37,228*s,state.homeLogo,d.home,tpl,accent,s);
@@ -536,14 +579,14 @@ function draw(x,W,H,tplId){
   drawName(x,W*.73,H*.595,away,W*.40,tpl,s,58);
   centerBadge(x,W/2,H*.37,d,tpl,accent,s,1.05);
   if(d.hook)hookRibbon(x,W/2,128*s,d.hook,tpl,accent,s);
-  var bx=44*s,by=H-136*s,bw2=604*s,bh2=104*s;
+  var bx=44*s,by=H-198*s,bw2=604*s,bh2=104*s;
   x.save();
   x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
   x.fillStyle=tpl.panel;x.fillRect(bx,by,bw2,bh2);
   x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
   x.fillStyle=d.mode==='live'?'#c81e1e':accent;x.fillRect(bx,by,124*s,bh2);
   x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';
-  var bugLabel=d.mode==='live'?'LIVE':(d.mode==='hasil'?'FULL TIME':(d.ts?fmtJam(d.ts).replace(' WIB',''):'VS'));
+  var bugLabel=d.mode==='live'?'LIVE':(d.mode==='highlights'?'HIGHLIGHTS':(d.mode==='hasil'?'FULL TIME':(d.ts?fmtJam(d.ts).replace(' WIB',''):'VS')));
   var blfs=fitFont(x,bugLabel,108*s,34*s,'800',COND);
   x.font='800 '+blfs+'px '+COND;
   x.fillText(bugLabel,bx+62*s,by+bh2/2-(d.mode==='jadwal'&&d.ts?14*s:0));
@@ -561,7 +604,7 @@ function draw(x,W,H,tplId){
    x.fillText(d.mode==='jadwal'?'-':String(r[1]),bx+bw2-24*s,ry+2*s);
   });
   x.restore();
-  if(d.showDate&&dateText)pillText(x,W-296*s,H-84*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,25,700,44);
+  if(d.showDate&&dateText)pillText(x,W-296*s,H-146*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,25,700,44);
  }else if(L==='side'){
   /* panel vertikal kanan, hook raksasa di kiri */
   var px2=W*.665,pw2=W-px2,cx2=px2+pw2/2;
@@ -570,7 +613,7 @@ function draw(x,W,H,tplId){
   x.fillStyle=accent;x.fillRect(px2,0,8*s,H);
   x.fillStyle=tpl.accent2;x.fillRect(px2+8*s,0,3*s,H);
   x.restore();
-  pillText(x,cx2,62*s,badge,d.mode==='live'?'#c81e1e':accent,d.mode==='live'?'#ffffff':'#14100a',s,25,800,42);
+  pillText(x,cx2,62*s,badge,(d.mode==='live'||d.mode==='highlights')?'#c81e1e':accent,(d.mode==='live'||d.mode==='highlights')?'#ffffff':'#14100a',s,25,800,42);
   if(d.showLeague&&d.league){
    x.save();x.textAlign='center';x.textBaseline='middle';x.fillStyle=tpl.sub;
    var slfs=fitFont(x,d.league.toUpperCase(),pw2-52*s,29*s,'700',COND);
@@ -582,7 +625,7 @@ function draw(x,W,H,tplId){
   centerBadge(x,cx2,H*.545,d,tpl,accent,s,.72);
   drawLogo(x,cx2,H*.695,166*s,state.awayLogo,d.away,tpl,accent,s);
   drawName(x,cx2,H*.832,away,pw2-44*s,tpl,s,45);
-  var sideHook=(d.hook||(d.mode==='live'?'LIVE NOW':(d.mode==='hasil'?'FULL TIME':'MATCHDAY'))).toUpperCase();
+  var sideHook=(d.hook||(d.mode==='live'?'LIVE NOW':(d.mode==='highlights'?'HIGHLIGHTS':(d.mode==='hasil'?'FULL TIME':'MATCHDAY')))).toUpperCase();
   var words=sideHook.split(' ');
   if(words.length>1){
    var mid=Math.ceil(words.length/2);
@@ -608,7 +651,7 @@ function draw(x,W,H,tplId){
   drawName(x,W*.75,H*.825,away,W*.40,tpl,s,58);
   centerBadge(x,W/2,H*.48,d,tpl,accent,s,1.05);
   if(d.hook)hookRibbon(x,W/2,128*s,d.hook,tpl,accent,s);
-  if(d.showDate&&dateText)pillText(x,W*.235,H-54*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,25,700,44);
+  if(d.showDate&&dateText)pillText(x,W*.68,H-54*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,25,700,44);
  }else if(L==='card'){
   /* kartu broadcast melayang di tengah */
   var kx=W*.08,ky=H*.175,kw=W*.84,kh=H*.595;
@@ -641,18 +684,13 @@ function draw(x,W,H,tplId){
   x.fillStyle=tpl.panel;x.fillRect(0,0,W,94*s);
   x.fillStyle=accent;x.fillRect(0,94*s,W,6*s);
   x.textBaseline='middle';
-  if(d.showBrand){
-   x.fillStyle=accent;x.beginPath();x.arc(52*s,47*s,8*s,0,7);x.fill();
-   x.fillStyle=tpl.text;x.textAlign='left';x.font='800 '+(29*s)+'px '+COND;
-   x.fillText(d.brand,70*s,49*s);
-  }
   if(d.showLeague&&d.league){
    x.fillStyle='#ffffff';x.textAlign='center';
    var tlfs=fitFont(x,d.league.toUpperCase(),W*.42,38*s,'700',COND);
    x.font='700 '+tlfs+'px '+COND;
    x.fillText(d.league.toUpperCase(),W/2,49*s);
   }
-  x.fillStyle=d.mode==='live'?'#ff5a5a':accent;x.textAlign='right';
+  x.fillStyle=(d.mode==='live'||d.mode==='highlights')?'#ff5a5a':accent;x.textAlign='right';
   x.font='800 '+(29*s)+'px '+COND;
   x.fillText(badge,W-44*s,49*s);
   x.restore();
@@ -662,7 +700,7 @@ function draw(x,W,H,tplId){
   drawName(x,W*.73,H*.63,away,W*.40,tpl,s,56);
   centerBadge(x,W/2,H*.405,d,tpl,accent,s,1.05);
   if(d.hook)hookRibbon(x,W/2,142*s,d.hook,tpl,accent,s);
-  var tx=44*s,ty=H-144*s,tw=W-88*s,th=94*s;
+  var tx=44*s,ty=H-178*s,tw=W-88*s,th=94*s;
   x.save();
   x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
   x.fillStyle=tpl.panel;x.fillRect(tx,ty,tw,th);
@@ -677,7 +715,7 @@ function draw(x,W,H,tplId){
   x.font='800 '+tafs+'px '+COND;x.fillText(away,tx+tw-36*s,ty+th/2+2*s);
   x.textAlign='center';x.fillStyle=accent;
   var tscore=d.mode==='jadwal'?'VS':(d.hs+' - '+d.as);
-  x.font='800 '+(58*s)+'px '+COND;
+  x.font='800 '+((d.mode==='highlights'?66:58)*s)+'px '+COND;
   x.fillText(tscore,W/2,ty+(d.showDate&&d.ts?34*s:th/2+2*s));
   if(d.showDate&&d.ts){
    x.fillStyle=tpl.sub;x.font='600 '+(23*s)+'px '+COND;
@@ -730,19 +768,329 @@ function draw(x,W,H,tplId){
   centerBadge(x,lx+lw/2,ly+lh/2+4*s,d,tpl,accent,s,.62);
  }else if(L==='poster'){
   /* poster editorial: nama raksasa bertumpuk + logo kolom kanan */
-  pillText(x,W-168*s,58*s,badge,d.mode==='live'?'#c81e1e':accent,d.mode==='live'?'#ffffff':'#14100a',s,25,800,42);
+  pillText(x,W-190*s,58*s,badge,(d.mode==='live'||d.mode==='highlights')?'#c81e1e':accent,(d.mode==='live'||d.mode==='highlights')?'#ffffff':'#14100a',s,25,800,42);
   if(d.showLeague&&d.league)drawNameLeft(x,56*s,118*s,d.league.toUpperCase(),W*.58,tpl,s,34,accent);
   x.fillStyle=accent;x.fillRect(58*s,148*s,190*s,7*s);
   drawNameLeft(x,56*s,H*.335,home,W*.57,tpl,s,102);
-  drawNameLeft(x,56*s,H*.335+96*s,d.mode==='jadwal'?'VS':(d.hs+' - '+d.as),W*.40,tpl,s,72,accent);
+  drawNameLeft(x,56*s,H*.335+96*s,d.mode==='jadwal'?'VS':(d.hs+' - '+d.as),W*.40,tpl,s,d.mode==='highlights'?92:72,accent);
   drawNameLeft(x,56*s,H*.335+200*s,away,W*.57,tpl,s,102);
   drawLogo(x,W*.805,H*.295,232*s,state.homeLogo,d.home,tpl,accent,s);
   drawLogo(x,W*.805,H*.685,232*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
   x.save();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=3*s;
   x.beginPath();x.moveTo(W*.805,H*.44);x.lineTo(W*.805,H*.54);x.stroke();x.restore();
   if(d.hook)hookRibbon(x,W*.28,H*.815,d.hook,tpl,accent,s);
-  if(d.showDate&&dateText)drawNameLeft(x,56*s,H-96*s,dateText.toUpperCase(),W*.58,tpl,s,31,tpl.sub);
-  if(d.showBrand)drawNameLeft(x,56*s,H-50*s,d.brand,W*.40,tpl,s,31,accent);
+  if(d.showDate&&dateText)drawNameLeft(x,56*s,H-112*s,dateText.toUpperCase(),W*.58,tpl,s,31,tpl.sub);
+ }else if(L==='replay'){
+  /* Highlights Replay: tombol play besar di tengah */
+  drawLogo(x,W*.26,H*.40,230*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.74,H*.40,230*s,state.awayLogo,d.away,tpl,accent,s);
+  drawName(x,W*.26,H*.635,home,W*.36,tpl,s,58);
+  drawName(x,W*.74,H*.635,away,W*.36,tpl,s,58);
+  x.save();
+  x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=24*s;x.shadowOffsetY=8*s;
+  x.beginPath();x.arc(W/2,H*.40,74*s,0,7);
+  x.fillStyle='#c81e1e';x.fill();
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.lineWidth=6*s;x.strokeStyle='rgba(255,255,255,.92)';x.stroke();
+  x.beginPath();
+  x.moveTo(W/2-24*s,H*.40-36*s);x.lineTo(W/2-24*s,H*.40+36*s);x.lineTo(W/2+40*s,H*.40);
+  x.closePath();x.fillStyle='#ffffff';x.fill();
+  x.restore();
+  centerBadge(x,W/2,H*.635,d,tpl,accent,s,.95);
+  bottomInfo(x,W,H,d,tpl,accent,s,dateText);
+ }else if(L==='rows'){
+  /* Baris Skor Broadcast: dua baris tim, skor besar kanan */
+  [[home,d.hs,state.homeLogo,d.home,accent,H*.215],[away,d.as,state.awayLogo,d.away,tpl.accent2,H*.44]].forEach(function(r){
+   var rx=W*.09,rw=W*.82,rh=H*.19,ry=r[5];
+   x.save();
+   x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
+   x.fillStyle=tpl.panel;x.fillRect(rx,ry,rw,rh);
+   x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+   x.fillStyle=r[4];x.fillRect(rx,ry,12*s,rh);
+   x.restore();
+   drawLogo(x,rx+92*s,ry+rh/2,112*s,r[2],r[3],tpl,r[4],s);
+   drawNameLeft(x,rx+176*s,ry+rh/2,r[0],rw*.58,tpl,s,58);
+   x.save();x.textAlign='right';x.textBaseline='middle';
+   x.fillStyle=r[4];x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=8*s;
+   x.font='800 '+((d.mode==='highlights'?96:84)*s)+'px '+COND;
+   x.fillText(d.mode==='jadwal'?'VS':String(r[1]),rx+rw-40*s,ry+rh/2+4*s);
+   x.restore();
+  });
+  bottomInfo(x,W,H,d,tpl,accent,s,dateText);
+ }else if(L==='halves'){
+  /* Split Vertikal Dua Warna */
+  x.save();x.globalAlpha=.5;
+  x.fillStyle=accent;x.fillRect(0,0,W/2,H);
+  x.fillStyle=tpl.accent2;x.fillRect(W/2,0,W/2,H);
+  x.globalAlpha=1;x.fillStyle='rgba(255,255,255,.9)';x.fillRect(W/2-3*s,0,6*s,H);
+  x.restore();
+  drawLogo(x,W*.25,H*.40,240*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.75,H*.40,240*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,W*.25,H*.65,home,W*.42,tpl,s,62);
+  drawName(x,W*.75,H*.65,away,W*.42,tpl,s,62);
+  centerBadge(x,W/2,H*.40,d,tpl,accent,s,1.05);
+  bottomInfo(x,W,H,d,tpl,accent,s,dateText);
+ }else if(L==='frame'){
+  /* Bingkai Broadcast hitam emas */
+  x.save();
+  x.strokeStyle=accent;x.lineWidth=4*s;x.strokeRect(28*s,28*s,W-56*s,H-56*s);
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2*s;x.strokeRect(42*s,42*s,W-84*s,H-84*s);
+  x.strokeStyle=accent;x.lineWidth=10*s;x.lineCap='square';
+  [[28,28,1,1],[W/s-28,28,-1,1],[28,H/s-28,1,-1],[W/s-28,H/s-28,-1,-1]].forEach(function(c){
+   x.beginPath();
+   x.moveTo(c[0]*s+c[2]*64*s,c[1]*s);x.lineTo(c[0]*s,c[1]*s);x.lineTo(c[0]*s,c[1]*s+c[3]*64*s);
+   x.stroke();
+  });
+  x.restore();
+  if(d.showLeague&&d.league){
+   x.save();x.textAlign='center';x.textBaseline='middle';x.fillStyle=tpl.sub;
+   var flfs=fitFont(x,d.league.toUpperCase(),W*.46,34*s,'700',COND);
+   x.font='700 '+flfs+'px '+COND;
+   try{x.letterSpacing=(3*s)+'px';}catch(e){}
+   x.fillText(d.league.toUpperCase(),W/2,76*s);x.restore();
+  }
+  pillText(x,W-196*s,76*s,badge,(d.mode==='live'||d.mode==='highlights')?'#c81e1e':accent,(d.mode==='live'||d.mode==='highlights')?'#ffffff':'#14100a',s,24,800,40);
+  drawLogo(x,W*.27,H*.43,225*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.73,H*.43,225*s,state.awayLogo,d.away,tpl,accent,s);
+  drawName(x,W*.27,H*.665,home,W*.38,tpl,s,58);
+  drawName(x,W*.73,H*.665,away,W*.38,tpl,s,58);
+  centerBadge(x,W/2,H*.43,d,tpl,accent,s,1.05);
+  if(d.hook)hookRibbon(x,W/2,H-142*s,d.hook,tpl,accent,s);
+  if(d.showDate&&dateText)pillText(x,W/2,H-68*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,26,700,48);
+ }else if(L==='circle'){
+  /* Lingkaran Skor Tengah */
+  drawLogo(x,W*.235,H*.42,235*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.765,H*.42,235*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,W*.235,H*.67,home,W*.40,tpl,s,60);
+  drawName(x,W*.765,H*.67,away,W*.40,tpl,s,60);
+  x.save();
+  x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=24*s;x.shadowOffsetY=8*s;
+  x.beginPath();x.arc(W/2,H*.42,(d.mode==='highlights'?128:118)*s,0,7);
+  x.fillStyle=tpl.panel;x.fill();
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.lineWidth=6*s;x.strokeStyle=accent;x.stroke();
+  x.beginPath();x.arc(W/2,H*.42,(d.mode==='highlights'?112:102)*s,0,7);
+  x.lineWidth=2.5*s;x.strokeStyle=tpl.accent2;x.stroke();
+  x.textAlign='center';x.textBaseline='middle';
+  if(d.mode!=='jadwal'){
+   x.fillStyle=accent;x.font='800 '+(22*s)+'px '+COND;
+   x.fillText(d.mode==='live'?'LIVE':'FULL TIME',W/2,H*.42-58*s);
+  }
+  x.fillStyle=tpl.text;
+  var clabel=d.mode==='jadwal'?'VS':(d.hs+' - '+d.as);
+  var cfs=fitFont(x,clabel,200*s,(d.mode==='highlights'?104:92)*s,'800',COND);
+  x.font='800 '+cfs+'px '+COND;
+  x.fillText(clabel,W/2,H*.42+(d.mode==='jadwal'?4:22)*s);
+  x.restore();
+  bottomInfo(x,W,H,d,tpl,accent,s,dateText);
+ }else if(L==='ticker'){
+  /* Ticker Bawah TV */
+  drawLogo(x,W*.27,H*.38,220*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.73,H*.38,220*s,state.awayLogo,d.away,tpl,accent,s);
+  drawName(x,W*.27,H*.605,home,W*.40,tpl,s,58);
+  drawName(x,W*.73,H*.605,away,W*.40,tpl,s,58);
+  centerBadge(x,W/2,H*.38,d,tpl,accent,s,1.05);
+  if(d.hook)hookRibbon(x,W/2,H-152*s,d.hook,tpl,accent,s);
+  x.save();
+  x.fillStyle=tpl.panel;x.fillRect(0,H-64*s,W,64*s);
+  x.fillStyle=accent;x.fillRect(0,H-64*s,W,6*s);
+  var tick=[d.showLeague?d.league.toUpperCase():'',d.showDate?dateText.toUpperCase():'',badge].filter(Boolean).join('   •   ');
+  x.fillStyle=tpl.text;x.textAlign='left';x.textBaseline='middle';
+  var tkfs=fitFont(x,tick,W-640*s,30*s,'700',COND);
+  x.font='700 '+tkfs+'px '+COND;
+  x.fillText(tick,316*s,H-30*s);
+  x.restore();
+ }else if(L==='headline'){
+  /* Headline Atas Raksasa */
+  if(d.showLeague&&d.league){
+   x.save();x.textAlign='center';x.textBaseline='middle';x.fillStyle=tpl.sub;
+   x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10*s;
+   var hlfs=fitFont(x,d.league.toUpperCase(),W*.5,34*s,'700',COND);
+   x.font='700 '+hlfs+'px '+COND;
+   try{x.letterSpacing=(3*s)+'px';}catch(e){}
+   x.fillText(d.league.toUpperCase(),W/2,58*s);x.restore();
+  }
+  var head=(d.hook||(d.mode==='highlights'?'HIGHLIGHTS':(d.mode==='live'?'LIVE NOW':(d.mode==='hasil'?'FULL TIME':'BIG MATCH')))).toUpperCase();
+  x.save();x.textAlign='center';x.textBaseline='middle';
+  x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=14*s;x.shadowOffsetY=5*s;
+  x.fillStyle='#ffffff';
+  var hfs=fitFont(x,head,W*.84,104*s,'800',COND);
+  x.font='800 '+hfs+'px '+COND;
+  x.fillText(head,W/2,152*s);
+  x.restore();
+  x.fillStyle=accent;x.fillRect(W/2-110*s,206*s,220*s,7*s);
+  drawLogo(x,W*.28,H*.55,205*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.72,H*.55,205*s,state.awayLogo,d.away,tpl,accent,s);
+  drawName(x,W*.28,H*.75,home,W*.38,tpl,s,54);
+  drawName(x,W*.72,H*.75,away,W*.38,tpl,s,54);
+  centerBadge(x,W/2,H*.55,d,tpl,accent,s,1.0);
+  if(d.showDate&&dateText)pillText(x,W/2,H-62*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,27,700,52);
+ }else if(L==='ribbon'){
+  /* Pita Diagonal berisi hook */
+  drawLogo(x,W*.27,H*.30,215*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,W*.73,H*.30,215*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,W*.27,H*.495,home,W*.40,tpl,s,56);
+  drawName(x,W*.73,H*.495,away,W*.40,tpl,s,56);
+  centerBadge(x,W/2,H*.30,d,tpl,accent,s,.92);
+  var rib=(d.hook||(d.mode==='highlights'?'HIGHLIGHTS':(d.mode==='live'?'LIVE NOW':(d.mode==='hasil'?'FULL TIME':'BIG MATCH')))).toUpperCase();
+  x.save();x.translate(W/2,H*.665);x.rotate(-.08);
+  x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18*s;x.shadowOffsetY=7*s;
+  x.fillStyle=accent;x.fillRect(-W*.56,-55*s,W*1.12,110*s);
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.fillStyle=tpl.accent2;x.fillRect(-W*.56,42*s,W*1.12,13*s);
+  x.fillStyle='#ffffff';x.textAlign='center';x.textBaseline='middle';
+  var rfs=fitFont(x,rib,W*.8,76*s,'800',COND);
+  x.font='800 '+rfs+'px '+COND;
+  x.fillText(rib,0,2*s);
+  x.restore();
+  if(d.showDate&&dateText)pillText(x,W/2,H-62*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,27,700,52);
+ }else if(L==='leftstack'){
+  /* Logo kiri bertumpuk di panel kiri, hook + skor kanan.
+     Logo bawah berhenti di atas brand kiri bawah. */
+  x.save();
+  x.fillStyle=tpl.panel;x.fillRect(0,0,430*s,H);
+  x.fillStyle=accent;x.fillRect(430*s,0,8*s,H);
+  x.fillStyle=tpl.accent2;x.fillRect(438*s,0,3*s,H);
+  x.restore();
+  drawLogo(x,215*s,172*s,182*s,state.homeLogo,d.home,tpl,accent,s);
+  drawName(x,215*s,292*s,home,380*s,tpl,s,48);
+  centerBadge(x,215*s,360*s,d,tpl,accent,s,.58);
+  drawLogo(x,215*s,464*s,182*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,215*s,582*s,away,380*s,tpl,s,48);
+  if(d.showLeague&&d.league)drawNameLeft(x,485*s,118*s,d.league.toUpperCase(),W-560*s,tpl,s,32,accent);
+  var lsHook=modeHook(d),lsWords=lsHook.split(' ');
+  if(lsWords.length>1){
+   var lsMid=Math.ceil(lsWords.length/2);
+   drawNameLeft(x,485*s,205*s,lsWords.slice(0,lsMid).join(' '),W-560*s,tpl,s,92);
+   drawNameLeft(x,485*s,297*s,lsWords.slice(lsMid).join(' '),W-560*s,tpl,s,92,accent);
+  }else drawNameLeft(x,485*s,250*s,lsHook,W-560*s,tpl,s,110);
+  drawNameLeft(x,485*s,452*s,scoreLabel(d),W-560*s,tpl,s,d.mode==='highlights'?138:118,accent);
+  x.fillStyle=accent;x.fillRect(487*s,528*s,190*s,8*s);
+  if(d.showDate&&dateText)drawNameLeft(x,485*s,582*s,dateText.toUpperCase(),W-560*s,tpl,s,30,tpl.sub);
+ }else if(L==='leftrows'){
+  /* Logo kiri bertumpuk, tiap baris nama + skor besar di kanan */
+  drawNameLeft(x,56*s,112*s,modeHook(d),W*.66,tpl,s,78);
+  if(d.showLeague&&d.league)drawNameLeft(x,56*s,170*s,d.league.toUpperCase(),W*.66,tpl,s,30,tpl.sub);
+  x.save();x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=2.5*s;
+  x.beginPath();x.moveTo(56*s,408*s);x.lineTo(W-56*s,408*s);x.stroke();x.restore();
+  [[home,d.hs,state.homeLogo,d.home,accent,302],[away,d.as,state.awayLogo,d.away,tpl.accent2,512]].forEach(function(r){
+   x.fillStyle=r[4];x.fillRect(38*s,(r[5]-72)*s,8*s,144*s);
+   drawLogo(x,160*s,r[5]*s,190*s,r[2],r[3],tpl,r[4],s);
+   drawNameLeft(x,285*s,r[5]*s,r[0],W*.50,tpl,s,62);
+   drawNameRight(x,W-56*s,r[5]*s,d.mode==='jadwal'?'-':String(r[1]),150*s,tpl,s,d.mode==='highlights'?104:92,r[4]);
+  });
+  if(d.showDate&&dateText)pillText(x,730*s,H-54*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,25,700,44);
+ }else if(L==='leftdiag'){
+  /* Panel diagonal kiri isi logo bertumpuk, nama + skor kanan */
+  x.save();
+  x.fillStyle=tpl.panel;x.beginPath();
+  x.moveTo(0,0);x.lineTo(520*s,0);x.lineTo(400*s,H);x.lineTo(0,H);x.closePath();x.fill();
+  x.strokeStyle=accent;x.lineWidth=6*s;
+  x.beginPath();x.moveTo(520*s,0);x.lineTo(400*s,H);x.stroke();
+  x.restore();
+  if(d.showLeague&&d.league)drawBigCenter(x,215*s,56*s,d.league.toUpperCase(),400*s,tpl,s,28,tpl.sub);
+  drawLogo(x,190*s,198*s,205*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,190*s,478*s,205*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  hookRibbon(x,905*s,112*s,modeHook(d),tpl,accent,s);
+  drawNameLeft(x,470*s,212*s,home,W-540*s,tpl,s,68);
+  drawNameLeft(x,470*s,340*s,scoreLabel(d),W-540*s,tpl,s,d.mode==='highlights'?132:112,accent);
+  drawNameLeft(x,470*s,478*s,away,W-540*s,tpl,s,68);
+  if(d.showDate&&dateText)drawNameLeft(x,470*s,582*s,dateText.toUpperCase(),W-540*s,tpl,s,30,tpl.sub);
+ }else if(L==='leftcard'){
+  /* Kartu kiri isi logo bertumpuk, hook + skor kanan.
+     Kartu berhenti di atas brand kiri bawah. */
+  x.save();
+  x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=30*s;x.shadowOffsetY=12*s;
+  rr(x,44*s,88*s,384*s,504*s,26*s);x.fillStyle=tpl.panel;x.fill();
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.lineWidth=3*s;x.strokeStyle=accent;x.stroke();
+  rr(x,44*s,88*s,384*s,504*s,26*s);x.clip();
+  x.fillStyle=accent;x.fillRect(44*s,88*s,384*s,10*s);
+  x.fillStyle=tpl.accent2;x.fillRect(44*s,584*s,384*s,8*s);
+  x.restore();
+  drawLogo(x,236*s,205*s,175*s,state.homeLogo,d.home,tpl,accent,s);
+  drawName(x,236*s,320*s,home,340*s,tpl,s,46);
+  drawLogo(x,236*s,428*s,175*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,236*s,543*s,away,340*s,tpl,s,46);
+  centerBadge(x,428*s,316*s,d,tpl,accent,s,.65);
+  if(d.showLeague&&d.league)drawNameLeft(x,510*s,128*s,d.league.toUpperCase(),W-585*s,tpl,s,32,accent);
+  var lcHook=modeHook(d),lcWords=lcHook.split(' ');
+  if(lcWords.length>1){
+   var lcMid=Math.ceil(lcWords.length/2);
+   drawNameLeft(x,510*s,215*s,lcWords.slice(0,lcMid).join(' '),W-585*s,tpl,s,90);
+   drawNameLeft(x,510*s,307*s,lcWords.slice(lcMid).join(' '),W-585*s,tpl,s,90,accent);
+  }else drawNameLeft(x,510*s,260*s,lcHook,W-585*s,tpl,s,106);
+  drawNameLeft(x,510*s,448*s,scoreLabel(d),W-585*s,tpl,s,d.mode==='highlights'?134:114,accent);
+  x.fillStyle=accent;x.fillRect(512*s,520*s,190*s,8*s);
+  if(d.showDate&&dateText)drawNameLeft(x,510*s,570*s,dateText.toUpperCase(),W-585*s,tpl,s,30,tpl.sub);
+ }else if(L==='bottomlogos'){
+  /* Hook + skor besar di atas, logo berjejer kiri-kanan di bawah.
+     Nama di bawah logo berhenti di atas brand/watermark. */
+  if(d.showLeague&&d.league)drawBigCenter(x,W/2,62*s,d.league.toUpperCase(),W*.56,tpl,s,34,accent);
+  drawBigCenter(x,W/2,148*s,modeHook(d),W*.84,tpl,s,96);
+  drawBigCenter(x,W/2,264*s,scoreLabel(d),W*.60,tpl,s,d.mode==='highlights'?142:124,accent);
+  if(d.showDate&&dateText)pillText(x,W/2,352*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,26,700,48);
+  x.save();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=3*s;
+  x.beginPath();x.moveTo(W/2,402*s);x.lineTo(W/2,588*s);x.stroke();x.restore();
+  drawLogo(x,305*s,485*s,200*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,975*s,485*s,200*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawName(x,305*s,616*s,home,420*s,tpl,s,42);
+  drawName(x,975*s,616*s,away,420*s,tpl,s,42);
+ }else if(L==='bottombar'){
+  /* Hook + skor di atas, strip bawah logo kiri-kanan + skor tengah.
+     Strip berhenti di atas brand kiri bawah dan watermark kanan bawah. */
+  if(d.showLeague&&d.league)drawBigCenter(x,W/2,68*s,d.league.toUpperCase(),W*.56,tpl,s,34,accent);
+  drawBigCenter(x,W/2,172*s,modeHook(d),W*.84,tpl,s,108);
+  drawBigCenter(x,W/2,292*s,scoreLabel(d),W*.60,tpl,s,d.mode==='highlights'?128:110,accent);
+  if(d.showDate&&dateText)pillText(x,W/2,374*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,26,700,48);
+  x.save();
+  x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
+  x.fillStyle=tpl.panel;x.fillRect(44*s,452*s,W-88*s,172*s);
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.fillStyle=accent;x.fillRect(44*s,452*s,W-88*s,8*s);
+  x.fillStyle=tpl.accent2;x.fillRect(44*s,616*s,W-88*s,8*s);
+  x.restore();
+  drawLogo(x,155*s,538*s,140*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,1125*s,538*s,140*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawNameLeft(x,245*s,538*s,home,300*s,tpl,s,48);
+  drawNameRight(x,1035*s,538*s,away,300*s,tpl,s,48);
+  centerBadge(x,W/2,538*s,d,tpl,accent,s,.8);
+ }else if(L==='bottomsplit'){
+  /* Hook + skor di atas, dua panel bawah kiri-kanan.
+     Panel berhenti di atas brand/watermark. */
+  if(d.showLeague&&d.league)drawBigCenter(x,W/2,62*s,d.league.toUpperCase(),W*.56,tpl,s,34,accent);
+  drawBigCenter(x,W/2,146*s,modeHook(d),W*.84,tpl,s,94);
+  drawBigCenter(x,W/2,260*s,scoreLabel(d),W*.60,tpl,s,d.mode==='highlights'?138:120,accent);
+  if(d.showDate&&dateText)pillText(x,W/2,348*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,26,700,48);
+  [[44,accent],[688,tpl.accent2]].forEach(function(p){
+   x.save();
+   x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
+   rr(x,p[0]*s,420*s,548*s,200*s,22*s);x.fillStyle=tpl.panel;x.fill();
+   x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+   x.lineWidth=3*s;x.strokeStyle=p[1];x.stroke();
+   rr(x,p[0]*s,420*s,548*s,200*s,22*s);x.clip();
+   x.fillStyle=p[1];x.fillRect(p[0]*s,420*s,548*s,10*s);
+   x.restore();
+  });
+  drawLogo(x,175*s,522*s,165*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,1105*s,522*s,165*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawNameLeft(x,282*s,522*s,home,285*s,tpl,s,50);
+  drawNameRight(x,998*s,522*s,away,285*s,tpl,s,50);
+  centerBadge(x,W/2,522*s,d,tpl,accent,s,.72);
+ }else if(L==='bottomposter'){
+  /* Headline + skor di atas, logo sudut bawah kiri-kanan.
+     Garis poster di atas brand kiri bawah dan watermark kanan bawah. */
+  if(d.showLeague&&d.league)drawBigCenter(x,W/2,60*s,d.league.toUpperCase(),W*.56,tpl,s,34,accent);
+  drawBigCenter(x,W/2,150*s,modeHook(d),W*.86,tpl,s,100);
+  drawBigCenter(x,W/2,274*s,scoreLabel(d),W*.60,tpl,s,d.mode==='highlights'?140:122,accent);
+  if(d.showDate&&dateText)pillText(x,W/2,358*s,dateText.toUpperCase(),tpl.panel,tpl.text,s,26,700,48);
+  x.save();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=3*s;
+  x.beginPath();x.moveTo(W/2,428*s);x.lineTo(W/2,602*s);x.stroke();x.restore();
+  drawLogo(x,180*s,515*s,205*s,state.homeLogo,d.home,tpl,accent,s);
+  drawLogo(x,1100*s,515*s,205*s,state.awayLogo,d.away,tpl,tpl.accent2,s);
+  drawNameLeft(x,305*s,515*s,home,330*s,tpl,s,52);
+  drawNameRight(x,975*s,515*s,away,330*s,tpl,s,52);
+  x.fillStyle=accent;x.fillRect(44*s,632*s,W-88*s,5*s);
  }else if(tpl.layout==='bar'){
   /* logo + nama di tengah atas, scorebug bar bawah */
   drawLogo(x,W*.27,H*.40,215*s,state.homeLogo,d.home,tpl,accent,s);
@@ -751,7 +1099,7 @@ function draw(x,W,H,tplId){
   drawName(x,W*.73,H*.635,away,W*.40,tpl,s,58);
   centerBadge(x,W/2,H*.40,d,tpl,accent,s,1.05);
   /* bar */
-  var barY=H-118*s,barH=76*s,barX=44*s,barW=W-88*s;
+  var barY=H-158*s,barH=76*s,barX=44*s,barW=W-88*s;
   x.save();
   x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18*s;x.shadowOffsetY=6*s;
   panelPath(x,barX,barY,barW,barH,tpl.shape,s);
@@ -796,7 +1144,7 @@ function draw(x,W,H,tplId){
   x.save();x.textAlign='center';x.textBaseline='middle';
   x.fillStyle=accent;
   var mlabel=d.mode==='jadwal'?'VS':(d.hs+' - '+d.as);
-  x.font='800 '+(d.mode==='jadwal'?76:70)*s+'px '+COND;
+  x.font='800 '+(d.mode==='jadwal'?76:(d.mode==='highlights'?104:70))*s+'px '+COND;
   x.fillText(mlabel,W/2,H*.42);
   x.restore();
   bottomInfo(x,W,H,d,tpl,accent,s,dateText);
@@ -810,6 +1158,9 @@ function draw(x,W,H,tplId){
   bottomInfo(x,W,H,d,tpl,accent,s,dateText);
  }
 
+ /* brand kiri bawah — semua template, tidak menabrak scoreboard/watermark */
+ if(d.showBrand)drawBrand(x,W,H,d,tpl,accent,s,L);
+
  /* watermark kecil kanan bawah — selalu tampil */
  x.save();
  x.font='600 '+(21*s)+'px '+SANS;
@@ -817,6 +1168,24 @@ function draw(x,W,H,tplId){
  x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=6*s;
  x.fillStyle='rgba(255,255,255,.92)';
  x.fillText('#RealisticSimulation&Recreation',W-22*s,H-18*s);
+ x.restore();
+}
+
+function drawBrand(x,W,H,d,tpl,accent,s,L){
+ var cy=H-54*s,bh=48*s,bx=34*s;
+ if(L==='lower'){cy=H-30*s;bh=40*s;}
+ else if(L==='ticker'){cy=H-32*s;bh=44*s;bx=22*s;}
+ else if(L==='frame'){cy=H-68*s;bx=52*s;}
+ x.save();x.font='800 '+(27*s)+'px '+COND;
+ var bw=x.measureText(d.brand).width+58*s;
+ x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=14*s;x.shadowOffsetY=5*s;
+ panelPath(x,bx,cy-bh/2,bw,bh,tpl.shape,s);
+ x.fillStyle=tpl.panel;x.fill();
+ x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+ x.lineWidth=2.5*s;x.strokeStyle=accent;x.stroke();
+ x.fillStyle=accent;x.beginPath();x.arc(bx+24*s,cy,7*s,0,7);x.fill();
+ x.fillStyle=tpl.text;x.textAlign='left';x.textBaseline='middle';
+ x.fillText(d.brand,bx+40*s,cy+2*s);
  x.restore();
 }
 function hookRibbon(x,cx,cy,hook,tpl,accent,s){
@@ -867,6 +1236,10 @@ function buildTplGrid(){
  TEMPLATES.forEach(function(t){
   var b=document.createElement('button');
   b.type='button';b.className='tpl'+(t.id===state.tpl?' sel':'');
+  b.dataset.cat=(['leftstack','leftrows','leftdiag','leftcard','bottomlogos','bottombar','bottomsplit','bottomposter'].indexOf(t.id)>=0?'baru ':'')
+   +(['leftstack','leftrows','leftdiag','leftcard'].indexOf(t.id)>=0?'kiri ':'')
+   +(['bottomlogos','bottombar','bottomsplit','bottomposter'].indexOf(t.id)>=0?'bawah ':'')
+   +(['replay','rows','ticker','headline','lower','bug','poster','card','circle','leftstack','leftrows','leftdiag','leftcard','bottomlogos','bottombar','bottomsplit','bottomposter'].indexOf(t.id)>=0?'hl':'');
   b.setAttribute('aria-label','Template '+t.name);
   var c=document.createElement('canvas');c.width=384;c.height=216;c.dataset.tpl=t.id;
   var sp=document.createElement('span');sp.textContent=t.name;
@@ -887,7 +1260,7 @@ function seoName(ext){
  var d=formData();
  var parts=[d.home,'vs',d.away];
  if(d.league)parts.push(d.league.replace(/^[^:]+:\s*/,''));
- parts.push(d.mode==='hasil'?'hasil':(d.mode==='live'?'live score':'jadwal'));
+ parts.push(d.mode==='highlights'?'highlights':(d.mode==='hasil'?'hasil':(d.mode==='live'?'live score':'jadwal')));
  parts.push('thumbnail',d.brand.toLowerCase());
  return slugify(parts.join(' '))+'.'+ext;
 }
@@ -981,9 +1354,9 @@ function renderList(){
  var a=filtered().slice(0,250);
  if(!a.length){$('matchList').innerHTML='<div class="match"><small>Tidak ada pertandingan cocok.</small></div>';return;}
  $('matchList').innerHTML=a.map(function(m){
-  var mid=m.state===-1||isLive(m)?(' '+m.homeScore+'-'+m.awayScore+' '):' vs ';
+  var mid=m.state===-1||isLive(m)?(' '+esc(m.homeScore)+'-'+esc(m.awayScore)+' '):' vs ';
   var live=isLive(m)?' <span class="live">● LIVE</span>':'';
-  return '<div class="match'+(state.selectedId===m.matchId?' sel':'')+'" data-id="'+m.matchId+'"><b>'
+  return '<div class="match'+(state.selectedId===m.matchId?' sel':'')+'" data-id="'+esc(m.matchId)+'"><b>'
    +esc(m.homeName)+mid+esc(m.awayName)+live+'</b><small>'+esc(m.leagueEn)+' • '
    +esc(fmtDate(m.matchTime_t))+' • '+esc(fmtJam(m.matchTime_t))+'</small></div>';
  }).join('');
@@ -999,7 +1372,8 @@ function selectMatch(m){
  $('homeName').value=m.homeName||'';
  $('awayName').value=m.awayName||'';
  $('leagueName').value=m.leagueEn||'';
- $('mode').value=m.state===-1?'hasil':(isLive(m)?'live':'jadwal');
+ $('mode').value=m.state===-1?($('mode').value==='highlights'?'highlights':'hasil'):(isLive(m)?'live':'jadwal');
+ renderHookChips();
  $('homeScore').value=m.homeScore||0;
  $('awayScore').value=m.awayScore||0;
  if(m.matchTime_t)$('kickoff').value=toLocalInput(m.matchTime_t);
@@ -1059,19 +1433,45 @@ $('size720').onclick=function(){state.size=1280;$('size720').classList.add('acti
 $('size1080').onclick=function(){state.size=1920;$('size1080').classList.add('active');$('size720').classList.remove('active');render();};
 $('btnPng').onclick=function(){download('image/png');};
 $('btnJpg').onclick=function(){download('image/jpeg');};
+document.querySelectorAll('#tplFilter button').forEach(function(fb){
+ fb.onclick=function(){
+  document.querySelectorAll('#tplFilter button').forEach(function(o){o.classList.toggle('active',o===fb);});
+  var f=fb.dataset.filter;
+  document.querySelectorAll('.tpl').forEach(function(el){
+   el.style.display=(f==='all'||el.dataset.cat.indexOf(f)>=0)?'':'none';
+  });
+ };
+});
 $('btnRandom').onclick=function(){
- var t=TEMPLATES[Math.floor(Math.random()*TEMPLATES.length)];
+ var vis=TEMPLATES.filter(function(t,i){
+  var el=document.querySelectorAll('.tpl')[i];
+  return !el||el.style.display!=='none';
+ });
+ var t=vis[Math.floor(Math.random()*vis.length)]||TEMPLATES[0];
  state.tpl=t.id;
  document.querySelectorAll('.tpl').forEach(function(el,i){el.classList.toggle('sel',TEMPLATES[i].id===t.id);});
  scheduleRender();
 };
 var HOOKS=['SIAPA MENANG?','BIG MATCH!','DERBY PANAS!','WAJIB MENANG!','DUEL SENGIT!',''];
-HOOKS.forEach(function(h){
- var b=document.createElement('button');b.type='button';
- b.textContent=h||'Tanpa hook';
- b.onclick=function(){$('hook').value=h;scheduleRender();};
- $('hookChips').appendChild(b);
+var HOOKS_HL=['HIGHLIGHTS!','GOL-GOL TERBAIK!','DRAMA SAMPAI AKHIR!','CUPLIKAN TERBAIK!','FULL TIME!',''];
+function renderHookChips(){
+ var list=$('mode').value==='highlights'?HOOKS_HL:HOOKS;
+ $('hookChips').innerHTML='';
+ list.forEach(function(h){
+  var b=document.createElement('button');b.type='button';
+  b.textContent=h||'Tanpa hook';
+  b.onclick=function(){$('hook').value=h;scheduleRender();};
+  $('hookChips').appendChild(b);
+ });
+}
+$('mode').addEventListener('change',function(){
+ var v=$('hook').value.trim();
+ if($('mode').value==='highlights'&&(!v||HOOKS.indexOf(v)>=0))$('hook').value='GOL-GOL TERBAIK!';
+ if($('mode').value!=='highlights'&&HOOKS_HL.indexOf(v)>=0)$('hook').value='';
+ renderHookChips();
+ scheduleRender();
 });
+renderHookChips();
 
 /* ---------- Init ---------- */
 $('kickoff').value=toLocalInput(Date.now()+864e5);
