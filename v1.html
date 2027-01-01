@@ -2183,6 +2183,98 @@
 .player-action.share-action svg{width:19px;height:19px;flex:0 0 19px;}
 .player-action.share-action span{display:inline!important;visibility:visible!important;opacity:1!important;}
 @media(max-width:700px){.player-action.share-action{gap:3px;padding:0 2px;font-size:8.5px;}}
+/* SERVER SELECTION ANIMATION */
+.error {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 18px;
+  background:
+    radial-gradient(circle at center,
+      rgba(24,110,190,.18), transparent 65%),
+    #080e19;
+  color: #fff;
+}
+
+.server-prompt {
+  max-width: 420px;
+  animation: serverFade .7s ease both;
+}
+
+.server-prompt-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #55b8ff;
+  background: rgba(42,155,255,.12);
+  border: 1px solid rgba(65,170,255,.25);
+  animation: serverPulse 2s infinite;
+}
+
+.server-prompt-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.server-prompt-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.server-prompt-text {
+  margin-top: 9px;
+  color: #aab7c9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.server-prompt-arrow {
+  margin: 20px auto 10px;
+  color: #28a8ff;
+  animation: serverBounce 1.2s infinite;
+}
+
+.server-prompt-arrow svg {
+  width: 30px;
+  height: 30px;
+}
+
+.server-prompt-label {
+  color: #64809d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@keyframes serverPulse {
+  0%,100% {
+    box-shadow: 0 0 0 0 rgba(42,155,255,.15);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(42,155,255,0);
+  }
+}
+
+@keyframes serverBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes serverFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
   <script>(function(s){s.dataset.zone='12511379',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
@@ -2219,28 +2311,43 @@
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
 
-      <div class="error" id="error">
+<div class="error" id="error">
+  <div class="server-prompt">
 
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
+    <div class="server-prompt-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5" width="18" height="14" rx="3"
+          stroke="currentColor" stroke-width="1.7"/>
+        <path d="m10 9 5 3-5 3V9Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="server-prompt-title">
+      Pilih Server Streaming
+    </div>
+
+    <div class="server-prompt-text">
+      Silakan pilih salah satu server siaran
+      di bawah untuk mulai menonton pertandingan.
+    </div>
+
+    <div class="server-prompt-arrow">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14m-7-7 7 7 7-7"
           stroke="currentColor"
           stroke-width="2"
-        >
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 8v4"/>
-          <path d="M12 16h.01"/>
-        </svg>
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
+    </div>
 
-        <div class="error-title">
-          Player tidak tersedia
-        </div>
+    <div class="server-prompt-label">
+      SELECT YOUR STREAMING SERVER
+    </div>
 
-        <div class="error-text">
-          URL player tidak ditemukan atau tidak dapat dimuat.
-        </div>
-
-      </div>
+  </div>
+</div>
 
     </div>
 
